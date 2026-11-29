@@ -472,7 +472,7 @@
   "n": "須藤の魅惑",
   "e": "",
   "fx": "heal15",
-  "weight": 0.1,
+  "weight": 0.2,
   "borderColor": "#22a66b",
   "img": "images/card-34.webp"
  },
@@ -481,7 +481,7 @@
   "n": "102位の雑魚",
   "e": "",
   "fx": "draw2",
-  "weight": 0.4,
+  "weight": 0.7,
   "borderColor": "#e9bd45",
   "img": "images/card-01.webp"
  },
@@ -490,7 +490,7 @@
   "n": "バイク蒼甫",
   "e": "",
   "fx": "exchange",
-  "weight": 0.4,
+  "weight": 0.7,
   "borderColor": "#e9bd45",
   "img": "images/card-02.webp"
  },
@@ -499,7 +499,7 @@
   "n": "新幹線の恨み",
   "e": "",
   "fx": "shuffle",
-  "weight": 0.4,
+  "weight": 0.7,
   "borderColor": "#e9bd45",
   "img": "images/card-03.webp"
  },
@@ -508,7 +508,7 @@
   "n": "ホイッスル",
   "e": "",
   "fx": "again",
-  "weight": 0.3,
+  "weight": 0.7,
   "borderColor": "#e9bd45",
   "img": "images/card-04.webp"
  },
@@ -517,7 +517,7 @@
   "n": "トップギア",
   "e": "",
   "fx": "draw2,again",
-  "weight": 0.35,
+  "weight": 0.7,
   "borderColor": "#e9bd45",
   "img": "images/card-05.webp"
  },
@@ -526,7 +526,7 @@
   "n": "吸い込む蒼甫",
   "e": "",
   "fx": "shuffle,again",
-  "weight": 0.3,
+  "weight": 0.7,
   "borderColor": "#e9bd45",
   "img": "images/card-06.webp"
  },
@@ -535,7 +535,7 @@
   "n": "逆転あるよ",
   "e": "",
   "fx": "exchange,heal5",
-  "weight": 0.35,
+  "weight": 0.7,
   "borderColor": "#e9bd45",
   "img": "images/card-07.webp"
  },
