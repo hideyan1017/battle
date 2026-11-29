@@ -193,7 +193,7 @@
   "n": "水エネルギー",
   "e": "",
   "fx": "shield1,heal5",
-  "weight": 0.35,
+  "weight": 0.7,
   "borderColor": "#4a78b5",
   "img": "images/card-08.webp"
  },
@@ -211,7 +211,7 @@
   "n": "ただのコイ",
   "e": "",
   "fx": "ward",
-  "weight": 0.6,
+  "weight": 0.7,
   "borderColor": "#4a78b5",
   "img": "images/card-10.webp"
  },
@@ -220,7 +220,7 @@
   "n": "黒板アート王",
   "e": "",
   "fx": "shield2",
-  "weight": 0.5,
+  "weight": 0.7,
   "borderColor": "#4a78b5",
   "img": "images/card-11.webp"
  },
@@ -229,7 +229,7 @@
   "n": "無限黒田",
   "e": "",
   "fx": "shield3,recoil3",
-  "weight": 0.5,
+  "weight": 0.65,
   "borderColor": "#4a78b5",
   "img": "images/card-12.webp"
  },
@@ -238,7 +238,7 @@
   "n": "対称祥一",
   "e": "",
   "fx": "shield2,ward",
-  "weight": 0.5,
+  "weight": 0.7,
   "borderColor": "#4a78b5",
   "img": "images/card-13.webp"
  },
@@ -247,7 +247,7 @@
   "n": "マホカンタ",
   "e": "",
   "fx": "reflect",
-  "weight": 0.65,
+  "weight": 0.5,
   "borderColor": "#4a78b5",
   "img": "images/card-14.webp"
  },
@@ -256,7 +256,7 @@
   "n": "みーの守り",
   "e": "",
   "fx": "shield1,ward",
-  "weight": 0.7,
+  "weight": 0.8,
   "borderColor": "#4a78b5",
   "img": "images/card-15.webp"
  },
@@ -274,7 +274,7 @@
   "n": "世界の真実",
   "e": "",
   "fx": "shield1,heal3",
-  "weight": 0.5,
+  "weight": 0.7,
   "borderColor": "#4a78b5",
   "img": "images/card-17.webp"
  },
