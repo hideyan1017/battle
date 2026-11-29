@@ -111,10 +111,10 @@ button.s{min-height:34px;padding:4px 10px;font-size:14px}
 <script>
 // 初期カード: 名前|絵文字|効果  (効果は 種類+数字 をカンマでつなぐ)
 const BASE=[
-  {"id": "1-1", "n": "バッター上田", "e": "", "fx": "dmg6", "weight": 1, "borderColor": "#e34b4b", "img": "images/card-35.webp"},
-  {"id": "1-2", "n": "挑発の上田", "e": "", "fx": "dmg7", "weight": 1, "borderColor": "#e34b4b", "img": "images/card-36.webp"},
+  {"id": "1-1", "n": "バッター上田", "e": "", "fx": "dmg6", "weight": 0.8, "borderColor": "#e34b4b", "img": "images/card-35.webp"},
+  {"id": "1-2", "n": "挑発の上田", "e": "", "fx": "dmg7", "weight": 0.8, "borderColor": "#e34b4b", "img": "images/card-36.webp"},
   {"id": "1-3", "n": "ドリンクの井上", "e": "", "fx": "dmg9", "weight": 0.8, "borderColor": "#e34b4b", "img": "images/card-37.webp"},
-  {"id": "1-4", "n": "こっくりさん", "e": "", "fx": "dmg5", "weight": 1, "borderColor": "#e34b4b", "img": "images/card-38.webp"},
+  {"id": "1-4", "n": "こっくりさん", "e": "", "fx": "dmg5", "weight": 0.8, "borderColor": "#e34b4b", "img": "images/card-38.webp"},
   {"id": "1-5", "n": "接近の上田", "e": "", "fx": "dmg10,recoil3", "weight": 0.7, "borderColor": "#e34b4b", "img": "images/card-39.webp"},
   {"id": "1-6", "n": "赤い男", "e": "", "fx": "dmg10", "weight": 0.7, "borderColor": "#e34b4b", "img": "images/card-40.webp"},
   {"id": "1-7", "n": "サングラス上田", "e": "", "fx": "dmg12,recoil5", "weight": 0.8, "borderColor": "#e34b4b", "img": "images/card-41.webp"},
@@ -122,39 +122,39 @@ const BASE=[
   {"id": "1-9", "n": "拳一本のとう", "e": "", "fx": "dmgall8", "weight": 0.8, "borderColor": "#e34b4b", "img": "images/card-43.webp"},
   {"id": "1-10", "n": "サンダー抹茶", "e": "", "fx": "dmgall10,recoil2", "weight": 0.7, "borderColor": "#e34b4b", "img": "images/card-44.webp"},
   {"id": "1-11", "n": "雑魚の上田", "e": "", "fx": "dmg1", "weight": 1, "borderColor": "#e34b4b", "img": "images/card-45.webp"},
-  {"id": "2-1", "n": "連射の上田", "e": "", "fx": "repeat2-4", "weight": 0.7, "borderColor": "#ef8c32", "img": "images/card-47.webp"},
-  {"id": "2-2", "n": "ウザイン・蒼甫", "e": "", "fx": "random2-5-1", "weight": 0.7, "borderColor": "#ef8c32", "img": "images/card-48.webp"},
-  {"id": "2-3", "n": "サングラス井上", "e": "", "fx": "pierce8", "weight": 0.65, "borderColor": "#ef8c32", "img": "images/card-49.webp"},
+  {"id": "2-1", "n": "連射の上田", "e": "", "fx": "repeat2-4", "weight": 0.5, "borderColor": "#ef8c32", "img": "images/card-47.webp"},
+  {"id": "2-2", "n": "ウザイン・蒼甫", "e": "", "fx": "random1-5-2", "weight": 0.5, "borderColor": "#ef8c32", "img": "images/card-48.webp"},
+  {"id": "2-3", "n": "サングラス井上", "e": "", "fx": "pierce8", "weight": 0.45, "borderColor": "#ef8c32", "img": "images/card-49.webp"},
   {"id": "2-4", "n": "Tantan砲", "e": "", "fx": "repeat4-3", "weight": 0.5, "borderColor": "#ef8c32", "img": "images/card-50.webp"},
-  {"id": "2-5", "n": "音波", "e": "", "fx": "random2-1-5", "weight": 0.65, "borderColor": "#ef8c32", "img": "images/card-51.webp"},
-  {"id": "2-6", "n": "偉大な大顧問", "e": "", "fx": "random2-8-1", "weight": 0.65, "borderColor": "#ef8c32", "img": "images/card-52.webp"},
-  {"id": "2-7", "n": "ｷｮﾑﾊﾞｽ", "e": "", "fx": "drain6", "weight": 0.65, "borderColor": "#ef8c32", "img": "images/card-53.webp"},
-  {"id": "2-8", "n": "深海魚上田", "e": "", "fx": "pierce7", "weight": 0.65, "borderColor": "#ef8c32", "img": "images/card-54.webp"},
+  {"id": "2-5", "n": "音波", "e": "", "fx": "random5-1-2", "weight": 0.45, "borderColor": "#ef8c32", "img": "images/card-51.webp"},
+  {"id": "2-6", "n": "偉大な大顧問", "e": "", "fx": "random1-4-2", "weight": 0.45, "borderColor": "#ef8c32", "img": "images/card-52.webp"},
+  {"id": "2-7", "n": "ｷｮﾑﾊﾞｽ", "e": "", "fx": "drain6", "weight": 0.45, "borderColor": "#ef8c32", "img": "images/card-53.webp"},
+  {"id": "2-8", "n": "深海魚上田", "e": "", "fx": "pierce7", "weight": 0.45, "borderColor": "#ef8c32", "img": "images/card-54.webp"},
   {"id": "2-9", "n": "止まらないよ？", "e": "", "fx": "repeat1-10", "weight": 0.5, "borderColor": "#ef8c32", "img": "images/card-55.webp"},
-  {"id": "2-10", "n": "姥山の授業", "e": "", "fx": "random2-3-3", "weight": 0.65, "borderColor": "#ef8c32", "img": "images/card-56.webp"},
-  {"id": "3-1", "n": "水エネルギー", "e": "", "fx": "shield1,heal5", "weight": 0.35, "borderColor": "#4a78b5", "img": "images/card-08.webp"},
+  {"id": "2-10", "n": "姥山の授業", "e": "", "fx": "random3-3-2", "weight": 0.45, "borderColor": "#ef8c32", "img": "images/card-56.webp"},
+  {"id": "3-1", "n": "水エネルギー", "e": "", "fx": "shield1,heal5", "weight": 0.7, "borderColor": "#4a78b5", "img": "images/card-08.webp"},
   {"id": "3-2", "n": "ヘッドホン上田", "e": "", "fx": "shield2", "weight": 0.7, "borderColor": "#4a78b5", "img": "images/card-09.webp"},
-  {"id": "3-3", "n": "ただのコイ", "e": "", "fx": "ward", "weight": 1, "borderColor": "#4a78b5", "img": "images/card-10.webp"},
+  {"id": "3-3", "n": "ただのコイ", "e": "", "fx": "ward", "weight": 0.7, "borderColor": "#4a78b5", "img": "images/card-10.webp"},
   {"id": "3-4", "n": "黒板アート王", "e": "", "fx": "shield2", "weight": 0.7, "borderColor": "#4a78b5", "img": "images/card-11.webp"},
-  {"id": "3-5", "n": "無限黒田", "e": "", "fx": "shield3,recoil3", "weight": 0.5, "borderColor": "#4a78b5", "img": "images/card-12.webp"},
+  {"id": "3-5", "n": "無限黒田", "e": "", "fx": "shield3,recoil3", "weight": 0.65, "borderColor": "#4a78b5", "img": "images/card-12.webp"},
   {"id": "3-6", "n": "対称祥一", "e": "", "fx": "shield2,ward", "weight": 0.7, "borderColor": "#4a78b5", "img": "images/card-13.webp"},
-  {"id": "3-7", "n": "マホカンタ", "e": "", "fx": "reflect", "weight": 0.65, "borderColor": "#4a78b5", "img": "images/card-14.webp"},
-  {"id": "3-8", "n": "みーの守り", "e": "", "fx": "shield1,ward", "weight": 0.9, "borderColor": "#4a78b5", "img": "images/card-15.webp"},
+  {"id": "3-7", "n": "マホカンタ", "e": "", "fx": "reflect", "weight": 0.5, "borderColor": "#4a78b5", "img": "images/card-14.webp"},
+  {"id": "3-8", "n": "みーの守り", "e": "", "fx": "shield1,ward", "weight": 0.8, "borderColor": "#4a78b5", "img": "images/card-15.webp"},
   {"id": "3-9", "n": "傘の須藤", "e": "", "fx": "shield2", "weight": 0.8, "borderColor": "#4a78b5", "img": "images/card-16.webp"},
-  {"id": "3-10", "n": "世界の真実", "e": "", "fx": "shield1,heal3", "weight": 0.5, "borderColor": "#4a78b5", "img": "images/card-17.webp"},
-  {"id": "4-1", "n": "魅惑のウエーリン", "e": "", "fx": "confuse2", "weight": 1, "borderColor": "#a855f7", "img": "images/card-57.webp"},
-  {"id": "4-2", "n": "ハチさん", "e": "", "fx": "poison4", "weight": 1, "borderColor": "#a855f7", "img": "images/card-58.webp"},
-  {"id": "4-3", "n": "井上の切断", "e": "", "fx": "freeze1", "weight": 1, "borderColor": "#a855f7", "img": "images/card-59.webp"},
-  {"id": "4-4", "n": "インドイトウ", "e": "", "fx": "burn3", "weight": 1, "borderColor": "#a855f7", "img": "images/card-60.webp"},
+  {"id": "3-10", "n": "世界の真実", "e": "", "fx": "shield1,heal3", "weight": 0.7, "borderColor": "#4a78b5", "img": "images/card-17.webp"},
+  {"id": "4-1", "n": "魅惑のウエーリン", "e": "", "fx": "confuse2", "weight": 0.9, "borderColor": "#a855f7", "img": "images/card-57.webp"},
+  {"id": "4-2", "n": "ハチさん", "e": "", "fx": "poison4", "weight": 0.9, "borderColor": "#a855f7", "img": "images/card-58.webp"},
+  {"id": "4-3", "n": "井上の切断", "e": "", "fx": "freeze1", "weight": 0.9, "borderColor": "#a855f7", "img": "images/card-59.webp"},
+  {"id": "4-4", "n": "インドイトウ", "e": "", "fx": "burn3", "weight": 0.9, "borderColor": "#a855f7", "img": "images/card-60.webp"},
   {"id": "4-5", "n": "封印の男", "e": "", "fx": "freeze1,weak3", "weight": 0.65, "borderColor": "#a855f7", "img": "images/card-61.webp"},
-  {"id": "4-6", "n": "顔も声もブス", "e": "", "fx": "poison5,weak3,recoil1", "weight": 1, "borderColor": "#a855f7", "img": "images/card-63.webp"},
-  {"id": "5-1", "n": "笹田パワー", "e": "", "fx": "pow2", "weight": 0.9, "borderColor": "#b77938", "img": "images/card-20.webp"},
-  {"id": "5-2", "n": "サーブ", "e": "", "fx": "pow3", "weight": 0.85, "borderColor": "#b77938", "img": "images/card-21.webp"},
-  {"id": "5-3", "n": "ギター林", "e": "", "fx": "pow4", "weight": 1, "borderColor": "#b77938", "img": "images/card-22.webp"},
+  {"id": "4-6", "n": "顔も声もブス", "e": "", "fx": "poison5,weak3,recoil1", "weight": 0.9, "borderColor": "#a855f7", "img": "images/card-63.webp"},
+  {"id": "5-1", "n": "笹田パワー", "e": "", "fx": "pow2", "weight": 0.6, "borderColor": "#b77938", "img": "images/card-20.webp"},
+  {"id": "5-2", "n": "サーブ", "e": "", "fx": "pow3", "weight": 0.5, "borderColor": "#b77938", "img": "images/card-21.webp"},
+  {"id": "5-3", "n": "ギター林", "e": "", "fx": "pow4", "weight": 0.5, "borderColor": "#b77938", "img": "images/card-22.webp"},
   {"id": "5-4", "n": "Tier革命", "e": "", "fx": "pow8", "weight": 0.3, "borderColor": "#b77938", "img": "images/card-23.webp"},
   {"id": "5-5", "n": "指立て伏せ", "e": "", "fx": "pow5,heal3", "weight": 0.35, "borderColor": "#b77938", "img": "images/card-24.webp"},
-  {"id": "6-1", "n": "最弱の井上", "e": "", "fx": "weak5", "weight": 1, "borderColor": "#64748b", "img": "images/card-18.webp"},
-  {"id": "6-2", "n": "たけのこ峰人", "e": "", "fx": "weak10", "weight": 1, "borderColor": "#64748b", "img": "images/card-19.webp"},
+  {"id": "6-1", "n": "最弱の井上", "e": "", "fx": "weak5", "weight": 0.8, "borderColor": "#64748b", "img": "images/card-18.webp"},
+  {"id": "6-2", "n": "たけのこ峰人", "e": "", "fx": "weak10", "weight": 0.8, "borderColor": "#64748b", "img": "images/card-19.webp"},
   {"id": "7-1", "n": "落着きの舞", "e": "", "fx": "heal5", "weight": 0.4, "borderColor": "#22a66b", "img": "images/card-25.webp"},
   {"id": "7-2", "n": "上田エプロン", "e": "", "fx": "heal7", "weight": 0.35, "borderColor": "#22a66b", "img": "images/card-26.webp"},
   {"id": "7-3", "n": "癒しトラップ", "e": "", "fx": "cleanse,heal10", "weight": 0.2, "borderColor": "#22a66b", "img": "images/card-27.webp"},
@@ -163,14 +163,14 @@ const BASE=[
   {"id": "7-6", "n": "誘惑の蒼甫", "e": "", "fx": "heal5,cureconfuse", "weight": 0.25, "borderColor": "#22a66b", "img": "images/card-30.webp"},
   {"id": "7-7", "n": "瀬戸内結斗", "e": "", "fx": "heal10,cleanse", "weight": 0.2, "borderColor": "#22a66b", "img": "images/card-31.webp"},
   {"id": "7-8", "n": "ささたん", "e": "", "fx": "heal5,curepoison", "weight": 0.25, "borderColor": "#22a66b", "img": "images/card-33.webp"},
-  {"id": "7-9", "n": "須藤の魅惑", "e": "", "fx": "heal15", "weight": 0.1, "borderColor": "#22a66b", "img": "images/card-34.webp"},
-  {"id": "8-1", "n": "102位の雑魚", "e": "", "fx": "draw2", "weight": 0.4, "borderColor": "#e9bd45", "img": "images/card-01.webp"},
-  {"id": "8-2", "n": "バイク蒼甫", "e": "", "fx": "exchange", "weight": 0.4, "borderColor": "#e9bd45", "img": "images/card-02.webp"},
-  {"id": "8-3", "n": "新幹線の恨み", "e": "", "fx": "shuffle", "weight": 0.4, "borderColor": "#e9bd45", "img": "images/card-03.webp"},
-  {"id": "8-4", "n": "ホイッスル", "e": "", "fx": "again", "weight": 0.3, "borderColor": "#e9bd45", "img": "images/card-04.webp"},
-  {"id": "8-5", "n": "トップギア", "e": "", "fx": "draw2,again", "weight": 0.35, "borderColor": "#e9bd45", "img": "images/card-05.webp"},
-  {"id": "8-6", "n": "吸い込む蒼甫", "e": "", "fx": "shuffle,again", "weight": 0.3, "borderColor": "#e9bd45", "img": "images/card-06.webp"},
-  {"id": "8-7", "n": "逆転あるよ", "e": "", "fx": "exchange,heal5", "weight": 0.35, "borderColor": "#e9bd45", "img": "images/card-07.webp"},
+  {"id": "7-9", "n": "須藤の魅惑", "e": "", "fx": "heal15", "weight": 0.2, "borderColor": "#22a66b", "img": "images/card-34.webp"},
+  {"id": "8-1", "n": "102位の雑魚", "e": "", "fx": "draw2", "weight": 0.7, "borderColor": "#e9bd45", "img": "images/card-01.webp"},
+  {"id": "8-2", "n": "バイク蒼甫", "e": "", "fx": "exchange", "weight": 0.85, "borderColor": "#e9bd45", "img": "images/card-02.webp"},
+  {"id": "8-3", "n": "新幹線の恨み", "e": "", "fx": "shuffle", "weight": 0.8, "borderColor": "#e9bd45", "img": "images/card-03.webp"},
+  {"id": "8-4", "n": "ホイッスル", "e": "", "fx": "again", "weight": 0.9, "borderColor": "#e9bd45", "img": "images/card-04.webp"},
+  {"id": "8-5", "n": "トップギア", "e": "", "fx": "draw2,again", "weight": 0.9, "borderColor": "#e9bd45", "img": "images/card-05.webp"},
+  {"id": "8-6", "n": "吸い込む蒼甫", "e": "", "fx": "shuffle,again", "weight": 0.8, "borderColor": "#e9bd45", "img": "images/card-06.webp"},
+  {"id": "8-7", "n": "逆転あるよ", "e": "", "fx": "exchange,heal5", "weight": 0.8, "borderColor": "#e9bd45", "img": "images/card-07.webp"},
   {"id": "9-1", "n": "神の領域", "e": "", "fx": "godlock3", "weight": 0.2, "borderColor": "#ec4899", "img": "images/card-65.webp"},
   {"id": "9-2", "n": "神の宣告", "e": "", "fx": "godmark", "weight": 0.2, "borderColor": "#ec4899", "img": "images/card-66.webp"},
   {"id": "9-3", "n": "奇跡の復活", "e": "", "fx": "revive", "weight": 0.2, "borderColor": "#ec4899", "img": "images/card-67.webp"}
@@ -190,7 +190,7 @@ const colOf=c=>/^#[0-9a-f]{6}$/i.test(c.borderColor||'')?c.borderColor:(COL[(fxP
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const CATS=[['1','攻撃'],['2','特殊攻撃'],['3','シールド'],['4','状態異常'],['5','バフ'],['6','デバフ'],['7','回復'],['8','手札・カード操作'],['9','神']];
+const CATS=[['1','攻撃系'],['2','特殊攻撃'],['3','シールド'],['4','状態異常'],['5','バフ'],['6','デバフ'],['7','回復'],['8','手札・カード操作'],['9','神']];
 const catOf=c=>String(c.id).split('-')[0];
 const idxOf=c=>Number(String(c.id).split('-')[1])||0;
 const catName=c=>(CATS.find(x=>x[0]===catOf(c))||[0,'その他'])[1];
@@ -206,7 +206,7 @@ function fire(ex){const me=mineP(),c=me&&CM[me.h[sel]];if(!c)return;if(hasEx(c))
 function useOn(pid){if(!myTurnNow()||sel<0||xmode)return;const me=mineP(),c=CM[me.h[sel]],p=S.pl.find(x=>x.id===pid);if(!c||!p)return;const k=ckind(c);
  if(!canTarget(k,me,p)){if(k!=='all'){notice=k==='enemy'?'相手のプレイヤーをタップしてね':S.m==='team'?'自分か味方をタップしてね':'自分のプレイヤー欄をタップしてね';render(1)}return}
  notice='';fire(k==='enemy'?{g:pid}:k==='support'?{s:pid}:{})}
-let CL=BASE,CM={};const rebuild=()=>{CM={};CL.forEach(c=>CM[c.id]=c)};rebuild();
+let CSRC='内蔵データ(cards.json を読み込めませんでした)',CL=BASE,CM={};const rebuild=()=>{CM={};CL.forEach(c=>CM[c.id]=c)};rebuild();
 const rcid=()=>{let total=CL.reduce((a,c)=>a+Math.max(0,Number(c.weight??1)),0),r=Math.random()*total;for(const c of CL){r-=Math.max(0,Number(c.weight??1));if(r<0)return c.id}return CL[0].id};
 let R=null,DB=null,A=null,room=null,S=null,isHost=false,code=null,role='player',sel=-1,modal=0,view='title',rep=null,notice='',joinedAt=0,canEd=false,ED=null,eid=0,toast='';
 let nick=ls.get('nick')||'',cfg={mode:'solo',title:'',vis:'pub',team:'random'};const banned=new Set();
@@ -218,7 +218,7 @@ const enemy=(a,b)=>a!==b&&a.tm!==b.tm;
 const lobbyOf=c=>R?R.peers().filter(p=>p.presence.rid===c):[];
 
 async function init(){
- try{const r=await fetch('cards.json',{cache:'no-store'});const l=await r.json();if(Array.isArray(l)&&l.length){CL=l;rebuild()}}catch(e){}
+ try{const r=await fetch('cards.json?v='+Date.now(),{cache:'no-store'});const l=await r.json();if(Array.isArray(l)&&l.length){CL=l;rebuild();CSRC='cards.json'}}catch(e){}
  render(1);
  R=await netInit();
  if(R){R.presence({nick});R.onPeers(()=>render())}
@@ -271,7 +271,7 @@ function sendAct(d){d.seq=S.seq;sel=-1;xmode=false;xpend=null;if(isHost)apply(my
 
 /* ---- views ---- */
 const vTitle=()=>`<div class="title"><div class="logo">Immortal Kuroda</div><hr><div class="sub">〜結末は黒田のみ知っている〜</div>
-<div class="menu"><button class="p" data-a="lobby">遊ぶ</button><button data-a="cards">カード図鑑</button><button data-a="rules">遊び方</button><button class="g" data-a="edit">管理者モード</button></div></div>`;
+<div class="menu"><button class="p" data-a="lobby">遊ぶ</button><button data-a="cards">カード図鑑</button><button data-a="rules">遊び方</button><button class="g" data-a="edit">管理者モード</button></div><p class="sub" style="margin-top:18px;font-size:12px">カードデータ: ${CSRC}(${CL.length}枚)</p></div>`;
 const vRules=()=>`<h1>遊び方</h1><div class="box"><ol class="rules"><li>最大8人で戦います。みんなHP30からスタート。HPが0になったら負けです。</li><li>自分の番に、手札から1枚えらんで使います。使うと新しいカードが1枚くばられます。</li><li>「相手1人に」と書いてあるカードは、使うカードをえらんだあとに、相手をタップします。</li><li>個人戦は最後に残った1人の勝ち。チーム戦はAチーム・Bチームに分かれて、相手チームを全員たおせば勝ちです。</li><li>毒は自分の番が来るたびに1ダメージ。氷は次の番を1回休みます。バリアはダメージを1回ふせぎます。</li><li>カードを<b>長押し</b>すると、くわしい効果が見られます。</li><li>カードをえらんだら、プレイヤー欄をタップして使います。相手を選ぶカードは相手、全体カードはだれでも、防御や回復のカードは自分(チーム戦は味方も)をタップ。</li><li>プレイヤー欄の左にある小さいカードは、その人が前回使ったカードです。長押しで説明が見られます。</li><li>ホストは、こまった人を「通報」でルームから出せます。観戦も自由にできます。</li></ol></div><button data-a="title">タイトルへ</button>`;
 function vLobby(){
  const ppl=R?R.peers():[];const rooms={};
