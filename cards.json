@@ -4,7 +4,7 @@
   "n": "バッター上田",
   "e": "",
   "fx": "dmg6",
-  "weight": 1,
+  "weight": 0.8,
   "borderColor": "#e34b4b",
   "img": "images/card-35.webp"
  },
@@ -13,7 +13,7 @@
   "n": "挑発の上田",
   "e": "",
   "fx": "dmg7",
-  "weight": 1,
+  "weight": 0.8,
   "borderColor": "#e34b4b",
   "img": "images/card-36.webp"
  },
@@ -31,7 +31,7 @@
   "n": "こっくりさん",
   "e": "",
   "fx": "dmg5",
-  "weight": 1,
+  "weight": 0.8,
   "borderColor": "#e34b4b",
   "img": "images/card-38.webp"
  },
