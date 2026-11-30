@@ -4,7 +4,7 @@
   "n": "バッター上田",
   "e": "",
   "fx": "dmg6",
-  "weight": 0.8,
+  "weight": 1,
   "borderColor": "#e34b4b",
   "img": "images/card-35.webp"
  },
@@ -13,7 +13,7 @@
   "n": "挑発の上田",
   "e": "",
   "fx": "dmg7",
-  "weight": 0.8,
+  "weight": 1,
   "borderColor": "#e34b4b",
   "img": "images/card-36.webp"
  },
@@ -31,7 +31,7 @@
   "n": "こっくりさん",
   "e": "",
   "fx": "dmg5",
-  "weight": 0.8,
+  "weight": 1,
   "borderColor": "#e34b4b",
   "img": "images/card-38.webp"
  },
@@ -66,7 +66,7 @@
   "id": "1-8",
   "n": "モノマネ蒼甫",
   "e": "",
-  "fx": "dmgall5",
+  "fx": "breakshield,dmg5",
   "weight": 0.8,
   "borderColor": "#e34b4b",
   "img": "images/card-42.webp"
@@ -103,7 +103,7 @@
   "n": "連射の上田",
   "e": "",
   "fx": "repeat2-4",
-  "weight": 0.5,
+  "weight": 0.7,
   "borderColor": "#ef8c32",
   "img": "images/card-47.webp"
  },
@@ -112,7 +112,7 @@
   "n": "ウザイン・蒼甫",
   "e": "",
   "fx": "random1-5-2",
-  "weight": 0.5,
+  "weight": 0.7,
   "borderColor": "#ef8c32",
   "img": "images/card-48.webp"
  },
@@ -121,7 +121,7 @@
   "n": "サングラス井上",
   "e": "",
   "fx": "pierce8",
-  "weight": 0.45,
+  "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-49.webp"
  },
@@ -139,7 +139,7 @@
   "n": "音波",
   "e": "",
   "fx": "random5-1-2",
-  "weight": 0.45,
+  "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-51.webp"
  },
@@ -148,7 +148,7 @@
   "n": "偉大な大顧問",
   "e": "",
   "fx": "random1-4-2",
-  "weight": 0.45,
+  "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-52.webp"
  },
@@ -157,7 +157,7 @@
   "n": "ｷｮﾑﾊﾞｽ",
   "e": "",
   "fx": "drain6",
-  "weight": 0.45,
+  "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-53.webp"
  },
@@ -166,7 +166,7 @@
   "n": "深海魚上田",
   "e": "",
   "fx": "pierce7",
-  "weight": 0.45,
+  "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-54.webp"
  },
@@ -174,7 +174,7 @@
   "id": "2-9",
   "n": "止まらないよ？",
   "e": "",
-  "fx": "repeat1-10",
+  "fx": "repeat1-5",
   "weight": 0.5,
   "borderColor": "#ef8c32",
   "img": "images/card-55.webp"
@@ -184,7 +184,7 @@
   "n": "姥山の授業",
   "e": "",
   "fx": "random3-3-2",
-  "weight": 0.45,
+  "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-56.webp"
  },
@@ -193,7 +193,7 @@
   "n": "水エネルギー",
   "e": "",
   "fx": "shield1,heal5",
-  "weight": 0.7,
+  "weight": 0.35,
   "borderColor": "#4a78b5",
   "img": "images/card-08.webp"
  },
@@ -211,7 +211,7 @@
   "n": "ただのコイ",
   "e": "",
   "fx": "ward",
-  "weight": 0.7,
+  "weight": 1,
   "borderColor": "#4a78b5",
   "img": "images/card-10.webp"
  },
@@ -229,7 +229,7 @@
   "n": "無限黒田",
   "e": "",
   "fx": "shield3,recoil3",
-  "weight": 0.65,
+  "weight": 0.5,
   "borderColor": "#4a78b5",
   "img": "images/card-12.webp"
  },
@@ -247,7 +247,7 @@
   "n": "マホカンタ",
   "e": "",
   "fx": "reflect",
-  "weight": 0.5,
+  "weight": 0.65,
   "borderColor": "#4a78b5",
   "img": "images/card-14.webp"
  },
@@ -256,7 +256,7 @@
   "n": "みーの守り",
   "e": "",
   "fx": "shield1,ward",
-  "weight": 0.8,
+  "weight": 0.9,
   "borderColor": "#4a78b5",
   "img": "images/card-15.webp"
  },
@@ -274,7 +274,7 @@
   "n": "世界の真実",
   "e": "",
   "fx": "shield1,heal3",
-  "weight": 0.7,
+  "weight": 0.5,
   "borderColor": "#4a78b5",
   "img": "images/card-17.webp"
  },
@@ -283,7 +283,7 @@
   "n": "魅惑のウエーリン",
   "e": "",
   "fx": "confuse2",
-  "weight": 0.9,
+  "weight": 1,
   "borderColor": "#a855f7",
   "img": "images/card-57.webp"
  },
@@ -292,7 +292,7 @@
   "n": "ハチさん",
   "e": "",
   "fx": "poison4",
-  "weight": 0.9,
+  "weight": 1,
   "borderColor": "#a855f7",
   "img": "images/card-58.webp"
  },
@@ -301,7 +301,7 @@
   "n": "井上の切断",
   "e": "",
   "fx": "freeze1",
-  "weight": 0.9,
+  "weight": 1,
   "borderColor": "#a855f7",
   "img": "images/card-59.webp"
  },
@@ -310,7 +310,7 @@
   "n": "インドイトウ",
   "e": "",
   "fx": "burn3",
-  "weight": 0.9,
+  "weight": 1,
   "borderColor": "#a855f7",
   "img": "images/card-60.webp"
  },
@@ -328,7 +328,7 @@
   "n": "顔も声もブス",
   "e": "",
   "fx": "poison5,weak3,recoil1",
-  "weight": 0.9,
+  "weight": 1,
   "borderColor": "#a855f7",
   "img": "images/card-63.webp"
  },
@@ -337,7 +337,7 @@
   "n": "笹田パワー",
   "e": "",
   "fx": "pow2",
-  "weight": 0.6,
+  "weight": 0.9,
   "borderColor": "#b77938",
   "img": "images/card-20.webp"
  },
@@ -346,7 +346,7 @@
   "n": "サーブ",
   "e": "",
   "fx": "pow3",
-  "weight": 0.5,
+  "weight": 0.85,
   "borderColor": "#b77938",
   "img": "images/card-21.webp"
  },
@@ -355,7 +355,7 @@
   "n": "ギター林",
   "e": "",
   "fx": "pow4",
-  "weight": 0.5,
+  "weight": 1,
   "borderColor": "#b77938",
   "img": "images/card-22.webp"
  },
@@ -382,7 +382,7 @@
   "n": "最弱の井上",
   "e": "",
   "fx": "weak5",
-  "weight": 0.8,
+  "weight": 1,
   "borderColor": "#64748b",
   "img": "images/card-18.webp"
  },
@@ -391,7 +391,7 @@
   "n": "たけのこ峰人",
   "e": "",
   "fx": "weak10",
-  "weight": 0.8,
+  "weight": 1,
   "borderColor": "#64748b",
   "img": "images/card-19.webp"
  },
@@ -472,7 +472,7 @@
   "n": "須藤の魅惑",
   "e": "",
   "fx": "heal15",
-  "weight": 0.2,
+  "weight": 0.1,
   "borderColor": "#22a66b",
   "img": "images/card-34.webp"
  },
@@ -481,7 +481,7 @@
   "n": "102位の雑魚",
   "e": "",
   "fx": "draw2",
-  "weight": 0.7,
+  "weight": 0.4,
   "borderColor": "#e9bd45",
   "img": "images/card-01.webp"
  },
@@ -490,7 +490,7 @@
   "n": "バイク蒼甫",
   "e": "",
   "fx": "exchange",
-  "weight": 0.85,
+  "weight": 0.4,
   "borderColor": "#e9bd45",
   "img": "images/card-02.webp"
  },
@@ -499,7 +499,7 @@
   "n": "新幹線の恨み",
   "e": "",
   "fx": "shuffle",
-  "weight": 0.8,
+  "weight": 0.4,
   "borderColor": "#e9bd45",
   "img": "images/card-03.webp"
  },
@@ -508,7 +508,7 @@
   "n": "ホイッスル",
   "e": "",
   "fx": "again",
-  "weight": 0.9,
+  "weight": 0.3,
   "borderColor": "#e9bd45",
   "img": "images/card-04.webp"
  },
@@ -517,7 +517,7 @@
   "n": "トップギア",
   "e": "",
   "fx": "draw2,again",
-  "weight": 0.9,
+  "weight": 0.35,
   "borderColor": "#e9bd45",
   "img": "images/card-05.webp"
  },
@@ -526,7 +526,7 @@
   "n": "吸い込む蒼甫",
   "e": "",
   "fx": "shuffle,again",
-  "weight": 0.8,
+  "weight": 0.3,
   "borderColor": "#e9bd45",
   "img": "images/card-06.webp"
  },
@@ -535,7 +535,7 @@
   "n": "逆転あるよ",
   "e": "",
   "fx": "exchange,heal5",
-  "weight": 0.8,
+  "weight": 0.35,
   "borderColor": "#e9bd45",
   "img": "images/card-07.webp"
  },
