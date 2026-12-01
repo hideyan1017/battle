@@ -4,7 +4,7 @@
   "n": "バッター上田",
   "e": "",
   "fx": "dmg6",
-  "weight": 1,
+  "weight": 0.8,
   "borderColor": "#e34b4b",
   "img": "images/card-35.webp"
  },
@@ -13,7 +13,7 @@
   "n": "挑発の上田",
   "e": "",
   "fx": "dmg7",
-  "weight": 1,
+  "weight": 0.8,
   "borderColor": "#e34b4b",
   "img": "images/card-36.webp"
  },
@@ -31,7 +31,7 @@
   "n": "こっくりさん",
   "e": "",
   "fx": "dmg5",
-  "weight": 1,
+  "weight": 0.8,
   "borderColor": "#e34b4b",
   "img": "images/card-38.webp"
  },
@@ -94,9 +94,18 @@
   "n": "雑魚の上田",
   "e": "",
   "fx": "dmg1",
-  "weight": 1,
+  "weight": 0.9,
   "borderColor": "#e34b4b",
   "img": "images/card-45.webp"
+ },
+ {
+  "id": "1-12",
+  "n": "最強の蒼甫",
+  "e": "",
+  "fx": "breakshield,dmg7",
+  "weight": 0.6,
+  "borderColor": "#e34b4b",
+  "img": "images/card-72.webp"
  },
  {
   "id": "2-1",
@@ -189,6 +198,24 @@
   "img": "images/card-56.webp"
  },
  {
+  "id": "2-11",
+  "n": "ラグビーボール",
+  "e": "",
+  "fx": "random8-1-1",
+  "weight": 0.65,
+  "borderColor": "#ef8c32",
+  "img": "images/card-73.webp"
+ },
+ {
+  "id": "2-12",
+  "n": "上田厳しいか",
+  "e": "",
+  "fx": "pierce3",
+  "weight": 0.85,
+  "borderColor": "#ef8c32",
+  "img": "images/card-74.webp"
+ },
+ {
   "id": "3-1",
   "n": "水エネルギー",
   "e": "",
@@ -202,7 +229,7 @@
   "n": "ヘッドホン上田",
   "e": "",
   "fx": "shield2",
-  "weight": 0.7,
+  "weight": 0.8,
   "borderColor": "#4a78b5",
   "img": "images/card-09.webp"
  },
@@ -220,7 +247,7 @@
   "n": "黒板アート王",
   "e": "",
   "fx": "shield2",
-  "weight": 0.7,
+  "weight": 0.8,
   "borderColor": "#4a78b5",
   "img": "images/card-11.webp"
  },
@@ -238,7 +265,7 @@
   "n": "対称祥一",
   "e": "",
   "fx": "shield2,ward",
-  "weight": 0.7,
+  "weight": 0.8,
   "borderColor": "#4a78b5",
   "img": "images/card-13.webp"
  },
@@ -277,6 +304,24 @@
   "weight": 0.5,
   "borderColor": "#4a78b5",
   "img": "images/card-17.webp"
+ },
+ {
+  "id": "3-11",
+  "n": "0ページ履修",
+  "e": "",
+  "fx": "shield1",
+  "weight": 0.9,
+  "borderColor": "#4a78b5",
+  "img": "images/card-70.webp"
+ },
+ {
+  "id": "3-12",
+  "n": "ブランコの850",
+  "e": "",
+  "fx": "shield2,cleanse",
+  "weight": 0.4,
+  "borderColor": "#4a78b5",
+  "img": "images/card-68.webp"
  },
  {
   "id": "4-1",
@@ -331,6 +376,15 @@
   "weight": 1,
   "borderColor": "#a855f7",
   "img": "images/card-63.webp"
+ },
+ {
+  "id": "4-7",
+  "n": "抹茶の呪い",
+  "e": "",
+  "fx": "confuse2,poison2,burn1,",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-69.webp"
  },
  {
   "id": "5-1",
@@ -415,7 +469,7 @@
  },
  {
   "id": "7-3",
-  "n": "癒しトラップ",
+  "n": "感覚遮断穴",
   "e": "",
   "fx": "cleanse,heal10",
   "weight": 0.2,
@@ -453,7 +507,7 @@
   "id": "7-7",
   "n": "瀬戸内結斗",
   "e": "",
-  "fx": "heal10,cleanse",
+  "fx": "heal10",
   "weight": 0.2,
   "borderColor": "#22a66b",
   "img": "images/card-31.webp"
@@ -475,6 +529,15 @@
   "weight": 0.1,
   "borderColor": "#22a66b",
   "img": "images/card-34.webp"
+ },
+ {
+  "id": "7-10",
+  "n": "幻の上田",
+  "e": "",
+  "fx": "cleanse,heal20",
+  "weight": 0.05,
+  "borderColor": "#22a66b",
+  "img": "images/card-71.webp"
  },
  {
   "id": "8-1",
