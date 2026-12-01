@@ -108,6 +108,15 @@
   "img": "images/card-72.webp"
  },
  {
+  "id": "1-13",
+  "n": "ヤンキー上田",
+  "e": "",
+  "fx": "dmgmulti7-2",
+  "weight": 0.65,
+  "borderColor": "#e34b4b",
+  "img": "image/card-75.webp"
+ },
+ {
   "id": "2-1",
   "n": "連射の上田",
   "e": "",
@@ -120,7 +129,7 @@
   "id": "2-2",
   "n": "ウザイン・蒼甫",
   "e": "",
-  "fx": "random1-5-2",
+  "fx": "random2-5-1",
   "weight": 0.7,
   "borderColor": "#ef8c32",
   "img": "images/card-48.webp"
@@ -147,7 +156,7 @@
   "id": "2-5",
   "n": "音波",
   "e": "",
-  "fx": "random5-1-2",
+  "fx": "random2-1-5",
   "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-51.webp"
@@ -156,7 +165,7 @@
   "id": "2-6",
   "n": "偉大な大顧問",
   "e": "",
-  "fx": "random1-4-2",
+  "fx": "random2-4-1",
   "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-52.webp"
@@ -192,7 +201,7 @@
   "id": "2-10",
   "n": "姥山の授業",
   "e": "",
-  "fx": "random3-3-2",
+  "fx": "random2-3-3",
   "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-56.webp"
@@ -214,6 +223,24 @@
   "weight": 0.85,
   "borderColor": "#ef8c32",
   "img": "images/card-74.webp"
+ },
+ {
+  "id": "2-13",
+  "n": "ウエシャーク",
+  "e": "",
+  "fx": "breakreflect,dmg5",
+  "weight": 0.65,
+  "borderColor": "#ef8c32",
+  "img": "images/card-78.webp"
+ },
+ {
+  "id": "2-14",
+  "n": "上ハース蒼甫",
+  "e": "",
+  "fx": "breakward,dmg5",
+  "weight": 0.65,
+  "borderColor": "#ef8c32",
+  "img": "images/card-79.webp"
  },
  {
   "id": "3-1",
@@ -378,15 +405,6 @@
   "img": "images/card-63.webp"
  },
  {
-  "id": "4-7",
-  "n": "抹茶の呪い",
-  "e": "",
-  "fx": "confuse2,poison2,burn1,",
-  "weight": 0.5,
-  "borderColor": "#a855f7",
-  "img": "images/card-69.webp"
- },
- {
   "id": "5-1",
   "n": "笹田パワー",
   "e": "",
@@ -417,7 +435,7 @@
   "id": "5-4",
   "n": "Tier革命",
   "e": "",
-  "fx": "pow8",
+  "fx": "pow6",
   "weight": 0.3,
   "borderColor": "#b77938",
   "img": "images/card-23.webp"
@@ -504,6 +522,15 @@
   "img": "images/card-30.webp"
  },
  {
+  "id": "4-7",
+  "n": "抹茶の呪い",
+  "e": "",
+  "fx": "confuse2,poison2,burn1,",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-69.webp"
+ },
+ {
   "id": "7-7",
   "n": "瀬戸内結斗",
   "e": "",
@@ -523,6 +550,15 @@
  },
  {
   "id": "7-9",
+  "n": "誕生日の蒼甫",
+  "e": "",
+  "fx": "heal7,curedebuff",
+  "weight": 0.3,
+  "borderColor": "#22a66b",
+  "img": "images/card-76.webp"
+ },
+ {
+  "id": "7-10",
   "n": "須藤の魅惑",
   "e": "",
   "fx": "heal15",
@@ -531,7 +567,7 @@
   "img": "images/card-34.webp"
  },
  {
-  "id": "7-10",
+  "id": "7-11",
   "n": "幻の上田",
   "e": "",
   "fx": "cleanse,heal20",
@@ -544,7 +580,7 @@
   "n": "102位の雑魚",
   "e": "",
   "fx": "draw2",
-  "weight": 0.4,
+  "weight": 0.6,
   "borderColor": "#e9bd45",
   "img": "images/card-01.webp"
  },
@@ -553,7 +589,7 @@
   "n": "バイク蒼甫",
   "e": "",
   "fx": "exchange",
-  "weight": 0.4,
+  "weight": 0.6,
   "borderColor": "#e9bd45",
   "img": "images/card-02.webp"
  },
@@ -562,7 +598,7 @@
   "n": "新幹線の恨み",
   "e": "",
   "fx": "shuffle",
-  "weight": 0.4,
+  "weight": 0.6,
   "borderColor": "#e9bd45",
   "img": "images/card-03.webp"
  },
@@ -571,7 +607,7 @@
   "n": "ホイッスル",
   "e": "",
   "fx": "again",
-  "weight": 0.3,
+  "weight": 0.5,
   "borderColor": "#e9bd45",
   "img": "images/card-04.webp"
  },
@@ -580,7 +616,7 @@
   "n": "トップギア",
   "e": "",
   "fx": "draw2,again",
-  "weight": 0.35,
+  "weight": 0.55,
   "borderColor": "#e9bd45",
   "img": "images/card-05.webp"
  },
@@ -589,7 +625,7 @@
   "n": "吸い込む蒼甫",
   "e": "",
   "fx": "shuffle,again",
-  "weight": 0.3,
+  "weight": 0.5,
   "borderColor": "#e9bd45",
   "img": "images/card-06.webp"
  },
@@ -598,9 +634,18 @@
   "n": "逆転あるよ",
   "e": "",
   "fx": "exchange,heal5",
-  "weight": 0.35,
+  "weight": 0.5,
   "borderColor": "#e9bd45",
   "img": "images/card-07.webp"
+ },
+ {
+  "id": "8-8",
+  "n": "盗撮",
+  "e": "",
+  "fx": "stealswap",
+  "weight": 0.5,
+  "borderColor": "#e9bd45",
+  "img": "images/card-77.webp"
  },
  {
   "id": "9-1",
