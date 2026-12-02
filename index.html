@@ -108,17 +108,18 @@ button.s{min-height:34px;padding:4px 10px;font-size:14px}
 .logbox .logentry{background:#192538;margin:4px 0;border-radius:8px;border:0;padding:7px;font-size:12px}
 .card,.hand,.ptile{touch-action:pan-x pan-y}
 
-/* 横スライドのプレイヤー欄（通常UI） */
-.pgrid{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x proximity;padding:2px 2px 6px}
-.ptile{flex:0 0 clamp(148px,42vw,196px);flex-direction:column;gap:3px;scroll-snap-align:start}
-.ptop{display:flex;gap:5px}
-.ptile .statusblock{min-height:0;margin:0;padding:2px 5px;font-size:10px;line-height:1.25}
-.ptile .statusblock small{display:block;font-size:9px;margin:0}
-.ptile .rpt{right:3px;top:3px}
+/* 縦並び・5人分程度の表示スペースで縦スクロール（通常UI） */
+.pgrid{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;padding:2px 4px 6px 2px;border:1px solid var(--line);border-radius:12px;background:#0d1624}
+.ptile{flex:0 0 auto;flex-direction:column;gap:4px;scroll-snap-align:start;padding:7px 8px}
+.ptop{display:flex;gap:6px;align-items:center}
+.ptile .statusblock{min-height:0;margin:0;padding:3px 6px;font-size:11px;line-height:1.3}
+.ptile .statusblock small{display:inline;font-size:10px;margin-right:4px}
+.ptile .statusblock div{display:inline}
+.ptile .rpt{right:4px;top:4px}
 .tm{display:inline-block;padding:0 5px;margin-right:3px;border-radius:7px;font-size:10px;background:#7a2c2c;color:#fff}
 .tm1{background:#2c4f7a}
 
-/* ===== シンプルUI（スマホ一画面に複数人一覧） ===== */
+/* ===== シンプルUI（縦並び・5人分程度の枠で縦スクロール） ===== */
 .simple-ui .box{padding:9px;margin:6px 0;border-radius:10px;background:#111926}
 .simple-ui h1{font-size:20px;margin:4px 0 8px}
 .simple-ui h2{font-size:15px;margin:0 0 6px}
@@ -129,23 +130,20 @@ button.s{min-height:34px;padding:4px 10px;font-size:14px}
 .simple-ui button,.simple-ui select,.simple-ui input{min-height:34px;font-size:13px;padding:4px 8px;border-radius:7px}
 .simple-ui button.s{min-height:28px;padding:2px 7px;font-size:11px}
 
-/* 複数人をスマホ1画面にぎゅっと収めるグリッド */
-.simple-ui .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow-x:visible;padding:0;max-height:38dvh;overflow-y:auto}
-@media(min-width:520px){.simple-ui .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.simple-ui .ptile{flex:none;padding:4px 5px;gap:2px;border-width:1.5px;border-radius:8px;background:#152032;box-shadow:none}
+.simple-ui .pgrid{display:flex;flex-direction:column;gap:3px;max-height:245px;overflow-y:auto;overflow-x:hidden;padding:3px 4px 3px 3px;border-radius:10px;background:#0b121d}
+.simple-ui .ptile{flex:0 0 auto;padding:4px 6px;gap:2px;border-width:1.5px;border-radius:8px;background:#152032;box-shadow:none}
 .simple-ui .ptile.cur{border-width:2px}
-.simple-ui .ptop{gap:4px;align-items:center}
-.simple-ui .ptile .tl{flex:0 0 32px}
-.simple-ui .card.mini{flex:0 0 32px;width:32px;border-width:1.5px;border-radius:5px}
+.simple-ui .ptop{gap:5px;align-items:center}
+.simple-ui .ptile .tl{flex:0 0 34px}
+.simple-ui .card.mini{flex:0 0 34px;width:34px;border-width:1.5px;border-radius:5px}
 .simple-ui .card.mini b{font-size:8px;padding:0 1px}
-.simple-ui .pn{font-size:11px;line-height:1.15;padding-right:26px}
-.simple-ui .hp{font-size:13px;min-width:18px}
+.simple-ui .pn{font-size:11px;line-height:1.2;padding-right:28px}
+.simple-ui .hp{font-size:14px;min-width:20px}
 .simple-ui .hprow .bar{height:6px}
-.simple-ui .ptile .hc{font-size:10px;line-height:1.1}
-.simple-ui .ptile .rpt{right:2px;top:2px;min-height:18px;padding:0 4px;font-size:9px}
+.simple-ui .ptile .hc{font-size:10px;line-height:1.15}
+.simple-ui .ptile .rpt{right:3px;top:3px;min-height:18px;padding:0 4px;font-size:9px}
 
-/* 状態表示をコンパクトに1行化 */
-.simple-ui .s-compact{display:flex;flex-wrap:wrap;gap:2px;margin-top:1px;font-size:9px;line-height:1.15}
+.simple-ui .s-compact{display:flex;flex-wrap:wrap;gap:2px;margin-top:1px;font-size:10px;line-height:1.15}
 .simple-ui .s-badge{padding:1px 4px;border-radius:4px;background:#1e3450;color:#d6e7fc;border:1px solid #355782;white-space:nowrap}
 .simple-ui .s-badge.bad{background:#3a1f3d;border-color:#7c3e7e;color:#f4c9ff}
 .simple-ui .s-badge.buff{background:#382e18;border-color:#8a6d2b;color:#ffe59e}
@@ -440,7 +438,7 @@ function vRoom(){
    ? `<div class="ptop"><div class="tl">${lc?cardO(lc,'','mini'):'<div class="card mini empty"><div class="pic"></div><b>前</b></div>'}</div><div class="tr"><span class="pn">${S.m==='team'?`<span class="tm tm${p.tm}">${p.tm?'B':'A'}</span>`:''}${esc(p.n)}${p.id===me?'(自)':''}${p.al?'':'(落)'}</span><div class="hprow"><div class="bar"><i style="width:${Math.min(100,p.hp/30*100)}%;background:${p.hp>=21?'#22c55e':p.hp>=11?'#eab308':'#ef4444'}"></i></div><span class="hp">${p.hp}</span></div><div class="hc">札${p.h.length}${picked?'・選':''}</div></div></div>${compactBadges(p)}`
    : `<div class="ptop"><div class="tl">${lc?cardO(lc,'','mini'):'<div class="card mini empty"><div class="pic"></div><b>前回</b></div>'}</div><div class="tr"><span class="pn">${S.m==='team'?`<span class="tm tm${p.tm}">${p.tm?'B':'A'}</span>`:''}${esc(p.n)}${p.id===me?'(自分)':''}${p.al?'':'(脱落)'}</span><div class="hprow"><div class="bar"><i style="width:${Math.min(100,p.hp/30*100)}%;background:${p.hp>=21?'#22c55e':p.hp>=11?'#eab308':'#ef4444'}"></i></div><span class="hp">${p.hp}</span></div><div class="hc">手札 ${p.h.length}枚${picked?' ・選択中':''}</div></div></div><div class="statusblock"><small>シールド</small><div>${sh(p)}</div></div><div class="statusblock ailments"><small>状態異常</small><div>${ai(p)}</div></div><div class="statusblock"><small>その他</small><div>${ot(p)}</div></div>`;
   return `<div class="ptile ${S.m==='team'?'t'+p.tm:''} ${cur&&cur.id===p.id&&S.ph==='play'?'cur':''} ${p.al?'':'dead'} ${p.id===me?'me':''} ${tg?'tg':''} ${picked?'picked':''}" data-a="tile" data-p="${p.id}">${body}${isHost&&!cpu&&p.id!==me&&pe?`<button class="s rpt" data-a="rep" data-p="${p.id}">通報</button>`:''}</div>`}).join('')}</div>
- ${S.pl.length>2?'<div class="legend">プレイヤー欄は横にスライドできます。</div>':''}<div class="legend">各欄の左上の小さいカードは、その人が前回使ったカードです(長押しで説明)。</div>`;
+ ${S.pl.length>5?'<div class="legend">プレイヤー欄は縦にスクロールできます。</div>':''}<div class="legend">各欄の左上の小さいカードは、その人が前回使ったカードです(長押しで説明)。</div>`;
  const logs=()=>{const L=S.lg,maxShow=simpleUI?2:4,show=logOpen?L:L.slice(0,maxShow);return `<div class="box logbox"><h2>使用ログ <span class="sub">(長押しで効果)</span></h2>${show.map(x=>typeof x==='string'?`<div class="logentry">${esc(x)}</div>`:`<div class="logentry" data-cid="${esc(x.cid)}">${esc(x.text)} <small>長押し</small></div>`).join('')}${L.length>maxShow?`<button class="s" data-a="logtoggle">${logOpen?'閉じる':'すべて見る ('+L.length+')'}</button>`:''}</div>`};
  if(S.ph==='end'){h+=`<div class="big">${esc(S.w)} の勝ち！</div>`+(isHost?`<div class="row"><button class="p" data-a="again" style="width:100%">もう一度</button></div>`:'');return h+logs()}
  if(spec){
