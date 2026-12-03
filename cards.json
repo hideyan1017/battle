@@ -93,7 +93,7 @@
   "id": "1-11",
   "n": "雑魚の上田",
   "e": "",
-  "fx": "dmg1",
+  "fx": "dmg1,1 percentpierce999",
   "weight": 0.9,
   "borderColor": "#e34b4b",
   "img": "images/card-45.webp"
@@ -118,12 +118,30 @@
  },
  {
   "id": "1-14",
-  "n": "確率追撃の上田",
+  "n": "井上の沸点",
   "e": "",
-  "fx": "dmg7,50 percentdmg3",
-  "weight": 0.75,
+  "fx": "dmg10,50 percentdmg5",
+  "weight": 0.65,
   "borderColor": "#e34b4b",
-  "img": "images/card-64.webp"
+  "img": "images/card-81.webp"
+ },
+ {
+  "id": "1-15",
+  "n": "2人の絆",
+  "e": "",
+  "fx": "dmgmulti10-2,30 percentrandom4-1-2",
+  "weight": 0.45,
+  "borderColor": "#e34b4b",
+  "img": "images/card-84.webp"
+ },
+ {
+  "id": "1-16",
+  "n": "インフェルノとう",
+  "e": "",
+  "fx": "dmgall12,selfburn3",
+  "weight": 0.4,
+  "borderColor": "#e34b4b",
+  "img": "images/card-91.webp"
  },
  {
   "id": "2-1",
@@ -165,7 +183,7 @@
   "id": "2-5",
   "n": "音波",
   "e": "",
-  "fx": "random2-1-5",
+  "fx": "random5-2-2",
   "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-51.webp"
@@ -219,7 +237,7 @@
   "id": "2-11",
   "n": "ラグビーボール",
   "e": "",
-  "fx": "random8-1-1",
+  "fx": "random8-1-2",
   "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-73.webp"
@@ -246,10 +264,28 @@
   "id": "2-14",
   "n": "上ハース蒼甫",
   "e": "",
-  "fx": "breakward,dmg5",
+  "fx": "breakward,dmg5,75 percentconfuse2",
   "weight": 0.65,
   "borderColor": "#ef8c32",
   "img": "images/card-79.webp"
+ },
+ {
+  "id": "2-15",
+  "n": "悪魔カプリコ",
+  "e": "",
+  "fx": "pierce5,80 percentpierce8,40 percentburn2",
+  "weight": 0.55,
+  "borderColor": "#ef8c32",
+  "img": "images/card-85.webp"
+ },
+ {
+  "id": "2-16",
+  "n": "運だけの上田",
+  "e": "",
+  "fx": "breakshield,repeat5-3,75 percentrecoil7",
+  "weight": 0.35,
+  "borderColor": "#ef8c32",
+  "img": "images/card-86.webp"
  },
  {
   "id": "3-1",
@@ -282,7 +318,7 @@
   "id": "3-4",
   "n": "黒板アート王",
   "e": "",
-  "fx": "shield2",
+  "fx": "shield2,50 percentpow3",
   "weight": 0.8,
   "borderColor": "#4a78b5",
   "img": "images/card-11.webp"
@@ -327,7 +363,7 @@
   "id": "3-9",
   "n": "傘の須藤",
   "e": "",
-  "fx": "shield2",
+  "fx": "shield2,50 percentheal3",
   "weight": 0.8,
   "borderColor": "#4a78b5",
   "img": "images/card-16.webp"
@@ -358,6 +394,33 @@
   "weight": 0.4,
   "borderColor": "#4a78b5",
   "img": "images/card-68.webp"
+ },
+ {
+  "id": "3-13",
+  "n": "きまぐれの上田",
+  "e": "",
+  "fx": "shield1,50 percentshield1",
+  "weight": 0.6,
+  "borderColor": "#4a78b5",
+  "img": "images/card-83.webp"
+ },
+ {
+  "id": "3-14",
+  "n": "カプ犬",
+  "e": "",
+  "fx": "shield2,25 percentshield2",
+  "weight": 0.6,
+  "borderColor": "#4a78b5",
+  "img": "images/card-87.webp"
+ },
+ {
+  "id": "3-15",
+  "n": "2人は守護者",
+  "e": "",
+  "fx": "shield1,50 percentshield1,50 percentreflect,",
+  "weight": 0.45,
+  "borderColor": "#4a78b5",
+  "img": "images/card-94.webp"
  },
  {
   "id": "4-1",
@@ -468,11 +531,20 @@
   "img": "images/card-24.webp"
  },
  {
+  "id": "5-6",
+  "n": "毒入り納豆",
+  "e": "",
+  "fx": "pow5,,50 percentselfpoison2",
+  "weight": 0.35,
+  "borderColor": "#b77938",
+  "img": "images/card-92.webp"
+ },
+ {
   "id": "6-1",
   "n": "最弱の井上",
   "e": "",
   "fx": "weak5",
-  "weight": 1,
+  "weight": 0.85,
   "borderColor": "#64748b",
   "img": "images/card-18.webp"
  },
@@ -481,9 +553,18 @@
   "n": "たけのこ峰人",
   "e": "",
   "fx": "weak10",
-  "weight": 1,
+  "weight": 0.85,
   "borderColor": "#64748b",
   "img": "images/card-19.webp"
+ },
+ {
+  "id": "6-3",
+  "n": "狂人ピエロ上田",
+  "e": "",
+  "fx": "weak7,50 percentfreeze1",
+  "weight": 0.5,
+  "borderColor": "#64748b",
+  "img": "images/card-93.webp"
  },
  {
   "id": "7-1",
@@ -585,6 +666,24 @@
   "img": "images/card-71.webp"
  },
  {
+  "id": "7-12",
+  "n": "カプリコのマーチ",
+  "e": "",
+  "fx": "heal7,80 percentpow5",
+  "weight": 0.3,
+  "borderColor": "#22a66b",
+  "img": "images/card-88.webp"
+ },
+ {
+  "id": "7-13",
+  "n": "あたり付きチェロス",
+  "e": "",
+  "fx": "heal5,50 percentheal5",
+  "weight": 0.3,
+  "borderColor": "#22a66b",
+  "img": "images/card-89.webp"
+ },
+ {
   "id": "8-1",
   "n": "102位の雑魚",
   "e": "",
@@ -658,12 +757,21 @@
  },
  {
   "id": "8-9",
-  "n": "運命の選択",
+  "n": "850の買い物",
   "e": "",
   "fx": "pickcard",
-  "weight": 0.55,
+  "weight": 0.65,
   "borderColor": "#e9bd45",
-  "img": "images/card-64.webp"
+  "img": "images/card-82.webp"
+ },
+ {
+  "id": "8-10",
+  "n": "とうくんは神を信じない",
+  "e": "",
+  "fx": "randomgod",
+  "weight": 0.05,
+  "borderColor": "#e9bd45",
+  "img": "images/card-65.webp"
  },
  {
   "id": "9-1",
@@ -694,11 +802,11 @@
  },
  {
   "id": "9-4",
-  "n": "神の加護",
+  "n": "神の最高到達",
   "e": "",
   "fx": "godbless4",
-  "weight": 0.2,
+  "weight": 0.15,
   "borderColor": "#ec4899",
-  "img": "images/card-64.webp"
+  "img": "images/card-80.webp"
  }
 ]
