@@ -117,6 +117,15 @@
   "img": "images/card-75.webp"
  },
  {
+  "id": "1-14",
+  "n": "確率追撃の上田",
+  "e": "",
+  "fx": "dmg7,50 percentdmg3",
+  "weight": 0.75,
+  "borderColor": "#e34b4b",
+  "img": "images/card-64.webp"
+ },
+ {
   "id": "2-1",
   "n": "連射の上田",
   "e": "",
@@ -405,6 +414,15 @@
   "img": "images/card-63.webp"
  },
  {
+  "id": "4-7",
+  "n": "抹茶の呪い",
+  "e": "",
+  "fx": "confuse2,poison2,burn1",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-69.webp"
+ },
+ {
   "id": "5-1",
   "n": "笹田パワー",
   "e": "",
@@ -520,15 +538,6 @@
   "weight": 0.25,
   "borderColor": "#22a66b",
   "img": "images/card-30.webp"
- },
- {
-  "id": "4-7",
-  "n": "抹茶の呪い",
-  "e": "",
-  "fx": "confuse2,poison2,burn1,",
-  "weight": 0.5,
-  "borderColor": "#a855f7",
-  "img": "images/card-69.webp"
  },
  {
   "id": "7-7",
@@ -648,6 +657,15 @@
   "img": "images/card-77.webp"
  },
  {
+  "id": "8-9",
+  "n": "運命の選択",
+  "e": "",
+  "fx": "pickcard",
+  "weight": 0.55,
+  "borderColor": "#e9bd45",
+  "img": "images/card-64.webp"
+ },
+ {
   "id": "9-1",
   "n": "神の領域",
   "e": "",
@@ -673,5 +691,14 @@
   "weight": 0.2,
   "borderColor": "#ec4899",
   "img": "images/card-67.webp"
+ },
+ {
+  "id": "9-4",
+  "n": "神の最高到達点",
+  "e": "",
+  "fx": "godbless4",
+  "weight": 0.2,
+  "borderColor": "#ec4899",
+  "img": "images/card-64.webp"
  }
 ]
