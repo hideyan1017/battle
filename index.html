@@ -222,6 +222,21 @@ html.btl .cardzone .actbar .msg:empty{display:none}
 /* スマホ版: カード使用ログは高さ固定(ログが増減しても動かない)。中身だけスクロール */
 html.btl #app>.logbox{flex:none;height:17dvh;min-height:84px;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:6px 0 0}
 html.btl .logbox h2{position:sticky;top:0;background:#102527;margin:0 0 3px;padding:1px 0;z-index:1}
+
+/* スマホ版: 手札は小さく5枚を横一列に表示(6枚目以降は次の段へ) / プレイヤー欄は5人まで一度に表示 */
+html.btl .cardzone{padding:5px 6px}
+html.btl .cardzone .hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;padding:2px 0;margin:3px 0 0;scroll-snap-type:none}
+html.btl .cardzone .hand .card{flex:none;width:auto;min-width:0;border-width:2px;border-radius:7px}
+html.btl .cardzone .hand .card b{font-size:9px;line-height:1.2;padding:2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.btl .cardzone .actbar{gap:4px}
+html.btl .cardzone .actbar button{min-height:32px;padding:2px 6px;font-size:12px}
+html.btl #app>.logbox{height:14dvh;min-height:76px}
+html.btl #app>.pgrid{gap:4px;padding:3px}
+html.btl .pgrid.vmode .ptile{padding:4px 5px}
+
+/* スマホ版: 手札は5枚を横一列に表示、6枚目以降は横スクロール */
+html.btl .cardzone .hand{display:flex;grid-template-columns:none;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+html.btl .cardzone .hand .card{flex:0 0 calc((100% - 16px) / 5);width:calc((100% - 16px) / 5);scroll-snap-align:start}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 // 初期カード: 名前|絵文字|効果  (効果は 種類+数字 をカンマでつなぐ)
