@@ -144,6 +144,33 @@
   "img": "images/card-91.webp"
  },
  {
+  "id": "1-17",
+  "n": "廃課金井上",
+  "e": "",
+  "fx": "75 percentbreakreflect,dmg12,25 percentdmg5",
+  "weight": 0.3,
+  "borderColor": "#e34b4b",
+  "img": "images/card-99.webp"
+ },
+ {
+  "id": "1-18",
+  "n": "未来の林",
+  "e": "",
+  "fx": "dmgmulti6-3,50 percentrandpierce3-3",
+  "weight": 0.4,
+  "borderColor": "#e34b4b",
+  "img": "images/card-101.webp"
+ },
+ {
+  "id": "1-19",
+  "n": "よいしょーの上田",
+  "e": "",
+  "fx": "dmg3,25 percentdmg3,25 percentdmg3,25 percentdmg3",
+  "weight": 0.4,
+  "borderColor": "#e34b4b",
+  "img": "images/card-102.webp"
+ },
+ {
   "id": "2-1",
   "n": "連射の上田",
   "e": "",
@@ -288,6 +315,24 @@
   "img": "images/card-86.webp"
  },
  {
+  "id": "2-17",
+  "n": "江ノ島パートナー",
+  "e": "",
+  "fx": "randpierce2-6",
+  "weight": 0.45,
+  "borderColor": "#ef8c32",
+  "img": "images/card-97.webp"
+ },
+ {
+  "id": "2-18",
+  "n": "アイスない夜を知らない",
+  "e": "",
+  "fx": "maxpierce6-3",
+  "weight": 0.4,
+  "borderColor": "#ef8c32",
+  "img": "images/card-98.webp"
+ },
+ {
   "id": "3-1",
   "n": "水エネルギー",
   "e": "",
@@ -417,10 +462,28 @@
   "id": "3-15",
   "n": "2人は守護者",
   "e": "",
-  "fx": "shield1,50 percentshield1,50 percentreflect,",
+  "fx": "shield1,50 percentshield1,50 percentreflect",
   "weight": 0.45,
   "borderColor": "#4a78b5",
   "img": "images/card-94.webp"
+ },
+ {
+  "id": "3-16",
+  "n": "ブルーメット上田",
+  "e": "",
+  "fx": "shield2,70 percentshield1,40 percentheal7",
+  "weight": 0.35,
+  "borderColor": "#4a78b5",
+  "img": "images/card-103.webp"
+ },
+ {
+  "id": "3-17",
+  "n": "絶対に倒れないピン",
+  "e": "",
+  "fx": "shield5,80 percentrecoil8",
+  "weight": 0.1,
+  "borderColor": "#4a78b5",
+  "img": "images/card-104.webp"
  },
  {
   "id": "4-1",
@@ -484,6 +547,15 @@
   "weight": 0.5,
   "borderColor": "#a855f7",
   "img": "images/card-69.webp"
+ },
+ {
+  "id": "4-8",
+  "n": "熱血指導",
+  "e": "",
+  "fx": "burn4,recoil3",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-105.webp"
  },
  {
   "id": "5-1",
@@ -684,6 +756,15 @@
   "img": "images/card-89.webp"
  },
  {
+  "id": "7-14",
+  "n": "大満足のカプリコ",
+  "e": "",
+  "fx": "regen3-4",
+  "weight": 0.4,
+  "borderColor": "#22a66b",
+  "img": "images/card-96.webp"
+ },
+ {
   "id": "8-1",
   "n": "102位の雑魚",
   "e": "",
@@ -766,10 +847,19 @@
  },
  {
   "id": "8-10",
+  "n": "キングプロハヤティ",
+  "e": "",
+  "fx": "turnorder,50 percentreflect",
+  "weight": 0.45,
+  "borderColor": "#e9bd45",
+  "img": "images/card-64.webp"
+ },
+ {
+  "id": "8-11",
   "n": "とうくんは神を信じない",
   "e": "",
   "fx": "randomgod",
-  "weight": 0.05,
+  "weight": 0.1,
   "borderColor": "#e9bd45",
   "img": "images/card-90.webp"
  },
