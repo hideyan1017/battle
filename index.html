@@ -435,7 +435,7 @@ async function enter(c,r){
  room.onPeers(ch=>{if(isHost&&ch.joined.length&&S)bcast();render()});
  render(1)}
 async function leave(n){const wasCpu=cpu;try{if(room)await room.leave()}catch(e){}
- room=null;S=null;cpu=false;isHost=false;code=null;sel=-1;xmode=false;pmode=false;xpend=null;mTargets=[];view=wasCpu?'title':'lobby';notice=n||'';if(R)R.presence({rid:null,h:null,role:null,t:null,m:null,pv:null,started:null,tmode:null});render(1)}
+ room=null;S=null;cpu=false;isHost=false;code=null;sel=-1;xmode=false;pmode=false;xpend=null;mTargets=[];view=wasCpu?'title':'lobby';notice=n||'';if(R)R.presence({rid:null,h:null,role:null,t:null,m:null,pv:null,started:null,tmode:null});sfxPlay('home');render(1)}
 const bcast=()=>{if(room&&isHost)room.emit('state',S).catch(()=>{})};
 const lg=(s,c=null)=>{S.lg=[c?{text:s,cid:c.id}:s,...S.lg].slice(0,30)};
 
@@ -447,12 +447,12 @@ function startGame(){
  if(ps.length<2){notice='2人以上集まってから始めてください';render(1);return}
  const tm=cfg.mode==='team';
  if(tm&&cfg.team==='manual'&&new Set(ps.map(p=>p.presence.team||0)).size<2){notice='両チームに参加者が必要です';return render(1)}
- S={deadline:Date.now()+TURN_MS,seq:0,ph:'play',m:cfg.mode,tn:0,w:null,lg:['バトル開始！'],pl:ps.map((p,i)=>({id:p.peer,n:String(p.presence.nick||'?').slice(0,8),hp:30,sh:0,pw:0,rf:0,ps:0,fz:0,skip:0,burn:0,confuse:0,weak:0,ward:0,lock:0,revive:0,extra:0,godbless:0,regen:null,actions:1,turns:0,tm:tm?(cfg.team==='manual'?(p.presence.team||0):i%2):i,al:1,h:[rcid(),rcid(),rcid(),rcid(),rcid()]}))};
+ S={deadline:Date.now()+TURN_MS,seq:0,ph:'play',m:cfg.mode,tn:0,w:null,lg:['バトル開始！'],startSfx:Date.now()+':'+(sfxN++),pl:ps.map((p,i)=>({id:p.peer,n:String(p.presence.nick||'?').slice(0,8),hp:30,sh:0,pw:0,rf:0,ps:0,fz:0,skip:0,burn:0,confuse:0,weak:0,ward:0,lock:0,revive:0,extra:0,godbless:0,regen:null,actions:1,turns:0,tm:tm?(cfg.team==='manual'?(p.presence.team||0):i%2):i,al:1,h:[rcid(),rcid(),rcid(),rcid(),rcid()]}))};
  notice='';if(!cpu)R?.presence({started:1});bcast();render(1)}
 function check(){
  const al=S.pl.filter(x=>x.al);
  const over=S.m==='team'?new Set(al.map(x=>x.tm)).size<=1:al.length<=1;
- if(over){S.ph='end';S.w=S.m==='team'?(al[0]?'チーム'+(al[0].tm?'B':'A'):'なし'):(al[0]?al[0].n:'なし')}}
+ if(over){const was=S.ph==='end';S.ph='end';S.w=S.m==='team'?(al[0]?'チーム'+(al[0].tm?'B':'A'):'なし'):(al[0]?al[0].n:'なし');if(!was)S.endSfx=Date.now()+':'+(sfxN++)}}
 function hurt(p,n){let old=p.hp;p.hp=Math.max(0,p.hp-Math.max(0,n));if(!p.hp){if(p.revive){p.revive=0;p.hp=10;lg(p.n+' 復活！')}else p.al=0}return Math.min(old,n)}
 function refill(p){while(p.h.length<5)p.h.push(rcid())}
 function nextTurn(){for(let g=0;g<200;g++){S.tn=(S.tn+1)%S.pl.length;const p=S.pl[S.tn];if(!p.al)continue;if(p.skip){p.skip--;lg(`${p.n}：ターンをスキップ`);continue}p.turns++;if(p.lock)p.lock--;if(p.godbless){p.godbless--;p.pw+=5}if(p.regen&&p.regen.left>0){p.hp=Math.min(30,p.hp+p.regen.amt);p.regen.left--;lg(`${p.n}：リジェネでHP+${p.regen.amt}（残り${p.regen.left}ターン）`);if(p.regen.left<=0)p.regen=null}if(p.mark&&p.turns>=p.mark.at){const t=S.pl.find(x=>x.id===p.mark.id&&x.al);if(t)t.hp=5;delete p.mark}if(p.ps){p.ps--;if(p.sh&&!p.lock)p.sh--;else lg(p.n+"：毒で"+hurt(p,1)+"ダメージ")}if(p.burn){p.burn--;lg(p.n+"：火傷で"+hurt(p,2)+"ダメージ")}check();if(S.ph==='end')return;if(!p.al)continue;if(p.fz){p.fz--;continue}p.actions=p.extra?2:1;p.extra=0;S.deadline=Date.now()+TURN_MS;S.seq++;return}}
@@ -497,7 +497,7 @@ function vEdit(){
  <p class="sub">下のカードをタップして編集 (全${ED.length}枚)</p>${catGrid(ED,x=>`<div data-a="edpick" data-id="${esc(x.id)}">${cardO(x,'',x.id===eid?'sel':'')}<small class="cid">${esc(x.id)}</small></div>`)}`;
  if(c)h+=`<div class="box"><h2>「${esc(c.n)}」(ID ${esc(c.id)}) を編集</h2>
  <div class="fld">名前<input type="text" id="ed-n" maxlength="10" value="${esc(c.n)}"></div>
- <div class="fld">出現重み<input id="ed-weight" type="number" min="0" step="0.1" value="${c.weight??1}">（0で出現なし）</div><div class="fld">画像リンク（600×600推奨） <input type="text" id="ed-img" placeholder="https://example.com/card.png" value="${esc(c.img||'')}" style="width:min(100%,420px)">${c.img?'<button class="s" data-a="edimgdel">画像を消す</button>':''}</div>
+ <div class="fld">出現重み<input type="number" id="ed-weight" type="number" min="0" step="0.1" value="${c.weight??1}">（0で出現なし）</div><div class="fld">画像リンク（600×600推奨） <input type="text" id="ed-img" placeholder="https://example.com/card.png" value="${esc(c.img||'')}" style="width:min(100%,420px)">${c.img?'<button class="s" data-a="edimgdel">画像を消す</button>':''}</div>
  <div class="fld">カードの縁の色 <input type="color" id="ed-border" value="${colOf(c)}" aria-label="カードの縁の色"> <button class="s" data-a="edborderreset">自動色に戻す</button> <span class="sub">${c.borderColor?esc(c.borderColor):"効果に応じた自動色"}</span></div>
  <div class="fld"><b>効果</b> ${fxP(c.fx).map((f,i)=>`<span class="chip">${f.prob<100?`[${f.prob}%] `:''}${esc(DESC[f.k](f.v,f.n,f.l))}<b data-a="fxdel" data-i="${i}">×</b></span>`).join('')||'<span class="sub">(まだありません)</span>'}</div>
  <div class="fld">確率%<input type="number" id="fxp" min="1" max="100" value="100"><select id="fxk">${KINDS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select>数字/人数<input type="number" id="fxv" min="0" max="20" value="2"><span class="sub">回数/ダメ/ターン</span><input type="number" id="fxn" min="1" max="8" value="2">人数<input id="fxl" type="number" min="1" max="8" value="2"><button class="p s" data-a="fxadd">＋ 効果を追加</button></div>
@@ -575,25 +575,58 @@ const vRep=()=>`<div class="modal"><div class="mc"><h2>通報</h2><p>${esc(rep.p
 function setClock(){const el=document.getElementById('clock');if(el&&S)el.textContent=Math.max(0,Math.ceil(((S.ph==='play'?S.deadline:(hostPeer()?.presence.created||joinedAt)+300000)-Date.now())/1000))+'秒'}
 /* ===== 効果音 (WebAudioで生成。音源ファイルは不要) ===== */
 const sfx={vol:(()=>{const v=parseInt(ls.get('sfxVol'));return Number.isFinite(v)?Math.min(100,Math.max(0,v)):60})(),mute:ls.get('sfxMute')==='1',ctx:null,mg:null};
-let lastSfx=null,sfxN=0;
+let lastSfx=null,lastEndSfx=null,lastStartSfx=null,sfxN=0;
 function sfxCtx(){try{if(!sfx.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sfx.ctx=new C();sfx.mg=sfx.ctx.createGain();sfx.mg.connect(sfx.ctx.destination)}if(sfx.ctx.state==='suspended')sfx.ctx.resume();return sfx.ctx}catch(e){return null}}
 ['pointerdown','touchstart','keydown'].forEach(t=>addEventListener(t,()=>{sfxCtx()},{passive:true}));
 function sTone(c,o){const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.t||'sine';os.frequency.setValueAtTime(o.f,t0);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t0+o.d);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(o.g||0.3,t0+(o.a||0.005));g.gain.exponentialRampToValueAtTime(0.0001,t0+o.d);os.connect(g);g.connect(o.out||sfx.mg);os.start(t0);os.stop(t0+o.d+0.05)}
 function sNoise(c,o){const t0=c.currentTime+(o.at||0),n=Math.floor(c.sampleRate*o.d),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type=o.ft||'lowpass';f.frequency.setValueAtTime(o.f,t0);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t0+o.d);const g=c.createGain();g.gain.setValueAtTime(o.g||0.3,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+o.d);s.connect(f);f.connect(g);g.connect(o.out||sfx.mg);s.start(t0)}
 function sfxPlay(k){if(sfx.mute||sfx.vol<=0)return;const c=sfxCtx();if(!c)return;sfx.mg.gain.value=Math.pow(sfx.vol/100,1.5);
- if(k==='select'){sTone(c,{t:'sine',f:700,f2:1000,d:.07,g:.25})}
+ if(k==='click'){sTone(c,{t:'triangle',f:560,f2:780,d:.045,g:.16})}
+ else if(k==='select'){sTone(c,{t:'sine',f:700,f2:1000,d:.07,g:.25})}
  else if(k==='use'){sTone(c,{t:'triangle',f:420,f2:640,d:.12,g:.3});sTone(c,{t:'sine',f:840,at:.06,d:.1,g:.15})}
- else if(k==='attack'){sNoise(c,{d:.22,f:3500,f2:300,g:.5});sTone(c,{t:'sawtooth',f:260,f2:50,d:.25,g:.35});sTone(c,{t:'square',f:900,f2:200,d:.08,g:.1})}
+ else if(k==='attack'){
+  sNoise(c,{ft:'bandpass',d:.14,f:2600,f2:420,g:.55});
+  sTone(c,{t:'sawtooth',f:220,f2:46,d:.19,g:.38,a:.002});
+  sTone(c,{t:'triangle',f:520,f2:110,d:.09,g:.22,a:.002});
+ }
+ else if(k==='ailment'){
+  sTone(c,{t:'sawtooth',f:440,f2:311.13,d:.26,g:.22,a:.01});
+  sTone(c,{t:'triangle',f:622.25,f2:415.3,at:.07,d:.28,g:.2,a:.01});
+  sTone(c,{t:'sine',f:220,f2:155.56,at:.12,d:.32,g:.24,a:.02});
+ }
+ else if(k==='debuff'){
+  sTone(c,{t:'sawtooth',f:330,f2:110,d:.28,g:.26,a:.01});
+  sTone(c,{t:'triangle',f:247,f2:82.41,at:.06,d:.32,g:.24,a:.01});
+ }
+ else if(k==='start'){
+  [392.0,493.88,587.33,783.99].forEach((f,i)=>{
+   sTone(c,{t:'triangle',f,at:i*.085,d:i===3?.55:.18,g:.28,a:.008});
+   sTone(c,{t:'sine',f:f*1.5,at:i*.085,d:i===3?.45:.14,g:.08,a:.008});
+  });
+ }
+ else if(k==='home'){
+  [659.25,523.25,392.0].forEach((f,i)=>{
+   sTone(c,{t:'sine',f,at:i*.075,d:.2,g:.22,a:.006});
+  });
+ }
  else if(k==='heal'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>{sTone(c,{f,at:i*.09,d:.35,g:.22,a:.01});sTone(c,{f:f*2,at:i*.09,d:.25,g:.06,a:.01})})}
+ else if(k==='end'){
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
+   sTone(c,{t:'triangle',f,at:i*.1,d:i===3?.75:.22,g:.28,a:.01});
+   sTone(c,{t:'sine',f:f*2,at:i*.1,d:i===3?.6:.18,g:.08,a:.01});
+  });
+  sTone(c,{t:'triangle',f:523.25,at:.3,d:.75,g:.16,a:.01});
+  sTone(c,{t:'triangle',f:783.99,at:.3,d:.75,g:.16,a:.01});
+ }
  else if(k==='god'){const bus=c.createGain(),dl=c.createDelay(),fb=c.createGain(),wet=c.createGain();dl.delayTime.value=.2;fb.gain.value=.45;wet.gain.value=.55;bus.connect(sfx.mg);bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(sfx.mg);
   [220,329.63,440,554.37].forEach(f=>sTone(c,{t:'triangle',f,d:1.7,g:.16,a:.3,out:bus}));
   sTone(c,{t:'sine',f:110,f2:55,d:.9,g:.4,a:.02,out:bus});
   [880,1108.7,1318.5,1760,2217.5,2637].forEach((f,i)=>sTone(c,{f,at:.12+i*.11,d:.7,g:.11,a:.01,out:bus}));
   setTimeout(()=>{try{bus.disconnect();dl.disconnect();fb.disconnect();wet.disconnect()}catch(e){}},4500)}}
-const GODFX=['godlock','godmark','revive','godbless','randomgod'],ATKFX=['dmgall','poisonall','multi','pierceall','freezeall','randpierce','maxpierce','dmgmulti','random','repeat','pierce','roulette','laststand','halfworld','swaplife','breakshield','breakreflect','breakward'],HEALFX=['heal','healall','regen','cleanse','curepoison','cureburn','cureconfuse','curefreeze','curedebuff'];
-function sfxKind(c,d,a,before){if(d.t==='discard')return'use';const ks=fxP(c.fx).map(f=>f.k);if(ks.some(k=>GODFX.includes(k)))return'god';if(S.pl.some(p=>p.id!==a.id&&p.hp<before[p.id])||needT(c)||ks.some(k=>ATKFX.includes(k)))return'attack';if(S.pl.some(p=>p.hp>before[p.id])||ks.some(k=>HEALFX.includes(k)))return'heal';return'use'}
-function sfxTick(){if(!room){lastSfx=null;return}if(!S)return;if(!S.sfx){if(lastSfx===null)lastSfx='';return}if(lastSfx===null){lastSfx=S.sfx.id;return}if(S.sfx.id!==lastSfx){lastSfx=S.sfx.id;sfxPlay(S.sfx.k)}}
-const vSettings=()=>`<h1>設定</h1><div class="box"><h2>効果音</h2><label class="setrow"><span>音量</span><input id="sfxvol" type="range" min="0" max="100" step="5" value="${sfx.vol}"><b id="sfxvolv">${sfx.vol}</b></label><label class="setrow"><input id="sfxmute" type="checkbox" ${sfx.mute?'checked':''}><span>効果音を消す</span></label><div class="sub" style="margin:8px 0 4px">ためし聴き</div><div class="row"><button class="s" data-a="sfxtest" data-k="select">選択</button><button class="s" data-a="sfxtest" data-k="use">使う</button><button class="s" data-a="sfxtest" data-k="attack">攻撃</button><button class="s" data-a="sfxtest" data-k="heal">回復</button><button class="s" data-a="sfxtest" data-k="god">神</button></div></div><button data-a="title">タイトルへ</button>`;
+const GODFX=['godlock','godmark','revive','godbless','randomgod'],AILFX=['poison','poisonall','freeze','freezeall','burn','confuse','selfpoison','selfburn','selffreeze','selfconfuse'],DEBUFFFX=['weak','selfweak'],ATKFX=['dmg','dmgall','multi','pierceall','randpierce','maxpierce','dmgmulti','random','repeat','pierce','roulette','laststand','halfworld','swaplife','breakshield','breakreflect','breakward'],HEALFX=['heal','healall','regen','cleanse','curepoison','cureburn','cureconfuse','curefreeze','curedebuff'];
+function sfxKind(c,d,a,before){if(d.t==='discard')return'use';const ks=fxP(c.fx).map(f=>f.k);if(ks.some(k=>GODFX.includes(k)))return'god';if(ks.some(k=>AILFX.includes(k)))return'ailment';if(ks.some(k=>DEBUFFFX.includes(k)))return'debuff';if(S.pl.some(p=>p.id!==a.id&&p.hp<before[p.id])||needT(c)||ks.some(k=>ATKFX.includes(k)))return'attack';if(S.pl.some(p=>p.hp>before[p.id])||ks.some(k=>HEALFX.includes(k)))return'heal';return'use'}
+function sfxTick(){if(!room){lastSfx=null;lastEndSfx=null;lastStartSfx=null;return}if(!S)return;if(!S.startSfx){if(lastStartSfx===null)lastStartSfx=''}else if(lastStartSfx===null){lastStartSfx=S.startSfx}else if(S.startSfx!==lastStartSfx){lastStartSfx=S.startSfx;sfxPlay('start')}if(!S.sfx){if(lastSfx===null)lastSfx=''}else if(lastSfx===null){lastSfx=S.sfx.id}else if(S.sfx.id!==lastSfx){lastSfx=S.sfx.id;sfxPlay(S.sfx.k)}if(!S.endSfx){if(lastEndSfx===null)lastEndSfx=''}else if(lastEndSfx===null){lastEndSfx=S.endSfx}else if(S.endSfx!==lastEndSfx){lastEndSfx=S.endSfx;setTimeout(()=>sfxPlay('end'),260)}}
+const vSettings=()=>`<h1>設定</h1><div class="box"><h2>効果音</h2><label class="setrow"><span>音量</span><input id="sfxvol" type="range" min="0" max="100" step="5" value="${sfx.vol}"><b id="sfxvolv">${sfx.vol}</b></label><label class="setrow"><input id="sfxmute" type="checkbox" ${sfx.mute?'checked':''}><span>効果音を消す</span></label><div class="sub" style="margin:8px 0 4px">ためし聴き</div><div class="row"><button class="s" data-a="sfxtest" data-k="click">ボタン</button><button class="s" data-a="sfxtest" data-k="start">試合開始</button><button class="s" data-a="sfxtest" data-k="select">選択</button><button class="s" data-a="sfxtest" data-k="use">使う</button><button class="s" data-a="sfxtest" data-k="attack">攻撃</button><button class="s" data-a="sfxtest" data-k="ailment">状態異常</button><button class="s" data-a="sfxtest" data-k="debuff">デバフ</button><button class="s" data-a="sfxtest" data-k="heal">回復</button><button class="s" data-a="sfxtest" data-k="god">神</button><button class="s" data-a="sfxtest" data-k="home">ホーム戻る</button><button class="s" data-a="sfxtest" data-k="end">試合終了</button></div></div><button data-a="title">タイトルへ</button>`;
 let lastFlash=null;function render(f){
  const old=document.getElementById('app');const sy=window.scrollY;const offsets=[...old.querySelectorAll('.pgrid,.hand,.specchips,.logbox')].map(e=>[e.scrollLeft,e.scrollTop]);
  const ae=document.activeElement;if(!f&&ae&&ae.tagName==='INPUT')return;
@@ -626,16 +659,17 @@ document.addEventListener('change',async e=>{const t=e.target,c=ED&&ED.find(x=>x
  else if(t.id==='ed-img'&&c){const v=t.value.trim();if(v){try{if(/^(images|card-sample)\/card-\d+\.webp$/.test(v)){c.img=v;}else{const u=new URL(v);if(u.protocol!=='https:')throw Error();c.img=u.href;}notice='画像リンクを設定しました';}catch{notice='https:// から始まる画像リンク、または images/ や card-sample/ のパスを入力してください';}}else{delete c.img;notice='画像を削除しました';}}
  if(!t.id.startsWith('ed-')&& !['fxp','fxk','fxv','fxn','fxl','nick','ttl','vis'].includes(t.id))render(1)});
 document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=ED&&ED.find(x=>x.id===eid);
+ if(a!=='sfxtest'&&a!=='leave'&&!(a==='title'&&view!=='title'))sfxPlay('click');
  if(a==='close')modal=0;
  else if(a==='toggleui'){setMobileCompact(!mobileCompact)}
  else if(a==='cpu'){startCPU();return}
  else if(a==='create'){if(!nick){notice='名前を入れてください';return render(1)}cfg.title=(document.getElementById('ttl')||{}).value||'';cfg.vis=(document.getElementById('vis')||{}).value||'pub';isHost=true;notice='';enter(String(100000+Math.floor(Math.random()*900000)),'player');return}
  else if(a==='join'||a==='spec'){if(!nick){notice='名前を入れてください';return render(1)}isHost=false;notice='';enter(b.dataset.c,a==='join'?'player':'spec');return}
  else if(a==='joinc'||a==='specc'){const k=((document.getElementById('jc')||{}).value||'').trim();if(!nick){notice='名前を入れてください';return render(1)}if(!k||!lobbyOf(k).length){notice='そのルームは見つかりません';return render(1)}isHost=false;notice='';enter(k,a==='joinc'?'player':'spec');return}
- else if(a==='title'||a==='lobby'||a==='cards'||a==='rules'||a==='settings'){view=a;notice=''}
+ else if(a==='title'||a==='lobby'||a==='cards'||a==='rules'||a==='settings'){const toHome=a==='title'&&view!=='title';view=a;notice='';if(toHome)sfxPlay('home')}
   else if(a==='sfxtest'){sfxPlay(b.dataset.k);return}
  else if(a==='edit'){if(prompt('管理者パスワード')!=='8735')return;canEd=true;view='edit';ED=null;notice='';eid=0}
- else if(a==='edclose'){canEd=false;view='title';ED=null;notice=''}
+ else if(a==='edclose'){canEd=false;view='title';ED=null;notice='';sfxPlay('home')}
  else if(a==='leave'){leave();return}
  else if(a==='roleplayer'||a==='rolespec'){if(S&&S.ph!=='lobby')return;const r=a==='roleplayer'?'player':'spec';if(r==='player'&&room.peers().filter(p=>p.presence.role==='player'&&!p.isMe).length>=8){notice='参加枠が満員です';return render(1)}role=r;room.presence({role});R.presence({role});notice='';}
  else if(a==='start')startGame();
