@@ -623,7 +623,7 @@ function mqConnect(){
    const c=mqtt.connect(BROKERS[i++],{clientId:'cb_'+MY,clean:true,reconnectPeriod:3000,connectTimeout:6000});
    const to=setTimeout(()=>{c.removeAllListeners();c.end(true);next()},7000);
    c.once('connect',()=>{clearTimeout(to);MQ=c;
-    c.on('message',(t,p)=>chans.forEach(ch=>{if(t.startsWith(ch.pre+'/'))ch.msg(t,String(p))}));
+    c.on('message',(t,p,pk)=>chans.forEach(ch=>{if(t.startsWith(ch.pre+'/'))ch.msg(t,String(p),!!(pk&&pk.retain))}));
     c.on('connect',()=>chans.forEach(ch=>ch.sub()));res(c)});
    c.on('error',()=>{});
   };next()});
@@ -632,7 +632,7 @@ function makeChan(name){
  const pre=NS+'/'+name,mine=pre+'/p/'+MY,pm=new Map(),evh={},pls=[];let me={},closed=false,hb=0,sw=0;
  const mk=id=>{const e=pm.get(id);return{peer:id,presence:e.pr,isMe:id===MY,sameTab:id===MY,updatedAt:e.u,by:null,kind:'viewer',guest:false}};
  const note=(j,l,u)=>{const peers=api.peers();pls.slice().forEach(f=>{try{f({peers,joined:j,left:l,updated:u})}catch(e){}})};
- const pubP=()=>{if(MQ&&MQ.connected&&!closed)MQ.publish(mine,JSON.stringify({p:me}),{retain:true})};
+ const pubP=()=>{if(MQ&&MQ.connected&&!closed)MQ.publish(mine,JSON.stringify({p:me,ts:Date.now()}),{retain:true})};
  const self=()=>{if(!pm.has(MY))pm.set(MY,{pr:me,u:Date.now(),s:Date.now()})};
  const api={pre,mine,
   peers(){self();return[...pm.keys()].map(mk)},
@@ -643,11 +643,12 @@ function makeChan(name){
   onPeers(f){pls.push(f);return()=>{const i=pls.indexOf(f);if(i>=0)pls.splice(i,1)}},
   connected:()=>!!(MQ&&MQ.connected),
   sub(){if(MQ)MQ.subscribe([pre+'/p/+',pre+'/e/+'])},
-  msg(t,s){
+  msg(t,s,rt){
    if(t.startsWith(pre+'/p/')){
     const id=t.slice(pre.length+3);if(id===MY)return;
     if(!s){if(pm.has(id)){const o=mk(id);pm.delete(id);note([],[o],[])}return}
-    let pr;try{pr=JSON.parse(s).p||{}}catch(e){return}
+    let pr,ts;try{const j=JSON.parse(s);pr=j.p||{};ts=j.ts}catch(e){return}
+    if(rt){const age=ts?Date.now()-ts:Infinity;if(age>25000){if(age>60000&&MQ&&MQ.connected)try{MQ.publish(t,'',{retain:true})}catch(e){}return}}
     const e=pm.get(id);
     if(!e){pm.set(id,{pr,u:Date.now(),s:Date.now()});note([mk(id)],[],[])}
     else{const ch=JSON.stringify(e.pr)!==JSON.stringify(pr);e.pr=pr;e.s=Date.now();if(ch){e.u=Date.now();note([],[],[mk(id)])}}
