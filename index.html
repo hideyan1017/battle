@@ -216,6 +216,12 @@ html.btl #app>.logbox{flex:0 1 auto;min-height:0;max-height:15dvh;margin:6px 0 0
 .pgrid.vmode .statusblock small{font-size:9px}
 .pgrid.vmode .statusblock .sc{font-size:9px;padding:1px 3px}
 .pgrid.vmode .ptile .rpt{right:2px;top:2px;min-height:18px;font-size:9px;padding:0 3px}
+
+html.btl .cardzone .actbar .msg:empty{display:none}
+
+/* スマホ版: カード使用ログは高さ固定(ログが増減しても動かない)。中身だけスクロール */
+html.btl #app>.logbox{flex:none;height:17dvh;min-height:84px;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:6px 0 0}
+html.btl .logbox h2{position:sticky;top:0;background:#102527;margin:0 0 3px;padding:1px 0;z-index:1}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 // 初期カード: 名前|絵文字|効果  (効果は 種類+数字 をカンマでつなぐ)
@@ -519,24 +525,24 @@ const chipsH=p=>{
  h+=`<div class="pgrid ${mobileCompact?'vmode':''}">${orderedPl.map(p=>{
   const tg=myTurn&&sc&&!xmode&&!pmode&&canTarget(kind,mine,p),picked=mTargets.includes(p.id),lc=p.lc&&CM[p.lc],pe=room.peers().find(x=>x.peer===p.id);
   return `<div class="ptile ${S.m==='team'?'t'+p.tm:''} ${cur&&cur.id===p.id&&S.ph==='play'?'cur':''} ${p.al?'':'dead'} ${p.id===me?'me':''} ${tg?'tg':''} ${picked?'picked':''}" data-a="tile" data-p="${p.id}"><div class="ptop"><div class="tl">${lc?cardO(lc,'','mini'):'<div class="card mini empty"><div class="pic"></div><b>前回</b></div>'}</div><div class="tr"><span class="pn">${S.m==='team'?`<span class="tm tm${p.tm}">${p.tm?'B':'A'}</span>`:''}${esc(p.n)}${p.id===me?'(自分)':''}${p.al?'':'(脱落)'}</span><div class="hprow"><div class="bar"><i style="width:${Math.min(100,p.hp/30*100)}%;background:${p.hp>=21?'#22c55e':p.hp>=11?'#eab308':'#ef4444'}"></i></div><span class="hp">${p.hp}</span></div><div class="hc">手札 ${p.h.length}枚${picked?' ・選択中':''}</div></div></div>${mobileCompact?chipsH(p):`<div class="statusrow"><div class="statusblock"><small>シールド</small><div>${sh(p)}</div></div><div class="statusblock ailments"><small>状態異常</small><div>${ai(p)}</div></div><div class="statusblock"><small>その他</small><div>${ot(p)}</div></div></div>`}${isHost&&!cpu&&p.id!==me&&pe?`<button class="s rpt" data-a="rep" data-p="${p.id}">通報</button>`:''}</div>`}).join('')}</div>
- ${mobileCompact?'<div class="legend">プレイヤー欄は縦にスクロールできます。脱落した人は一番下に行きます。</div>':(S.pl.length>2?'<div class="legend">プレイヤー欄は横にスライドできます。</div>':'')}<div class="legend">各欄の左上の小さいカードは、その人が前回使ったカードです(長押しで説明)。</div>`;
- const logs=()=>{const L=S.lg,show=logOpen?L:L.slice(0,4);return `<div class="box logbox ${mobileCompact?'gzone':''}"><h2>カード使用ログ <span class="sub">(長押しで効果)</span></h2>${show.map(x=>typeof x==='string'?`<div class="logentry">${esc(x)}</div>`:`<div class="logentry" data-cid="${esc(x.cid)}">${esc(x.text)} <small>長押し</small></div>`).join('')}${L.length>4?`<button class="s" data-a="logtoggle">${logOpen?'閉じる':'すべて見る ('+L.length+')'}</button>`:''}</div>`};
+ ${mobileCompact?'':(S.pl.length>2?'<div class="legend">プレイヤー欄は横にスライドできます。</div>':'')}${mobileCompact?'':'<div class="legend">各欄の左上の小さいカードは、その人が前回使ったカードです(長押しで説明)。</div>'}`;
+ const logs=()=>{const L=S.lg,show=logOpen?L:L.slice(0,4);return `<div class="box logbox ${mobileCompact?'gzone':''}"><h2>カード使用ログ${mobileCompact?'':' <span class="sub">(長押しで効果)</span>'}</h2>${show.map(x=>typeof x==='string'?`<div class="logentry">${esc(x)}</div>`:`<div class="logentry" data-cid="${esc(x.cid)}">${esc(x.text)}${mobileCompact?'':' <small>長押し</small>'}</div>`).join('')}${L.length>4?`<button class="s" data-a="logtoggle">${logOpen?'閉じる':'すべて見る ('+L.length+')'}</button>`:''}</div>`};
  if(S.ph==='end'){h+=`<div class="big">${esc(S.w)} の勝ち！</div>`+(isHost?`<div class="row"><button class="p" data-a="again" style="width:100%">もう一度</button></div>`:'');return h+logs()}
  if(spec){
   const sp=S.pl.find(x=>x.id===specSel)||cur;
   h+=`<div class="box cardzone"><h2>手札を見る</h2><div class="specchips">${S.pl.map(p=>`<button class="${p.id===sp.id?'on':''}" data-a="specpick" data-p="${p.id}">${esc(p.n)}${p.id===cur.id?' (行動中)':''}${p.al?'':' (脱落)'}</button>`).join('')}</div><b>${esc(sp.n)}の手札 (${sp.h.length}枚)</b><div class="wrapgrid">${sp.h.map(id=>cardH(id)).join('')}</div></div>`;
   return h+logs()}
  let msg,btns='';
- if(!myTurn)msg=`${esc(cur.n)} の番です。カードを長押しすると説明が見られます`;
+ if(!myTurn)msg=`${esc(cur.n)} の番です${mobileCompact?'':'。カードを長押しすると説明が見られます'}`;
  else if(pmode){msg='どの系統のカードを引くか選んでね';btns='<button class="d" data-a="pickcat" data-cat="atk">攻撃</button><button class="p" data-a="pickcat" data-cat="def">シールド</button><button class="g" data-a="pickcat" data-cat="heal">回復</button><button class="cancel" data-a="cancel">やめる</button>'}
  else if(xmode){msg=fxP(sc.fx).some(f=>f.k==='stealswap')?'相手と交換する自分のカードを、手札からえらんでね':'交換して捨てるカードを、手札からえらんでね';btns='<button data-a="cancel">やめる</button>'}
- else if(!sc)msg='<b>あなたの番です。</b>使うカードをえらんでね(長押しで説明)';
+ else if(!sc)msg='<b>あなたの番です。</b>使うカードをえらんでね'+(mobileCompact?'':'(長押しで説明)');
  else if(kind==='multienemy'){
   const mf=multiFx(sc),max=mf?mf.n:1;
-  msg=`<b>${esc(sc.n)}</b>：${esc(descOf(sc))}<br>相手のプレイヤー欄をタップして選択 (${mTargets.length}/${max}人)`;
+  msg=mobileCompact?`選択 ${mTargets.length}/${max}人`:`<b>${esc(sc.n)}</b>：${esc(descOf(sc))}<br>相手のプレイヤー欄をタップして選択 (${mTargets.length}/${max}人)`;
   btns=(mTargets.length?'<button class="g" data-a="usemulti">確定して使う</button>':'')+'<button class="discard" data-a="discard">捨てる</button><button class="cancel" data-a="cancel">やめる</button>';
  }
- else{msg=`<b>${esc(sc.n)}</b>：${esc(descOf(sc))}<br>${kind==='enemy'?'相手のプレイヤー欄をタップ':kind==='support'?(S.m==='team'?'自分か味方のプレイヤー欄をタップ':'自分のプレイヤー欄をタップ'):'だれかのプレイヤー欄をタップ、または「使う」'}`;
+ else{msg=mobileCompact?'':`<b>${esc(sc.n)}</b>：${esc(descOf(sc))}<br>${kind==='enemy'?'相手のプレイヤー欄をタップ':kind==='support'?(S.m==='team'?'自分か味方のプレイヤー欄をタップ':'自分のプレイヤー欄をタップ'):'だれかのプレイヤー欄をタップ、または「使う」'}`;
   btns=(kind!=='enemy'?'<button class="g" data-a="use">使う</button>':'')+'<button class="discard" data-a="discard">捨てる</button><button class="cancel" data-a="cancel">やめる</button>'}
  h+=`<div class="cardzone"><div class="actbar"><div class="msg">${msg}</div>${btns}</div><div class="hand">${mine.h.map((id,i)=>cardH(id,`data-ci="${i}"`,sel===i?'sel':xmode?'tg':'')).join('')}</div></div>`;
  return h+logs()}
