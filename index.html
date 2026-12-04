@@ -146,6 +146,49 @@ button.s{min-height:34px;padding:4px 10px;font-size:14px}
 /* 図鑑左上固定戻るボタン */
 .cat-wrap{padding-top:46px}
 .fixed-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:8;background:#15283fee;backdrop-filter:blur(4px);box-shadow:0 4px 12px #000a;border-color:var(--gold)}
+
+/* ===== v5: ガタつき対策 / ヘッダー固定 / 状態異常チップ ===== */
+body{min-height:100dvh}
+@media(max-width:700px){body{background:linear-gradient(#1a2a42,#0a1220 55%) no-repeat;background-attachment:scroll}}
+.battlehead{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;flex-wrap:nowrap;gap:6px;min-height:52px;background:#151f30;box-shadow:0 4px 10px #0009}
+.battlehead .bh-t{flex:1;min-width:0}
+.battlehead small,.battlehead h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.battlehead h2{line-height:1.25}
+.battlehead .timer{flex:0 0 auto;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
+.battlehead button{flex:0 0 auto;white-space:nowrap}
+.battlehead.myturn{border-color:var(--gold);box-shadow:0 0 14px #f0c87988,0 4px 10px #0009}
+.battlehead.myturn h2{color:var(--gold)}
+
+/* 状態異常チップ (スマホ.ver) */
+.pgrid.vmode .ptile{min-height:60px}
+.pgrid.vmode .ptop{flex:0 0 42%}
+.pgrid.vmode .hc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgrid.vmode .statusrow.chipsrow{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;justify-content:flex-start;gap:3px;padding-right:34px}
+.sc{display:inline-flex;align-items:center;font-size:11px;line-height:1.25;font-weight:700;padding:2px 6px;border-radius:8px;white-space:nowrap;background:#1c3a5c;border:1px solid #4a74a8;color:#dcebff}
+.sc.bad{background:#4a2147;border-color:#b06ad0;color:#ffe0ff}
+.sc.ps{background:#3d2054;border-color:#b06ad0}
+.sc.bn{background:#5a2a14;border-color:#f08a3c;color:#ffe3cc}
+.sc.fz{background:#103a4d;border-color:#5ccfee;color:#d6f6ff}
+.sc.cf{background:#54203f;border-color:#f06ab0;color:#ffe0f2}
+.sc.lk{background:#3a3a3a;border-color:#a0a0a0;color:#eee}
+.sc.sd{background:#173c5c;border-color:#5aa0e0;color:#d8ecff}
+.sc.ot{background:#3a3220;border-color:#a8873f;color:#ffe9b0}
+.sc.ot.wk{background:#4a2a2a;border-color:#d06a6a;color:#ffd6d6}
+.sc.none{background:transparent;border-color:#2c4a6e;color:#6f86a3;font-weight:400}
+
+/* スマホ.ver: 画面全体を固定してガタつきゼロ (ヘッダー上・手札下に固定、プレイヤー欄だけスクロール) */
+html.btl{overflow:hidden;height:100%}
+html.btl body{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden;overscroll-behavior:none}
+html.btl #app{height:100%;display:flex;flex-direction:column;padding:6px 8px;max-width:760px;overflow:hidden}
+html.btl #app>:not(.pgrid){flex:none}
+html.btl #app>.pgrid{flex:1 1 0;min-height:0;max-height:none}
+html.btl .battlehead{position:static;margin:0 0 6px}
+html.btl .legend{display:none}
+html.btl .note{margin:2px 0 4px;font-size:12px}
+html.btl .big{margin:4px;font-size:20px}
+html.btl .cardzone{margin:6px 0 0;max-height:46dvh;overflow-y:auto}
+html.btl .cardzone .actbar .msg{min-height:3.4em;max-height:6em;overflow-y:auto}
+html.btl #app>.logbox{flex:0 1 auto;min-height:0;max-height:15dvh;margin:6px 0 0}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 // 初期カード: 名前|絵文字|効果  (効果は 種類+数字 をカンマでつなぐ)
@@ -370,7 +413,7 @@ async function doReport(p){
 function sendAct(d){d.seq=S.seq;sel=-1;xmode=false;pmode=false;xpend=null;mTargets=[];if(isHost)apply(myPeer(),d);else if(room)room.emit('act',d).catch(()=>{});render(1)}
 
 /* ---- views ---- */
-const uiBtn=()=>`<button class="s uibtn ${mobileCompact?'on':''}" data-a="toggleui">スマホ.ver: ${mobileCompact?'ON':'OFF'}</button>`;
+const uiBtn=sh=>`<button class="s uibtn ${mobileCompact?'on':''}" data-a="toggleui">${sh?'📱 ':'スマホ.ver: '}${mobileCompact?'ON':'OFF'}</button>`;
 const vTitle=()=>`<div class="title"><div class="logo">Immortal Kuroda</div><hr><div class="sub">〜結末は黒田のみ知っている〜</div>
 <div class="menu"><button class="p" data-a="lobby">遊ぶ</button><button class="cpu" data-a="cpu">CPU 1v1</button><button class="cards" data-a="cards">カード図鑑</button><button class="rules" data-a="rules">遊び方</button><button class="g" data-a="edit">管理者モード</button></div></div>`;
 const vRules=()=>`<h1>遊び方</h1><div class="box"><ol class="rules"><li>最大8人で戦います。みんなHP30からスタート。HPが0になったら負けです。</li><li>自分の番に、手札から1枚えらんで使います。使うと新しいカードが1枚くばられます。</li><li>「相手1人に」と書いてあるカードは、使うカードをえらんだあとに、相手をタップします。</li><li>個人戦は最後に残った1人の勝ち。チーム戦はAチーム・Bチームに分かれて、相手チームを全員たおせば勝ちです。</li><li>毒は自分の番が来るたびに1ダメージ。氷は次の番を1回休みます。バリアはダメージを1回ふせぎます。</li><li>カードを<b>長押し</b>すると、くわしい効果が見られます。</li><li>カードをえらんだら、プレイヤー欄をタップして使います。相手を選ぶカードは相手、全体カードはだれでも、防御や回復のカードは自分(チーム戦は味方も)をタップ。</li><li>プレイヤー欄の左にある小さいカードは、その人が前回使ったカードです。長押しで説明が見られます。</li><li>ホストは、こまった人を「通報」でルームから出せます。観戦も自由にできます。</li></ol></div><button data-a="title">タイトルへ</button>`;
@@ -426,11 +469,28 @@ function vRoom(){
  const sh=p=>[p.sh&&`防御 ${p.sh}回`,p.rf&&'反射',p.ward&&'状態異常無効',p.lock&&`封印 ${p.lock}ターン`].filter(Boolean).join(' / ')||'なし';
  const ai=p=>[[p.ps,'毒'],[p.burn,'火傷'],[p.fz,'氷結'],[p.confuse,'混乱']].filter(x=>x[0]).map(x=>`${x[1]} ${x[0]}ターン`).join(' / ')||'なし';
  const ot=p=>[p.pw&&`攻撃 +${p.pw}`,p.weak&&`攻撃 -${p.weak}`,p.regen&&`回復+${p.regen.amt}(${p.regen.left}ターン)`,p.godbless&&'最高到達点',p.revive&&'復活',p.mark&&'神の宣告'].filter(Boolean).join(' / ')||'なし';
+const chipsH=p=>{
+ const L=[],C=(c,t)=>L.push(`<span class="sc ${c}">${t}</span>`);
+ if(p.ps)C('bad ps',`☠毒 ${p.ps}ターン`);
+ if(p.burn)C('bad bn',`🔥火傷 ${p.burn}ターン`);
+ if(p.fz)C('bad fz',`❄氷結 ${p.fz}ターン`);
+ if(p.confuse)C('bad cf',`💫混乱 ${p.confuse}ターン`);
+ if(p.sh)C('sd',`🛡防御 ${p.sh}回`);
+ if(p.rf)C('sd','🔁反射');
+ if(p.ward)C('sd','✨状態異常無効');
+ if(p.lock)C('bad lk',`🔒封印 ${p.lock}ターン`);
+ if(p.pw)C('ot',`⚔攻撃 +${p.pw}`);
+ if(p.weak)C('ot wk',`⚔攻撃 -${p.weak}`);
+ if(p.regen)C('ot',`💚回復+${p.regen.amt}(${p.regen.left}ターン)`);
+ if(p.godbless)C('ot','👑最高到達点');
+ if(p.revive)C('ot','♻復活');
+ if(p.mark)C('bad lk','⚠神の宣告');
+ return `<div class="statusrow chipsrow">${L.join('')||'<span class="sc none">状態なし</span>'}</div>`};
  const orderedPl=mobileCompact?[...S.pl].sort((a,b)=>(a.al?0:1)-(b.al?0:1)):S.pl;
- let h=`<div class="battlehead"><div style="flex:1;min-width:0"><small>ルーム ${code} · ${pubTag} · ${modeTag}</small><h2>${S.ph==='end'?'試合終了':spec?'観戦モード':myTurn?'あなたのターン':esc(cur.n)+' のターン'}</h2></div>${S.ph==='play'?`<div class="timer">残り <b id="clock"></b></div>`:''}${uiBtn()}<button class="s" data-a="leave">${cpu?'ホームへ':'退出'}</button></div>${noteH}`;
+ let h=`<div class="battlehead ${myTurn?'myturn':''}"><div class="bh-t"><small>ルーム ${code} · ${pubTag} · ${modeTag}</small><h2>${S.ph==='end'?'試合終了':spec?'観戦モード':myTurn?'あなたのターン':esc(cur.n)+' のターン'}</h2></div>${S.ph==='play'?`<div class="timer">⏱<b id="clock"></b></div>`:''}${uiBtn(1)}<button class="s" data-a="leave">${cpu?'ホームへ':'退出'}</button></div>${noteH}`;
  h+=`<div class="pgrid ${mobileCompact?'vmode':''}">${orderedPl.map(p=>{
   const tg=myTurn&&sc&&!xmode&&!pmode&&canTarget(kind,mine,p),picked=mTargets.includes(p.id),lc=p.lc&&CM[p.lc],pe=room.peers().find(x=>x.peer===p.id);
-  return `<div class="ptile ${S.m==='team'?'t'+p.tm:''} ${cur&&cur.id===p.id&&S.ph==='play'?'cur':''} ${p.al?'':'dead'} ${p.id===me?'me':''} ${tg?'tg':''} ${picked?'picked':''}" data-a="tile" data-p="${p.id}"><div class="ptop"><div class="tl">${lc?cardO(lc,'','mini'):'<div class="card mini empty"><div class="pic"></div><b>前回</b></div>'}</div><div class="tr"><span class="pn">${S.m==='team'?`<span class="tm tm${p.tm}">${p.tm?'B':'A'}</span>`:''}${esc(p.n)}${p.id===me?'(自分)':''}${p.al?'':'(脱落)'}</span><div class="hprow"><div class="bar"><i style="width:${Math.min(100,p.hp/30*100)}%;background:${p.hp>=21?'#22c55e':p.hp>=11?'#eab308':'#ef4444'}"></i></div><span class="hp">${p.hp}</span></div><div class="hc">手札 ${p.h.length}枚${picked?' ・選択中':''}</div></div></div><div class="statusrow"><div class="statusblock"><small>シールド</small><div>${sh(p)}</div></div><div class="statusblock ailments"><small>状態異常</small><div>${ai(p)}</div></div><div class="statusblock"><small>その他</small><div>${ot(p)}</div></div></div>${isHost&&!cpu&&p.id!==me&&pe?`<button class="s rpt" data-a="rep" data-p="${p.id}">通報</button>`:''}</div>`}).join('')}</div>
+  return `<div class="ptile ${S.m==='team'?'t'+p.tm:''} ${cur&&cur.id===p.id&&S.ph==='play'?'cur':''} ${p.al?'':'dead'} ${p.id===me?'me':''} ${tg?'tg':''} ${picked?'picked':''}" data-a="tile" data-p="${p.id}"><div class="ptop"><div class="tl">${lc?cardO(lc,'','mini'):'<div class="card mini empty"><div class="pic"></div><b>前回</b></div>'}</div><div class="tr"><span class="pn">${S.m==='team'?`<span class="tm tm${p.tm}">${p.tm?'B':'A'}</span>`:''}${esc(p.n)}${p.id===me?'(自分)':''}${p.al?'':'(脱落)'}</span><div class="hprow"><div class="bar"><i style="width:${Math.min(100,p.hp/30*100)}%;background:${p.hp>=21?'#22c55e':p.hp>=11?'#eab308':'#ef4444'}"></i></div><span class="hp">${p.hp}</span></div><div class="hc">手札 ${p.h.length}枚${picked?' ・選択中':''}</div></div></div>${mobileCompact?chipsH(p):`<div class="statusrow"><div class="statusblock"><small>シールド</small><div>${sh(p)}</div></div><div class="statusblock ailments"><small>状態異常</small><div>${ai(p)}</div></div><div class="statusblock"><small>その他</small><div>${ot(p)}</div></div></div>`}${isHost&&!cpu&&p.id!==me&&pe?`<button class="s rpt" data-a="rep" data-p="${p.id}">通報</button>`:''}</div>`}).join('')}</div>
  ${mobileCompact?'<div class="legend">プレイヤー欄は縦にスクロールできます。脱落した人は一番下に行きます。</div>':(S.pl.length>2?'<div class="legend">プレイヤー欄は横にスライドできます。</div>':'')}<div class="legend">各欄の左上の小さいカードは、その人が前回使ったカードです(長押しで説明)。</div>`;
  const logs=()=>{const L=S.lg,show=logOpen?L:L.slice(0,4);return `<div class="box logbox ${mobileCompact?'gzone':''}"><h2>カード使用ログ <span class="sub">(長押しで効果)</span></h2>${show.map(x=>typeof x==='string'?`<div class="logentry">${esc(x)}</div>`:`<div class="logentry" data-cid="${esc(x.cid)}">${esc(x.text)} <small>長押し</small></div>`).join('')}${L.length>4?`<button class="s" data-a="logtoggle">${logOpen?'閉じる':'すべて見る ('+L.length+')'}</button>`:''}</div>`};
  if(S.ph==='end'){h+=`<div class="big">${esc(S.w)} の勝ち！</div>`+(isHost?`<div class="row"><button class="p" data-a="again" style="width:100%">もう一度</button></div>`:'');return h+logs()}
@@ -454,11 +514,12 @@ function vRoom(){
  return h+logs()}
 const vModal=()=>{const c=CM[modal]||(ED&&ED.find(x=>x.id===modal));if(!c)return'';return `<div class="modal" data-a="close"><div class="mc" style="border-color:${colOf(c)}"><div class="pic" style="--c:${colOf(c)}">${c.img?`<img src="${esc(c.img)}" alt="${esc(c.e)}" onerror="this.onerror=null;this.src='images/card-64.webp'">`:`<img src="images/card-64.webp" alt="カード画像">`}</div><h2>${esc(c.n)}</h2><p>${esc(descOf(c))}</p><p class="sub">${esc(catName(c))}</p></div></div>`};
 const vRep=()=>`<div class="modal"><div class="mc"><h2>通報</h2><p>${esc(rep.presence.nick||'この人')}を通報して、ルームから出します。よろしいですか？</p><div class="row"><button class="p" data-a="repok">通報する</button><button class="repno" data-a="repno">やめる</button></div></div></div>`;
+function setClock(){const el=document.getElementById('clock');if(el&&S)el.textContent=Math.max(0,Math.ceil(((S.ph==='play'?S.deadline:(hostPeer()?.presence.created||joinedAt)+300000)-Date.now())/1000))+'秒'}
 let lastFlash=null;function render(f){
- const old=document.getElementById('app');const offsets=[...old.querySelectorAll('.pgrid,.hand,.specchips,.logbox')].map(e=>[e.scrollLeft,e.scrollTop]);
+ const old=document.getElementById('app');const sy=window.scrollY;const offsets=[...old.querySelectorAll('.pgrid,.hand,.specchips,.logbox')].map(e=>[e.scrollLeft,e.scrollTop]);
  const ae=document.activeElement;if(!f&&ae&&ae.tagName==='INPUT')return;
  const v=room?vRoom():view==='lobby'?vLobby():view==='cards'?vCards():view==='rules'?vRules():view==='edit'?vEdit():vTitle();
- old.classList.remove('battle');document.getElementById('app').innerHTML=v+(modal?vModal():'')+(rep?vRep():'');[...old.querySelectorAll('.pgrid,.hand,.specchips,.logbox')].forEach((e,i)=>{if(offsets[i]){e.scrollLeft=offsets[i][0];e.scrollTop=offsets[i][1]}});if(S?.flash&&S.flash.id!==lastFlash){lastFlash=S.flash.id;for(const f of S.flash.items){const target=[...old.querySelectorAll('.ptile')].find(e=>e.dataset.p===f.id)?.querySelector('.pn');if(!target)continue;const q=target.getBoundingClientRect(),el=document.createElement('div');el.textContent=Math.abs(f.n)+(f.n<0?' ダメージ':' 回復');Object.assign(el.style,{position:'fixed',left:q.left+'px',top:q.top+'px',background:f.n<0?'#dc2626':'#16a34a',color:'white',padding:'6px 12px',borderRadius:'8px',fontWeight:'bold',zIndex:9999,pointerEvents:'none'});document.body.append(el);el.animate([{transform:'translateY(45px)',opacity:1},{transform:'translateY(0)',opacity:1,offset:.65},{opacity:0}],{duration:950}).onfinish=()=>el.remove()}}}
+ old.classList.remove('battle');document.documentElement.classList.toggle('btl',!!(room&&S&&S.ph!=='lobby'&&mobileCompact));document.getElementById('app').innerHTML=v+(modal?vModal():'')+(rep?vRep():'');if(!document.documentElement.classList.contains('btl'))window.scrollTo(0,sy);setClock();[...old.querySelectorAll('.pgrid,.hand,.specchips,.logbox')].forEach((e,i)=>{if(offsets[i]){e.scrollLeft=offsets[i][0];e.scrollTop=offsets[i][1]}});if(S?.flash&&S.flash.id!==lastFlash){lastFlash=S.flash.id;for(const f of S.flash.items){const target=[...old.querySelectorAll('.ptile')].find(e=>e.dataset.p===f.id)?.querySelector('.pn');if(!target)continue;const q=target.getBoundingClientRect(),el=document.createElement('div');el.textContent=Math.abs(f.n)+(f.n<0?' ダメージ':' 回復');Object.assign(el.style,{position:'fixed',left:q.left+'px',top:q.top+'px',background:f.n<0?'#dc2626':'#16a34a',color:'white',padding:'6px 12px',borderRadius:'8px',fontWeight:'bold',zIndex:9999,pointerEvents:'none'});document.body.append(el);el.animate([{transform:'translateY(45px)',opacity:1},{transform:'translateY(0)',opacity:1,offset:.65},{opacity:0}],{duration:950}).onfinish=()=>el.remove()}}}
 
 /* ---- events ---- */
 let tm=null,lp=0;
