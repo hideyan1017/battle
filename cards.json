@@ -192,7 +192,7 @@
   "id": "1-22",
   "n": "逝きますよー",
   "e": "",
-  "fx": "selfconfuse1,gacha25-dmg12,75-dmgall15",
+  "fx": "selfpoison1,gacha25-dmg12,75-dmgall15",
   "weight": 0.1,
   "borderColor": "#e34b4b",
   "img": "images/card-119.webp"
