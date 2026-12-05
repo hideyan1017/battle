@@ -67,7 +67,7 @@
   "n": "モノマネ蒼甫",
   "e": "",
   "fx": "breakshield,dmg5",
-  "weight": 0.8,
+  "weight": 0.6,
   "borderColor": "#e34b4b",
   "img": "images/card-42.webp"
  },
@@ -103,7 +103,7 @@
   "n": "最強の蒼甫",
   "e": "",
   "fx": "breakshield,dmg7",
-  "weight": 0.6,
+  "weight": 0.4,
   "borderColor": "#e34b4b",
   "img": "images/card-72.webp"
  },
@@ -136,7 +136,7 @@
  },
  {
   "id": "1-16",
-  "n": "インフェルノとう",
+  "n": "エゴ放つとう",
   "e": "",
   "fx": "dmgall12,selfburn3",
   "weight": 0.4,
@@ -165,10 +165,37 @@
   "id": "1-19",
   "n": "よいしょーの上田",
   "e": "",
-  "fx": "dmg3,25 percentdmg3,25 percentdmg3,25 percentdmg3",
+  "fx": "dmg3,75 percentdmg5,50 percentdmg7,25 percentdmg10",
   "weight": 0.4,
   "borderColor": "#e34b4b",
   "img": "images/card-102.webp"
+ },
+ {
+  "id": "1-20",
+  "n": "どっちなんだ二択",
+  "e": "",
+  "fx": "gacha50-recoil10,50-breakshield,dmg10",
+  "weight": 0.35,
+  "borderColor": "#b5483f",
+  "img": "images/card-114.webp"
+ },
+ {
+  "id": "1-21",
+  "n": "雑魚と最強",
+  "e": "",
+  "fx": "gacha90-dmg1,10-breakshield,dmg15",
+  "weight": 0.35,
+  "borderColor": "#e34b4b",
+  "img": "images/card-115.webp"
+ },
+ {
+  "id": "1-22",
+  "n": "逝きますよー",
+  "e": "",
+  "fx": "selfconfuse1,gacha25-dmg12,75-dmgall15",
+  "weight": 0.1,
+  "borderColor": "#e34b4b",
+  "img": "images/card-119.webp"
  },
  {
   "id": "2-1",
@@ -333,6 +360,33 @@
   "img": "images/card-98.webp"
  },
  {
+  "id": "2-19",
+  "n": "エリートは命を惜しまない",
+  "e": "",
+  "fx": "recoil5,gacha50-randpierce3-8,50-random3-3-3",
+  "weight": 0.3,
+  "borderColor": "#c9722f",
+  "img": "images/card-108.webp"
+ },
+ {
+  "id": "2-20",
+  "n": "調子いい850",
+  "e": "",
+  "fx": "selfconfuse2,randpierce3-5,80 percentrandpierce3-3",
+  "weight": 0.2,
+  "borderColor": "#ef8c32",
+  "img": "images/card-120.webp"
+ },
+ {
+  "id": "2-21",
+  "n": "トリケラトプスの怒り",
+  "e": "",
+  "fx": "hpmatch",
+  "weight": 0.2,
+  "borderColor": "#c9722f",
+  "img": "images/card-109.webp"
+ },
+ {
   "id": "3-1",
   "n": "水エネルギー",
   "e": "",
@@ -486,11 +540,29 @@
   "img": "images/card-104.webp"
  },
  {
+  "id": "3-18",
+  "n": "まだ仲良くやりたい",
+  "e": "",
+  "fx": "shield4,shieldfoe1",
+  "weight": 0.4,
+  "borderColor": "#4a78b5",
+  "img": "images/card-113.webp"
+ },
+ {
+  "id": "3-19",
+  "n": "幽霊の気まぐれ",
+  "e": "",
+  "fx": "shield2,gacha50-reflect,50-shieldfoe1",
+  "weight": 0.5,
+  "borderColor": "#4a78b5",
+  "img": "images/card-118.webp"
+ },
+ {
   "id": "4-1",
   "n": "魅惑のウエーリン",
   "e": "",
   "fx": "confuse2",
-  "weight": 1,
+  "weight": 0.85,
   "borderColor": "#a855f7",
   "img": "images/card-57.webp"
  },
@@ -499,7 +571,7 @@
   "n": "ハチさん",
   "e": "",
   "fx": "poison4",
-  "weight": 1,
+  "weight": 0.85,
   "borderColor": "#a855f7",
   "img": "images/card-58.webp"
  },
@@ -508,7 +580,7 @@
   "n": "井上の切断",
   "e": "",
   "fx": "freeze1",
-  "weight": 1,
+  "weight": 0.85,
   "borderColor": "#a855f7",
   "img": "images/card-59.webp"
  },
@@ -517,7 +589,7 @@
   "n": "インドイトウ",
   "e": "",
   "fx": "burn3",
-  "weight": 1,
+  "weight": 0.85,
   "borderColor": "#a855f7",
   "img": "images/card-60.webp"
  },
@@ -535,7 +607,7 @@
   "n": "顔も声もブス",
   "e": "",
   "fx": "poison5,weak3,recoil1",
-  "weight": 1,
+  "weight": 0.85,
   "borderColor": "#a855f7",
   "img": "images/card-63.webp"
  },
@@ -556,6 +628,15 @@
   "weight": 0.5,
   "borderColor": "#a855f7",
   "img": "images/card-105.webp"
+ },
+ {
+  "id": "4-9",
+  "n": "飽き性のとう",
+  "e": "",
+  "fx": "rpoison3,rburn3,rconfuse2,rfreeze1",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-64.webp"
  },
  {
   "id": "5-1",
@@ -580,7 +661,7 @@
   "n": "ギター林",
   "e": "",
   "fx": "pow4",
-  "weight": 1,
+  "weight": 0.9,
   "borderColor": "#b77938",
   "img": "images/card-22.webp"
  },
@@ -612,6 +693,24 @@
   "img": "images/card-92.webp"
  },
  {
+  "id": "5-7",
+  "n": "革命前夜の幕開け",
+  "e": "",
+  "fx": "pow10,selffreeze1",
+  "weight": 0.25,
+  "borderColor": "#b77938",
+  "img": "images/card-116.webp"
+ },
+ {
+  "id": "5-8",
+  "n": "美女とブスのコンビ",
+  "e": "",
+  "fx": "pow2,doublepow",
+  "weight": 0.3,
+  "borderColor": "#b77938",
+  "img": "images/card-117.webp"
+ },
+ {
   "id": "6-1",
   "n": "最弱の井上",
   "e": "",
@@ -637,6 +736,15 @@
   "weight": 0.5,
   "borderColor": "#64748b",
   "img": "images/card-93.webp"
+ },
+ {
+  "id": "6-4",
+  "n": "はちみーの沈殿",
+  "e": "",
+  "fx": "weakall4",
+  "weight": 0.5,
+  "borderColor": "#64748b",
+  "img": "images/card-112.webp"
  },
  {
   "id": "7-1",
@@ -765,6 +873,15 @@
   "img": "images/card-96.webp"
  },
  {
+  "id": "7-15",
+  "n": "小腹を満たすとうくん",
+  "e": "",
+  "fx": "healmissing",
+  "weight": 0.45,
+  "borderColor": "#22a66b",
+  "img": "images/card-110.webp"
+ },
+ {
   "id": "8-1",
   "n": "102位の雑魚",
   "e": "",
@@ -856,6 +973,15 @@
  },
  {
   "id": "8-11",
+  "n": "ミラクルカプリコ",
+  "e": "",
+  "fx": "dropsteal3",
+  "weight": 0.35,
+  "borderColor": "#e9bd45",
+  "img": "images/card-107.webp"
+ },
+ {
+  "id": "8-12",
   "n": "とうくんは神を信じない",
   "e": "",
   "fx": "randomgod",
@@ -895,8 +1021,17 @@
   "n": "神の最高到達",
   "e": "",
   "fx": "godbless4",
-  "weight": 0.15,
+  "weight": 0.12,
   "borderColor": "#ec4899",
   "img": "images/card-80.webp"
+ },
+ {
+  "id": "9-5",
+  "n": "神の方程式",
+  "e": "",
+  "fx": "godpierce3",
+  "weight": 0.15,
+  "borderColor": "#ec4899",
+  "img": "images/card-106.webp"
  }
 ]
