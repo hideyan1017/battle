@@ -823,7 +823,7 @@ const vSettings=()=>`<h1>設定</h1>
   const inviteBannerHTML=()=>topInvitation?`<div class="invitebanner" role="alert" aria-live="assertive"><strong>🔔 ${esc(topInvitation.who)}から対戦に招待されました！</strong><div class="sub">ルーム ${esc(topInvitation.code)} に参加しますか？</div><div class="row"><button class="g" data-a="invitejoin">参加する</button><button class="s" data-a="invitedismiss">あとで</button></div></div>`:'';
   const GODLINE={godlock:'ここより先は、神の領域',godmark:'汝に、裁きを宣告する',revive:'まだ終わらせない。よみがえれ！',godbless:'今こそ、頂へ',randomgod:'神なんて信じない……はずだった',godpierce:'解は出た。防ぐ術は、ない'};
 /* 雑魚の上田の外れ演出：[見出し, セリフ, 絵文字, 動き] */
-const MISS=[['スカッ','あれ？ 当たらなかった……','💨','dash'],['ズコー！','足がもつれただけです','🍌','fall'],['爆睡','むにゃ……あと5分……','💤','sleep'],['不発','火薬、湿ってたわ','🧨','shrink'],['帰宅','今日はもう帰ります','🏠','away'],['腹痛','ちょ、トイレ行ってくる','🚽','shiver'],['逆風','風が悪い。風のせい','🌪️','spin'],['氷点下','……今の、すべった？','🧊','freeze'],['回線落ち','通信が、不安定、で、す','📶','glitch'],['土下座','調子乗りました！','🙇','bow'],['鳥に邪魔された','おい、返せ！ 俺の必殺技！','🐦','dash'],['本気（当社比）','これが俺の全力だ（1ダメ）','🐜','shrink']];
+const MISS=[['雑魚は俺','あれ？ 当たらなかった……','','dash'],['ブスボイス','俺はどうせクソ人間だから','','fall'],['寝ます','おやすみなさい！！','💤','sleep'],['絶対に勝って見せる！！','まだその時では無かった','','shrink'],['帰宅','今日はもう帰ります','','away'],['失禁','ちょ、トイレ行ってくる','','shiver'],['風邪ひいた','今日バイト休みます','','spin'],['もしかして俺ってバカ？','普通にテスト赤点','','freeze'],['萎え落ち','萎えたわ。やめます！','','glitch'],['土下座','すいません！！！！','','bow'],['鳥の糞','頭に落ちてきたんだけど！','','dash'],['おい！メテオ！','これが俺の全力だ！','','shrink']];
 /* ランダム神：[結果名, セリフ, 色相] */
 const PICK={godlock:['神の領域','信じない？ なら盾ごと封じよう',220],godmark:['神の宣告','信じない者には、裁きを',300],revive:['奇跡の復活','え、生き返れるの？ 信じます！',90],godbless:['神の最高到達','神はいた……俺だった！',0],godpierce:['神の方程式','計算上、神は存在する',170]};
 let cutSeen=null,cutQ=[],cutBusy=false;
