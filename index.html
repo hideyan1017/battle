@@ -303,7 +303,7 @@ html.btl #app>.logbox{height:12dvh;min-height:70px}
   /* 画像の描画負荷を抑え、表示位置を安定させる */
   .cat > div{content-visibility:auto;contain-intrinsic-size:auto 150px}
   .pic img{display:block;aspect-ratio:1/1;object-fit:cover}
-  </style><script src=="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
+  </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 // 初期カード: 名前|絵文字|効果  (効果は 種類+数字 をカンマでつなぐ)
 const BASE=[
@@ -529,33 +529,56 @@ let R=null,DB=null,A=null,room=null,S=null,isHost=false,code=null,role='player',
     const friendMailPrefix=()=>NS+'/friendmail/'+uid.slice(0,6)+'/';
     const friendMailTopic=(prefix,from)=>NS+'/friendmail/'+prefix+'/'+from;
     const validUid=x=>typeof x==='string'&&/^[a-f0-9]{24}$/.test(x);
-    function sendFriendMail(prefix,type,extra={}){
-     if(!MQ?.connected||!/^[a-f0-9]{6}$/.test(prefix))return false;
-     MQ.publish(friendMailTopic(prefix,uid),JSON.stringify({type,to:prefix,from:uid,nick:profileName(profile,nick||'名無し').slice(0,12),at:Date.now(),...extra}),{qos:1,retain:true});
-     return true;
-    }
-    function receiveFriendMail(topic,raw){
-     const pre=friendMailPrefix();if(!MQ?.connected||!topic.startsWith(pre)||!raw)return;
-     let d;try{d=JSON.parse(raw)}catch(e){return}
-     if(!validUid(d.from)||topic!==pre+d.from||d.from===uid||d.to!==uid.slice(0,6)||!['request','accept'].includes(d.type))return;
-     const age=Date.now()-Number(d.at);
-     if(!Number.isFinite(age)||age< -60000||age>30*24*60*60*1000){MQ.publish(topic,'',{retain:true,qos:1});return}
-     const who=String(d.nick||'名無し').slice(0,12);
-     if(d.type==='request'){
-       if(!friends[d.from]&&!requests.some(x=>x.id===d.from)){
-         requests.push({id:d.from,nick:who});
-         addAlert(who+'からフレンド申請が届きました');
-         showSystemNotification('フレンド申請',who+'から申請が届きました');
-         saveSocial();render(1);
+    // 申請用の通信は全ブローカーにつなぐ(相手と別のサーバーになって届かないのを防ぐ)
+     let mailClients=[],rejected=readJSON('battleRejected',{});
+     const MAIL_MAX_AGE=30*24*60*60*1000;
+     const mailOnline=()=>mailClients.filter(c=>c.connected);
+     function sendFriendMail(prefix,type,extra={}){
+      const cs=mailOnline();if(!cs.length||!/^[a-f0-9]{6}$/.test(prefix))return false;
+      const msg=JSON.stringify({type,to:prefix,from:uid,nick:profileName(profile,nick||'名無し').slice(0,12),at:Date.now(),...extra});
+      cs.forEach(c=>c.publish(friendMailTopic(prefix,uid),msg,{qos:1,retain:true}));
+      return true;
+     }
+     // 承認待ちの申請は、接続するたびに送り直す
+     function flushPending(){
+      Object.entries(pendingSent).forEach(([v,at])=>{
+       if(Date.now()-at>MAIL_MAX_AGE){delete pendingSent[v];savePending()}else sendFriendMail(v,'request',{at});
+      });
+     }
+     function receiveFriendMail(c,topic,raw){
+      const pre=friendMailPrefix();if(!topic.startsWith(pre)||!raw)return;
+      let d;try{d=JSON.parse(raw)}catch(e){return}
+      if(!validUid(d.from)||topic!==pre+d.from||d.from===uid||d.to!==uid.slice(0,6)||!['request','accept'].includes(d.type))return;
+      const clear=()=>c.publish(topic,'',{retain:true,qos:1});
+      const age=Date.now()-Number(d.at);
+      // 端末の時計のずれは1日まで許す
+      if(!Number.isFinite(age)||age< -86400000||age>MAIL_MAX_AGE){clear();return}
+      const who=String(d.nick||'名無し').slice(0,12);
+      if(d.type==='request'){
+       if(friends[d.from]){clear();sendFriendMail(d.from.slice(0,6),'accept');return}
+       if(rejected[d.from]!==d.at&&!requests.some(x=>x.id===d.from)){
+        requests.push({id:d.from,nick:who,at:d.at});
+        addAlert(who+'からフレンド申請が届きました');
+        showSystemNotification('フレンド申請',who+'から申請が届きました');
+        saveSocial();render(1);
        }
-     }else if(d.type==='accept'&&pendingSent[d.from.slice(0,6)]){
+      }else if(pendingSent[d.from.slice(0,6)]){
        friends[d.from]=who;delete pendingSent[d.from.slice(0,6)];savePending();
        addAlert(who+'とフレンドになりました');saveSocial();render(1);
+      }
+      clear();
      }
-     MQ.publish(topic,'',{retain:true,qos:1});
-    }
-    function subscribeFriendMail(){if(MQ?.connected)MQ.subscribe(friendMailPrefix()+'+',{qos:1})}
-    const seenInvites=new Set();
+     function mailStart(){
+      if(mailClients.length||!window.mqtt)return;
+      mailClients=BROKERS.map((url,i)=>{
+       const c=mqtt.connect(url,{clientId:'cbm'+i+'_'+MY,clean:true,reconnectPeriod:3000,connectTimeout:6000});
+       c.on('connect',()=>{c.subscribe(friendMailPrefix()+'+',{qos:1});flushPending()});
+       c.on('message',(t,p)=>receiveFriendMail(c,t,String(p)));
+       c.on('error',()=>{});
+       return c;
+      });
+     }
+     const seenInvites=new Set();
   function receiveMailbox(topic,raw){
    const prefix=NS+'/mail/'+uid+'/';if(!topic.startsWith(prefix)||!MQ?.connected||!raw)return;
    let d;try{d=JSON.parse(raw)}catch(e){return}
@@ -947,17 +970,17 @@ document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const 
        if(!/^[a-f0-9]{6}$/.test(v))notice='プレイヤーIDは6文字の英数字で入力してください';
        else if(v===uid.slice(0,6))notice='自分自身には申請できません';
        else if(Object.keys(friends).some(id=>id.slice(0,6)===v))notice='すでにフレンドです';
-       else if(pendingSent[v])notice='このIDにはすでに申請を送っています';
+       else if(pendingSent[v]){pendingSent[v]=Date.now();savePending();notice=sendFriendMail(v,'request',{at:pendingSent[v]})?'もう一度送りました':'接続できたら自動で送ります'}
        else if(sendFriendMail(v,'request')){pendingSent[v]=Date.now();savePending();notice='フレンド申請を預けました。相手が次回接続したときに届きます';}
-       else notice='通信できません。オンライン接続を確認してください';
+       else{pendingSent[v]=Date.now();savePending();notice='今は接続できないので保存しました。接続できたら自動で送ります'}
      }
    else if(a==='copyplayerid'){try{await navigator.clipboard.writeText(playerID(uid));notice='プレイヤーIDをコピーしました'}catch(e){notice='コピーできません。IDを手動でコピーしてください'}}
    else if(a==='enablepush'){notice=await enableNotifications();}
    else if(a==='copytransfer'){const text=document.getElementById('transferout')?.value||'';if(!text){transferMessage='先にコードを発行してください'}else try{await navigator.clipboard.writeText(text);transferMessage='コードをコピーしました'}catch(e){transferMessage='コピーできませんでした。コードを選択してコピーしてください'}}
    else if(a==='friendrequest'){const p=onlineUser(b.dataset.id);if(p&&emitSocial(b.dataset.id,'request'))notice='フレンド申請を送信しました';else notice='相手がオフラインです'}
    else if(a==='friendaccept'){const q=requests.find(r=>r.id===b.dataset.id);if(q){if(!sendFriendMail(q.id.slice(0,6),'accept')){notice='通信できません。接続してから承認してください';}else{friends[q.id]=q.nick;requests=requests.filter(r=>r.id!==q.id);emitSocial(q.id,'accept');saveSocial();notice='フレンドに追加しました（相手がオフラインなら次回接続時に反映）'}}}
-        else if(a==='friendcancel'){const v=b.dataset.id;if(pendingSent[v]){if(MQ?.connected)MQ.publish(friendMailTopic(v,uid),'',{qos:1,retain:true});delete pendingSent[v];savePending();notice='申請を取り消しました'}}
-     else if(a==='friendreject'){requests=requests.filter(r=>r.id!==b.dataset.id);saveSocial()}
+        else if(a==='friendcancel'){const v=b.dataset.id;if(pendingSent[v]){mailOnline().forEach(c=>c.publish(friendMailTopic(v,uid),'',{qos:1,retain:true}));delete pendingSent[v];savePending();notice='申請を取り消しました'}}
+     else if(a==='friendreject'){const q=requests.find(r=>r.id===b.dataset.id);if(q){rejected[q.id]=q.at;ls.set('battleRejected',JSON.stringify(rejected))}requests=requests.filter(r=>r.id!==b.dataset.id);saveSocial()}
    else if(a==='friendremove'){delete friends[b.dataset.id];delete friendCache[b.dataset.id];saveSocial()}
    else if(a==='friendinvite'){notice=queueRoomInvite(b.dataset.id)?'フレンドに招待を送りました。オフラインなら次の接続時に表示されます':'招待できません。ルーム内でオンライン接続を確認してください'}
    else if(a==='openroomfriends'){if(S&&S.ph!=='lobby')return;roomFriendPicker=true;notice=''}
@@ -968,7 +991,7 @@ document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const 
    else if(a==='alertjoin'){const item=alerts.find(x=>x.id===b.dataset.id);if(item?.action?.code&&!room){if(!R||!lobbyOf(item.action.code).length)notice='ルームが見つかりません';else{isHost=false;notice='';enter(item.action.code,'player');return}}else notice='先に現在のルームを退出してください'}
    else if(a==='clearalerts'){alerts=[];saveSocial()}
    else if(a==='transfermake'){try{const payload={v:1,uid,nick,stats,cpuStats,pvpStats,profile,friends};const data=new TextEncoder().encode(JSON.stringify(payload));let raw='';data.forEach(x=>raw+=String.fromCharCode(x));const c=btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');transferGenerated='IK1-'+c;document.getElementById('transferout').value=transferGenerated;transferMessage='コードを安全な場所に保存してください';return}catch(e){transferMessage='コードを発行できませんでした'}}
-   else if(a==='transferload'){try{let str=(document.getElementById('transferin')?.value||'').replace(/[\s\u200B-\u200D\uFEFF]/g,'');str=str.slice(Math.max(0,str.indexOf('IK1-')));if(!str.startsWith('IK1-')||str.length>3000000)throw Error();str=str.slice(4).replace(/-/g,'+').replace(/_/g,'/');const bytes=Uint8Array.from(atob(str),c=>c.charCodeAt(0));const d=JSON.parse(new TextDecoder().decode(bytes));if(d.v!==1||! /^[a-f0-9]{24}$/.test(d.uid)||!d.stats||typeof d.stats.games!=='number'||!d.friends||typeof d.friends!=='object'||Array.isArray(d.friends))throw Error();const previousUid=uid;uid=d.uid;if(MQ?.connected){MQ.unsubscribe(NS+'/mail/'+previousUid+'/+');MQ.unsubscribe(NS+'/friendmail/'+previousUid.slice(0,6)+'/+');subscribeMailbox();subscribeFriendMail()}nick=String(d.nick||'').slice(0,8);stats=d.stats;cpuStats=d.cpuStats||blankStats();pvpStats=d.pvpStats||blankStats();profile=cleanProfile(d.profile);friends=d.friends;friendCache=d.friendCache||{};requests=[];alerts=[];pendingSent={};savePending();ls.set('socialId',uid);ls.set('nick',nick);saveSocial();announce();transferDraft='';transferMessage='引き継ぎが完了しました';}catch(e){transferMessage='コードを読み込めませんでした。最初の「IK1-」から最後まで全部コピーできているか確認してください'}}
+   else if(a==='transferload'){try{let str=(document.getElementById('transferin')?.value||'').replace(/[\s\u200B-\u200D\uFEFF]/g,'');str=str.slice(Math.max(0,str.indexOf('IK1-')));if(!str.startsWith('IK1-')||str.length>3000000)throw Error();str=str.slice(4).replace(/-/g,'+').replace(/_/g,'/');const bytes=Uint8Array.from(atob(str),c=>c.charCodeAt(0));const d=JSON.parse(new TextDecoder().decode(bytes));if(d.v!==1||! /^[a-f0-9]{24}$/.test(d.uid)||!d.stats||typeof d.stats.games!=='number'||!d.friends||typeof d.friends!=='object'||Array.isArray(d.friends))throw Error();const previousUid=uid;uid=d.uid;if(MQ?.connected){MQ.unsubscribe(NS+'/mail/'+previousUid+'/+');subscribeMailbox();mailClients.forEach(c=>{c.unsubscribe(NS+'/friendmail/'+previousUid.slice(0,6)+'/+');if(c.connected)c.subscribe(friendMailPrefix()+'+',{qos:1})})}nick=String(d.nick||'').slice(0,8);stats=d.stats;cpuStats=d.cpuStats||blankStats();pvpStats=d.pvpStats||blankStats();profile=cleanProfile(d.profile);friends=d.friends;friendCache=d.friendCache||{};requests=[];alerts=[];pendingSent={};savePending();ls.set('socialId',uid);ls.set('nick',nick);saveSocial();announce();transferDraft='';transferMessage='引き継ぎが完了しました';}catch(e){transferMessage='コードを読み込めませんでした。最初の「IK1-」から最後まで全部コピーできているか確認してください'}}
    else if(a==='sfxtest'){sfxPlay(b.dataset.k);return}
  else if(a==='edit'){pwAsk=true;pwErr='';setTimeout(()=>{const x=document.getElementById('pwin');if(x)x.focus()},80)}
   else if(a==='pwno'){pwAsk=false}
@@ -1018,8 +1041,8 @@ function mqConnect(){
    const c=mqtt.connect(BROKERS[i++],{clientId:'cb_'+MY,clean:true,reconnectPeriod:3000,connectTimeout:6000});
    const to=setTimeout(()=>{c.removeAllListeners();c.end(true);next()},7000);
    c.once('connect',()=>{clearTimeout(to);MQ=c;
-    c.on('message',(t,p,pk)=>{receiveMailbox(t,String(p));receiveFriendMail(t,String(p));chans.forEach(ch=>{if(t.startsWith(ch.pre+'/'))ch.msg(t,String(p),!!(pk&&pk.retain))})});
-    c.on('connect',()=>{chans.forEach(ch=>ch.sub());subscribeMailbox();subscribeFriendMail()});subscribeMailbox();subscribeFriendMail();res(c)});
+    c.on('message',(t,p,pk)=>{receiveMailbox(t,String(p));chans.forEach(ch=>{if(t.startsWith(ch.pre+'/'))ch.msg(t,String(p),!!(pk&&pk.retain))})});
+    c.on('connect',()=>{chans.forEach(ch=>ch.sub());subscribeMailbox()});subscribeMailbox();res(c)});
    c.on('error',()=>{});
   };next()});
  return mqP}
@@ -1058,6 +1081,7 @@ function makeChan(name){
  };
  return api}
 async function netInit(){
+  mailStart();
  try{await mqConnect()}catch(e){return null}
  const L=makeChan('lobby');await L.start();
  L.join=async n=>{const c=makeChan(n);await c.start();return c};
