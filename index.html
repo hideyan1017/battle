@@ -644,7 +644,7 @@ async function enter(c,r){
  if(r==='player'&&lobbyOf(c).filter(p=>p.presence.role==='player').length>=8)r='spec';
  try{room=await R.join('r'+c)}catch(e){notice='ルームに入れませんでした';render(1);return}
  code=c;role=r;view='room';S=null;sel=-1;mTargets=[];joinedAt=Date.now();
- room.presence({nick,role,host:isHost?1:0,team:0,created:isHost?Date.now():0});
+ room.presence({uid,nick,role,host:isHost?1:0,team:0,created:isHost?Date.now():0});
  R.presence({nick,rid:c,h:isHost?1:0,t:cfg.title,m:cfg.mode,tmode:cfg.team,role,created:isHost?Date.now():0,pv:isHost&&cfg.vis==='pri'?1:0});
  room.on('state',m=>{const h=hostPeer();if(h&&m.peer===h.peer&&!isHost){S=m.data;render(1)}});
  room.on('expire',m=>{const h=hostPeer();if(h&&m.peer===h.peer)leave('待機時間終了')});
@@ -695,8 +695,8 @@ const vTitle=()=>`<div class="title"><div class="logo">Immortal Kuroda</div><hr>
 const vRules=()=>`<h1>遊び方</h1><div class="box"><ol class="rules"><li>最大8人で戦います。みんなHP30からスタート。HPが0になったら負けです。</li><li>自分の番に、手札から1枚えらんで使います。使うと新しいカードが1枚くばられます。</li><li>「相手1人に」と書いてあるカードは、使うカードをえらんだあとに、相手をタップします。</li><li>個人戦は最後に残った1人の勝ち。チーム戦はAチーム・Bチームに分かれて、相手チームを全員たおせば勝ちです。</li><li>毒は自分の番が来るたびに1ダメージ。氷は次の番を1回休みます。バリアはダメージを1回ふせぎます。</li><li>カードを<b>長押し</b>すると、くわしい効果が見られます。</li><li>カードをえらんだら、プレイヤー欄をタップして使います。相手を選ぶカードは相手、全体カードはだれでも、防御や回復のカードは自分(チーム戦は味方も)をタップ。</li><li>プレイヤー欄の左にある小さいカードは、その人が前回使ったカードです。長押しで説明が見られます。</li><li>ホストは、こまった人を「通報」でルームから出せます。観戦も自由にできます。</li></ol></div><button data-a="title">タイトルへ</button>`;
 function vLobby(){
  const ppl=R?R.peers():[];const rooms={};
- ppl.forEach(p=>{const q=p.presence;if(q.rid){const r=rooms[q.rid]=rooms[q.rid]||{c:q.rid,n:0,s:0,t:'',m:'solo'};if(q.role==='player')r.n++;else r.s++;if(q.h){r.t=q.t||'';r.m=q.m;r.pv=q.pv;r.started=q.started;r.host=true;r.created=q.created}}});
- const rl=Object.values(rooms).filter(r=>r.host&&!r.pv&&(r.started||Date.now()-r.created<300000)).map(r=>`<div class="room"><div><b>${esc(r.t||'ルーム '+r.c)}</b> <span class="tag">${r.m==='team'?'チーム戦':'個人戦'}</span> <span class="tag">${r.n}/8人</span> ${r.started?'<span class="tag">対戦中</span>':''} <span class="tag">観戦 ${r.s}</span></div><div class="row"><button class="g s" data-a="join" data-c="${r.c}" ${r.n>=8||r.started?'disabled':''}>遊ぶ</button><button class="s" data-a="spec" data-c="${r.c}">観戦</button></div></div>`).join('');
+ ppl.forEach(p=>{const q=p.presence;if(q.rid){const r=rooms[q.rid]=rooms[q.rid]||{c:q.rid,n:0,s:0,t:'',m:'solo'};if(q.role==='player')r.n++;else r.s++;if(q.h){r.t=q.t||'';r.m=q.m;r.pv=q.pv;r.started=q.started;r.host=true;r.created=q.created;r.uid=q.uid;r.nick=q.nick}}});
+ const rl=Object.values(rooms).filter(r=>r.host&&!r.pv&&(r.started||Date.now()-r.created<300000)).map(r=>`<div class="room"><div><b${frAttr(r.uid,r.nick)}>${esc(r.t||'ルーム '+r.c)}</b> <span class="tag">${r.m==='team'?'チーム戦':'個人戦'}</span> <span class="tag">${r.n}/8人</span> ${r.started?'<span class="tag">対戦中</span>':''} <span class="tag">観戦 ${r.s}</span></div><div class="row"><button class="g s" data-a="join" data-c="${r.c}" ${r.n>=8||r.started?'disabled':''}>遊ぶ</button><button class="s" data-a="spec" data-c="${r.c}">観戦</button></div></div>`).join('');
  const lob=ppl.filter(p=>!p.presence.rid).map(p=>esc(p.presence.nick||'名無し')+(p.isMe?'(あなた)':'')).join('、');
  return `<h1>ロビー</h1>${notice?`<p class="note">${esc(notice)}</p>`:''}
  ${R?'':'<div class="box note">今はオンラインにつながっていません。通信を確認して、ページを読み込み直してください。</div>'}
@@ -759,7 +759,7 @@ function vRoom(){
   h+=`<div class="box rolebox"><h2>参加モード</h2><div class="row"><button class="${role==='player'?'g':''}" data-a="roleplayer" ${role==='player'?'disabled':''}>対戦参加</button><button class="${role==='spec'?'g':''}" data-a="rolespec" ${role==='spec'?'disabled':''}>観戦</button></div></div><p>待機残り <b id="clock"></b></p>`;
   if(manual)h+=`<div class="box"><h2>チームをえらぶ</h2><div class="row"><button data-a="teamA">チームA</button><button data-a="teamB">チームB</button></div></div>`;
   if(lobbyOf(code).some(p=>p.presence.pv))h+=`<p class="sub">ルームコード <b>${code}</b> を友だちに教えてください。</p>`;
-  h+=`<div class="box"><h2>メンバー</h2>${ps.map(p=>`<div class="room"><span>${p.presence.host?'<span class="tag">ホスト</span> ':''}${esc(p.presence.nick||'名無し')}${p.isMe?'(あなた)':''} ${manual&&p.presence.role==='player'?`<span class="tag">チーム${p.presence.team?'B':'A'}</span>`:''} <span class="tag">${p.presence.role==='player'?'参加':'観戦'}</span></span>${isHost&&!p.isMe?`<button class="s" data-a="rep" data-p="${p.peer}">通報</button>`:''}</div>`).join('')}</div>`;
+  h+=`<div class="box"><h2>メンバー</h2>${ps.map(p=>`<div class="room"><span${p.isMe?'':frAttr(p.presence.uid,p.presence.nick)}>${p.presence.host?'<span class="tag">ホスト</span> ':''}${esc(p.presence.nick||'名無し')}${p.isMe?'(あなた)':''} ${manual&&p.presence.role==='player'?`<span class="tag">チーム${p.presence.team?'B':'A'}</span>`:''} <span class="tag">${p.presence.role==='player'?'参加':'観戦'}</span></span>${isHost&&!p.isMe?`<button class="s" data-a="rep" data-p="${p.peer}">通報</button>`:''}</div>`).join('')}</div>`;
   if(isHost)h+=`<div class="box"><div class="row"><select id="mode"><option value="solo" ${cfg.mode==='solo'?'selected':''}>個人戦</option><option value="team" ${cfg.mode==='team'?'selected':''}>チーム戦 (AとBに分かれる)</option></select>${cfg.mode==='team'?`<select id="teamMode"><option value="random" ${cfg.team==='random'?'selected':''}>ランダム</option><option value="manual" ${cfg.team==='manual'?'selected':''}>自分で決める</option></select>`:''}</div><button class="p" data-a="start" style="width:100%">バトル開始！</button></div>`;
   else h+=`<p class="sub">ホストが開始するのを待っています…</p>`;
   return h}
@@ -915,6 +915,25 @@ let lastFlash=null;function render(f){cutTick();
 
 /* ---- events ---- */
 let tm=null,lp=0;
+function requestFriend(v){if(!/^[a-f0-9]{6}$/.test(v))notice='プレイヤーIDは6文字の英数字で入力してください';
+       else if(v===uid.slice(0,6))notice='自分自身には申請できません';
+       else if(Object.keys(friends).some(id=>id.slice(0,6)===v))notice='すでにフレンドです';
+       else if(pendingSent[v]){pendingSent[v]=Date.now();savePending();notice=sendFriendMail(v,'request',{at:pendingSent[v]})?'もう一度送りました':'接続できたら自動で送ります'}
+       else if(sendFriendMail(v,'request')){pendingSent[v]=Date.now();savePending();notice='フレンド申請を預けました。相手が次回接続したときに届きます';}
+       else{pendingSent[v]=Date.now();savePending();notice='今は接続できないので保存しました。接続できたら自動で送ります'}}
+let frT=0,frX=0,frY=0;
+function frClose(){document.getElementById('frpop')?.remove()}
+function frOpen(id,name){frClose();const v=id.slice(0,6),d=document.createElement('div'),at=Date.now();d.id='frpop';
+ d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+ d.innerHTML=`<div class="box" style="max-width:320px;width:100%"><h2>${esc(name)}</h2><p class="sub" id="frmsg">プレイヤーID ${esc(v)}</p><div class="row"><button class="p" id="frsend">フレンド申請</button><button class="s" id="frno">閉じる</button></div></div>`;
+ d.onclick=e=>{if(Date.now()-at<500)return;if(e.target===d||e.target.id==='frno')frClose();else if(e.target.id==='frsend'){notice='';requestFriend(v);document.getElementById('frmsg').textContent=notice;e.target.remove();render(1)}};
+ document.body.appendChild(d)}
+document.addEventListener('pointerdown',e=>{clearTimeout(frT);const t=e.target.closest('[data-fr]');if(!t)return;frX=e.clientX;frY=e.clientY;const id=t.dataset.fr,n=t.dataset.nick;frT=setTimeout(()=>frOpen(id,n),450)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(frT)));
+document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-frX,e.clientY-frY)>10)clearTimeout(frT)});
+const frAttr=(id,n)=>/^[a-f0-9]{24}$/.test(id||'')&&id!==uid?` data-fr="${id}" data-nick="${esc(n||'名無し')}" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer"`:'';
+if('serviceWorker' in navigator&&window.caches){navigator.serviceWorker.register('sw.js').catch(()=>{});
+ addEventListener('load',()=>setTimeout(async()=>{try{const c=await caches.open('battle-img-v1');for(const u of new Set(Object.values(CM).map(x=>x.img).filter(Boolean)))if(!await c.match(u))await c.add(u).catch(()=>{})}catch(e){}},1500))}
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-cid]');if(!c)return;lp=0;clearTimeout(tm);tm=setTimeout(()=>{lp=1;modal=c.dataset.cid;render(1)},450)});
 document.addEventListener('pointercancel',()=>clearTimeout(tm));
 document.addEventListener('pointerup',e=>{clearTimeout(tm);if(lp){lpAt=Date.now();lp=0;return}
@@ -968,12 +987,7 @@ document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const 
    else if(a==='friendstats'){shownProfile=b.dataset.id;view='friendstats'}
         else if(a==='friendrequestid'){
        const v=(document.getElementById('friendID')?.value||'').trim().toLowerCase();
-       if(!/^[a-f0-9]{6}$/.test(v))notice='プレイヤーIDは6文字の英数字で入力してください';
-       else if(v===uid.slice(0,6))notice='自分自身には申請できません';
-       else if(Object.keys(friends).some(id=>id.slice(0,6)===v))notice='すでにフレンドです';
-       else if(pendingSent[v]){pendingSent[v]=Date.now();savePending();notice=sendFriendMail(v,'request',{at:pendingSent[v]})?'もう一度送りました':'接続できたら自動で送ります'}
-       else if(sendFriendMail(v,'request')){pendingSent[v]=Date.now();savePending();notice='フレンド申請を預けました。相手が次回接続したときに届きます';}
-       else{pendingSent[v]=Date.now();savePending();notice='今は接続できないので保存しました。接続できたら自動で送ります'}
+       requestFriend(v);
      }
    else if(a==='copyplayerid'){try{await navigator.clipboard.writeText(playerID(uid));notice='プレイヤーIDをコピーしました'}catch(e){notice='コピーできません。IDを手動でコピーしてください'}}
    else if(a==='enablepush'){notice=await enableNotifications();}
