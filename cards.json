@@ -198,6 +198,15 @@
   "img": "images/card-119.webp"
  },
  {
+  "id": "1-23",
+  "n": "本気で吹っ飛ばす",
+  "e": "",
+  "fx": "curedebuff,dmgall7,recoil3",
+  "weight": 0.4,
+  "borderColor": "#e34b4b",
+  "img": "images/card-125.webp"
+ },
+ {
   "id": "2-1",
   "n": "連射の上田",
   "e": "",
@@ -387,6 +396,15 @@
   "img": "images/card-109.webp"
  },
  {
+  "id": "2-22",
+  "n": "洗顔の井上",
+  "e": "",
+  "fx": "curedebuff,pierce5",
+  "weight": 0.3,
+  "borderColor": "#ef8c32",
+  "img": "images/card-124.webp"
+ },
+ {
   "id": "3-1",
   "n": "水エネルギー",
   "e": "",
@@ -556,6 +574,15 @@
   "weight": 0.5,
   "borderColor": "#4a78b5",
   "img": "images/card-118.webp"
+ },
+ {
+  "id": "3-20",
+  "n": "大人買いの蒼甫",
+  "e": "",
+  "fx": "thorns3",
+  "weight": 0.6,
+  "borderColor": "#4a78b5",
+  "img": "images/card-123.webp"
  },
  {
   "id": "4-1",
@@ -982,6 +1009,15 @@
  },
  {
   "id": "8-12",
+  "n": "サンタウエース",
+  "e": "",
+  "fx": "redraw",
+  "weight": 0.6,
+  "borderColor": "#e9bd45",
+  "img": "images/card-122.webp"
+ },
+ {
+  "id": "8-12",
   "n": "とうくんは神を信じない",
   "e": "",
   "fx": "randomgod",
@@ -1021,7 +1057,7 @@
   "n": "神の最高到達",
   "e": "",
   "fx": "godbless4",
-  "weight": 0.12,
+  "weight": 0.15,
   "borderColor": "#ec4899",
   "img": "images/card-80.webp"
  },
@@ -1033,5 +1069,14 @@
   "weight": 0.15,
   "borderColor": "#ec4899",
   "img": "images/card-106.webp"
+ },
+ {
+  "id": "9-6",
+  "n": "神の絶望",
+  "e": "",
+  "fx": "despair",
+  "weight": 0.15,
+  "borderColor": "#ec4899",
+  "img": "images/card-121.webp"
  }
 ]
