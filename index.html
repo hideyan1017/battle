@@ -486,7 +486,7 @@ let R=null,DB=null,A=null,room=null,S=null,isHost=false,code=null,role='player',
   const blankStats=()=>({games:0,wins:0,losses:0,cards:0,ranks:[],used:{}});
   function readJSON(k,def){try{return JSON.parse(ls.get(k))||def}catch(e){return def}}
   let stats=readJSON('battleStats',blankStats()),cpuStats=readJSON('battleStatsCPU',blankStats()),pvpStats=readJSON('battleStatsPVP',blankStats()),profile=readJSON('battleProfile',{name:'',bio:'',photo:''}),friends=readJSON('battleFriends',{}),requests=readJSON('battleRequests',[]),alerts=readJSON('battleAlerts',[]),friendCache=readJSON('battleFriendCache',{});
-  let shownProfile=null,transferMessage='',transferGenerated='',transferDraft='',statsTab='pvp',friendStatsTab='pvp',profileMessage='',topInvitation=null,roomFriendPicker=false;
+  let shownProfile=null,transferMessage='',transferGenerated='',transferDraft='',statsTab='pvp',friendStatsTab='pvp',profileMessage='',topInvitation=null,friendDraft='',roomFriendPicker=false;
   function saveProfile(){
    try{
     localStorage.setItem('battleProfile',JSON.stringify(profile));
@@ -722,7 +722,7 @@ function vLobby(){
    const list=Object.entries(friends).map(([id,name])=>{const p=onlineUser(id),cached=friendCache[id]||{},label=p?.presence.nick||cached.nick||name,prof=p?.presence.profile||cached.profile;return `<div class="socialrow"><div>${profileSummary(prof,label,!!p)}</div><div class="row"><button class="s" data-a="friendstats" data-id="${id}">戦績</button><button class="g s" data-a="friendinvite" data-id="${id}" ${room&&code!=='CPU'?'':'disabled'}>招待</button><button class="d s" data-a="friendremove" data-id="${id}">解除</button></div></div>`}).join('');
    return `<h1>フレンド</h1>${notice?`<p class="note">${esc(notice)}</p>`:''}
    <div class="box"><h2>あなたのプレイヤーID</h2><div class="row"><input aria-label="自分のプレイヤーID" style="flex:1 1 210px;min-width:0" value="${playerID(uid)}" readonly><button class="s" data-a="copyplayerid">コピー</button></div><p class="sub">このIDを友達に教えると、IDを入力して申請してもらえます。</p></div>
-   <div class="box"><h2>IDでフレンド申請</h2><div class="row"><input id="friendID" aria-label="フレンドのプレイヤーID" maxlength="6" placeholder="相手のID（6文字）" autocapitalize="characters" spellcheck="false" style="flex:1 1 220px;min-width:0"><button class="p" data-a="friendrequestid">申請を送る</button></div><p class="sub">相手がオフラインでも申請できます。申請は相手が次にゲームへ接続したときに届きます（公開IDが正しい場合）。</p></div>
+   <div class="box"><h2>IDでフレンド申請</h2><div class="row"><input id="friendID" value="${esc(friendDraft)}" aria-label="フレンドのプレイヤーID" maxlength="6" placeholder="相手のID（6文字）" autocapitalize="characters" spellcheck="false" style="flex:1 1 220px;min-width:0"><button class="p" data-a="friendrequestid">申請を送る</button></div><p class="sub">相手がオフラインでも申請できます。申請は相手が次にゲームへ接続したときに届きます（公開IDが正しい場合）。</p></div>
    <div class="box"><h2>フレンド一覧</h2>${list||'<p class="sub">まだフレンドがいません。</p>'}<p class="sub">招待はルーム内から送信できます。オフラインのフレンドにも送れます。</p></div>
         <div class="box"><h2>送信済みの申請</h2>${Object.entries(pendingSent).map(([id,t])=>`<div class="socialrow"><span>ID: ${esc(id)} ・承認待ち</span><button class="s" data-a="friendcancel" data-id="${esc(id)}">取り消す</button></div>`).join('')||'<p class="sub">送信中の申請はありません。</p>'}</div>
      <div class="box"><h2>フレンド申請</h2>${requests.map(q=>`<div class="socialrow"><b>${esc(q.nick)}</b><div class="row"><button class="g s" data-a="friendaccept" data-id="${q.id}">承認</button><button class="s" data-a="friendreject" data-id="${q.id}">拒否</button></div></div>`).join('')||'<p class="sub">申請はありません。</p>'}</div>
@@ -925,6 +925,7 @@ document.addEventListener('pointerup',e=>{clearTimeout(tm);if(lp){lpAt=Date.now(
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='pwin'){const b=document.querySelector('[data-a=pwok]');if(b)b.click()}});
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('textarea,input'))e.preventDefault()});
 document.addEventListener('change',e=>{if(e.target.id==='cutoff'){ls.set('cutOff',e.target.checked?'1':'0');e.target.blur()}});
+document.addEventListener('input',e=>{if(e.target.id==='friendID')friendDraft=e.target.value});
 document.addEventListener('input',e=>{if(e.target.id==='transferin')transferDraft=e.target.value});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='sfxvol'){sfx.vol=+t.value;ls.set('sfxVol',String(sfx.vol));const l=document.getElementById('sfxvolv');if(l)l.textContent=sfx.vol}});
 document.addEventListener('change',async e=>{const t=e.target,c=ED&&ED.find(x=>x.id===eid);if(t.id==='profilename'||t.id==='profilebio')return;if(t.id==='profilephoto'){try{profile.photo=await photoToData(t.files?.[0]);saveSocial();announce();profileMessage='画像を設定しました'}catch(err){profileMessage=err.message||'画像を読み込めませんでした'}render(1);return}
@@ -943,7 +944,7 @@ document.addEventListener('change',async e=>{const t=e.target,c=ED&&ED.find(x=>x
  else if(t.id==='ed-e'&&c)c.e=t.value||'';
  else if(t.id==='ed-border'&&c){if(/^#[0-9a-f]{6}$/i.test(t.value))c.borderColor=t.value;}
  else if(t.id==='ed-img'&&c){const v=t.value.trim();if(v){try{if(/^(images|card-sample)\/card-\d+\.webp$/.test(v)){c.img=v;}else{const u=new URL(v);if(u.protocol!=='https:')throw Error();c.img=u.href;}notice='画像リンクを設定しました';}catch{notice='https:// から始まる画像リンク、または images/ や card-sample/ のパスを入力してください';}}else{delete c.img;notice='画像を削除しました';}}
- if((!t.id.startsWith('ed-')||t.id==='ed-fx')&& !['fxp','fxk','fxv','fxn','fxl','nick','ttl','vis'].includes(t.id))render(1)});
+ if((!t.id.startsWith('ed-')||t.id==='ed-fx')&& !['fxp','fxk','fxv','fxn','fxl','nick','ttl','vis','friendID','jc','transferin'].includes(t.id))render(1)});
 document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=ED&&ED.find(x=>x.id===eid);
  if(a!=='sfxtest'&&a!=='leave'&&!(a==='title'&&view!=='title'))sfxPlay('click');
  if(a==='close')modal=0;
