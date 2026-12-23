@@ -863,7 +863,7 @@ const chipsH=p=>{
   const fb=`<button class="fbtn ${specFollow?'on':''}" data-a="specfollow">追尾 ${specFollow?'ON':'OFF'}</button>`;
   h+=`<div class="box cardzone">${mobileCompact?'':'<h2>手札を見る</h2>'}<div class="specchips">${fb}${[...S.pl].sort((a,b)=>(a.al?0:1)-(b.al?0:1)).map(p=>`<button class="${p.id===sp.id?'on':''}" data-a="specpick" data-p="${p.id}">${esc(p.n)}${p.id===cur.id?' (行動中)':''}${p.al?'':' (脱落)'}</button>`).join('')}</div><b>${esc(sp.n)}の手札 (${sp.h.length}枚)${specFollow?' ・行動中のプレイヤーを自動で表示':''}</b><div class="${mobileCompact?'hand':'wrapgrid'}">${sp.h.map(id=>cardH(id)).join('')}</div></div>`;
   return h+logs()}
- let msg,btns='';const orBack=sr&&needOr(sr)&&orSel!=null?'<button data-a="orback">効果を選び直す</button>':'';
+ let msg,btns='';const orBack=sr&&needOr(sr)&&orSel!=null?'<button data-a="orback">選び直す</button>':'';
  if(!myTurn)msg=`${esc(cur.n)} の番です${mobileCompact?'':'。カードを長押しすると説明が見られます'}`;
  else if(sc&&needOr(sc)){msg=`<b>${esc(sr.n)}</b>：使いたい効果をタップしてね`;btns=orP(sr.fx).map((x,i)=>`<button class="orbtn" data-a="orpick" data-i="${i}"><i>${i+1}</i><span>${esc(descOf({...sr,fx:x}))}</span></button>`).join('')+'<button class="discard" data-a="discard">捨てる</button><button class="cancel" data-a="cancel">やめる</button>'}
   else if(pmode){msg='どの系統のカードを引くか選んでね';btns='<button class="d" data-a="pickcat" data-cat="atk">攻撃</button><button class="p" data-a="pickcat" data-cat="def">シールド</button><button class="g" data-a="pickcat" data-cat="heal">回復</button><button class="cancel" data-a="cancel">やめる</button>'}
