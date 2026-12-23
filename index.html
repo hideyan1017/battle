@@ -325,6 +325,68 @@ html.btl #app>.logbox{height:12dvh;min-height:70px}
 @keyframes dopen{from{transform:scaleY(0);transform-origin:top}}
 @keyframes dslam{from{transform:scale(3);opacity:0}}
 @keyframes dfall{15%{opacity:.9}to{transform:translateY(105vh);opacity:0}}
+/* 神カード固有演出 */
+.gfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.gfx i{position:absolute;display:block;font-style:normal}
+.cut.god[class*=" g-"] .rays{display:none}.cut.god[class*=" g-"].go .creal:before{display:none}
+/* フェイント：割れて本当の神へ */
+.cut.god.feintbreak .creal>*{animation:shake .08s infinite!important}
+.cut.god.feintbreak:after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 49%,#fff 50%,transparent 51%),linear-gradient(62deg,transparent 49.3%,#fff 50%,transparent 50.7%),linear-gradient(170deg,transparent 49.4%,#fff 50%,transparent 50.6%);animation:flash .5s}
+/* 神の領域：鎖と結界 */
+.cut.god.g-godlock .cfake{background:radial-gradient(circle,#0b2a66,#01040d 70%)}
+.cut.god.g-godlock.go .creal{background:radial-gradient(circle,#2a6cff,#071a4a 40%,#01030a 80%);animation:flash .4s}
+.g-godlock .gfx .ch{left:-30vw;width:160vw;height:22px;top:50%;background:repeating-linear-gradient(90deg,#cfe0ff 0 26px,#5570a8 26px 34px,transparent 34px 42px);border-radius:12px;box-shadow:0 0 16px #4f8cff;animation:gchain .6s cubic-bezier(.2,1.4,.4,1) both}
+.g-godlock .gfx .hex{left:50%;top:50%;width:90vmin;height:90vmin;margin:-45vmin;background:#7fb0ff33;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%,50% 0,50% 4%,11% 27%,11% 73%,50% 96%,89% 73%,89% 27%,50% 4%);animation:ghex 1.8s ease-in infinite both}
+.cut.god.g-godlock.go .ccard{animation:gclamp .9s .1s both;filter:drop-shadow(0 0 22px #4f8cff)}
+.cut.god.g-godlock .cline{border-color:#7fb0ff}.cut.god.g-godlock.go .ctag{text-shadow:0 0 18px #4f8cff,3px 3px 0 #0a2a80}
+@keyframes gchain{from{translate:120vw 0;opacity:0}}@keyframes ghex{from{transform:scale(2.2) rotate(0);opacity:0}30%{opacity:1}to{transform:scale(.45) rotate(60deg);opacity:0}}@keyframes gclamp{from{transform:scale(2.4);opacity:0}60%{transform:scale(.88)}}
+/* 神の宣告：照準と裁きの剣 */
+.cut.god.g-godmark .cfake{background:radial-gradient(circle,#3d0a5c,#07000c 70%)}
+.cut.god.g-godmark.go .creal{background:linear-gradient(#08000f,#35085a 55%,#0b0014);animation:gquake .45s .75s 2}
+.g-godmark .gfx .ring{left:50%;top:45%;width:74vmin;height:74vmin;margin:-37vmin;border:4px solid #e879f9;border-radius:50%;box-shadow:0 0 20px #c026d3;animation:gaim 1s ease-out both}
+.g-godmark .gfx .ring:nth-child(2){scale:.68;border-style:dashed;animation:gaim 1s .15s both,spin 5s 1.2s linear infinite}
+.g-godmark .gfx .sword{left:50%;top:0;width:46px;height:78vh;margin-left:-23px;background:linear-gradient(90deg,#a855f7,#fff,#a855f7);clip-path:polygon(30% 0,70% 0,70% 12%,100% 14%,100% 18%,72% 20%,70% 85%,50% 100%,30% 85%,28% 20%,0 18%,0 14%,30% 12%);filter:drop-shadow(0 0 18px #e879f9);animation:gsword 1.5s .2s both}
+.cut.god.g-godmark.go .ccard{animation:gstamp .5s .7s both;filter:drop-shadow(0 0 22px #e879f9)}
+.cut.god.g-godmark .cline{border-color:#e879f9}.cut.god.g-godmark.go .ctag{text-shadow:0 0 18px #e879f9,3px 3px 0 #581c87}
+@keyframes gaim{from{transform:scale(3) rotate(120deg);opacity:0}}@keyframes gsword{from{transform:translateY(-100vh)}35%{transform:translateY(0);opacity:1}to{transform:translateY(0);opacity:.22}}@keyframes gstamp{from{transform:scale(4) rotate(-25deg);opacity:0}}@keyframes gquake{25%{transform:translate(0,14px)}75%{transform:translate(0,-10px)}}
+/* 奇跡の復活：鼓動と羽根 */
+.cut.god.g-revive .cfake{background:#000}
+.cut.god.g-revive.go .creal{background:radial-gradient(circle at 50% 100%,#f0fff4,#34d399 30%,#064e3b 65%,#011a12);animation:gwake 1.6s both}
+.g-revive .gfx .ecg{left:0;right:0;top:44%;height:90px;background:#d1fae5;clip-path:polygon(0 49%,30% 49%,36% 20%,42% 85%,48% 0,54% 100%,60% 49%,100% 49%,100% 53%,58% 53%,54% 100%,48% 12%,42% 92%,36% 30%,31% 53%,0 53%);animation:gecg 1.3s linear both}
+.g-revive .gfx .fe{bottom:-40px;width:12px;height:34px;border-radius:100% 0;background:#fff;box-shadow:0 0 10px #a7f3d0;opacity:0;animation:gfeather 2.6s ease-out infinite}
+.cut.god.g-revive.go .ccard{animation:grise 1.8s .3s both;filter:drop-shadow(0 0 26px #a7f3d0)}
+.cut.god.g-revive .cline{border-color:#6ee7b7}.cut.god.g-revive.go .ctag{text-shadow:0 0 18px #34d399,3px 3px 0 #065f46}
+@keyframes gwake{from{filter:grayscale(1) brightness(.2)}20%{filter:grayscale(1) brightness(.8)}32%{filter:grayscale(1) brightness(.3)}55%{filter:brightness(2.2)}}@keyframes gecg{from{clip-path:inset(0 100% 0 0)}70%{opacity:1}to{opacity:.25}}@keyframes gfeather{15%{opacity:.9}to{transform:translate(30px,-105vh) rotate(260deg);opacity:0}}@keyframes grise{from{transform:translateY(60vh) rotate(-90deg);opacity:0;filter:grayscale(1)}}
+/* 神の最高到達：天へ駆け上がる */
+.cut.god.g-godbless .cfake{background:linear-gradient(#000,#12204a)}
+.cut.god.g-godbless.go .creal{background:linear-gradient(#fff7d1,#f6b51e 18%,#2563c9 52%,#050a24);background-size:100% 300%;animation:gclimb 2.2s ease-in-out both}
+.g-godbless .gfx .sp{top:-25vh;width:3px;height:18vh;background:linear-gradient(transparent,#fff);animation:gspeed .7s linear infinite}
+.g-godbless .gfx .sun{left:50%;top:-60vmin;width:120vmin;height:120vmin;margin-left:-60vmin;border-radius:50%;background:repeating-conic-gradient(#fff9 0 6deg,transparent 6deg 18deg);animation:spin 12s linear infinite,gfade 1s 1.4s both}
+.cut.god.g-godbless.go .ccard{animation:gliftoff 1.6s .2s both;filter:drop-shadow(0 22px 24px #ff9d00)}
+.cut.god.g-godbless .cline{border-color:#fde68a}.cut.god.g-godbless.go .ctag{text-shadow:0 0 22px #fff,3px 3px 0 #b45309}
+@keyframes gclimb{from{background-position:0 100%}to{background-position:0 0}}@keyframes gspeed{to{transform:translateY(140vh)}}@keyframes gfade{from{opacity:0}}@keyframes gliftoff{from{transform:translateY(80vh) scale(.6)}35%{transform:translateY(18vh) scale(.8)}45%{transform:translateY(26vh) scale(1.15,.8)}80%{transform:translateY(-4vh) scale(.95,1.08)}}
+/* とうくんの抽選：モノトーンの斬撃と輪 */
+.cut.god.g-randomgod .cfake{background:radial-gradient(circle,#262626,#000 65%)}
+.cut.god.g-randomgod.go .creal{background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 45%,#4a4a4a,#111 45%,#000 75%);animation:flash .35s}
+.g-randomgod .gfx .orb{left:50%;top:45%;width:92vmin;height:92vmin;margin:-46vmin;border-radius:50%;border:1px solid #fff9;border-top:6px solid #fff;animation:spin 2.4s linear infinite}
+.g-randomgod .gfx .orb.o2{scale:1.18;border:2px dashed #fff5;animation:spin 9s linear infinite reverse}
+.g-randomgod .gfx .orb.o3{scale:.8;border:1px solid #fff3;border-bottom:3px solid #fff;animation:spin 1.3s linear infinite reverse}
+.g-randomgod .gfx .cutline{left:-30vw;width:160vw;height:2px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);box-shadow:0 0 12px #fff;rotate:-24deg;animation:gslash 1.6s ease-in-out infinite both}
+.g-randomgod .gfx .bars{inset:0;border-top:9vh solid #000;border-bottom:9vh solid #000;box-shadow:inset 0 1px #fff8,inset 0 -1px #fff8;animation:gbars .5s ease-out both}
+.cut.god.g-randomgod.go .ccard{animation:gturn .55s linear infinite;filter:grayscale(1) contrast(1.35) drop-shadow(0 0 20px #fff8)}
+.cut.god.g-randomgod .cline{border-color:#fff;border-width:1px}.cut.god.g-randomgod.go .ctag{color:#fff;letter-spacing:.12em;text-shadow:0 0 14px #fff9,4px 4px 0 #000}
+@keyframes gslash{from{transform:translateX(-110vw);opacity:0}30%{opacity:1}60%,to{transform:translateX(110vw);opacity:0}}@keyframes gbars{from{border-width:50vh 0}}@keyframes gturn{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(360deg)}}
+/* 神の方程式：数式と貫通レーザー */
+.cut.god.g-godpierce .cfake{background:linear-gradient(#0ff2 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#0ff2 1px,transparent 1px) 0 0/30px 30px,#000}
+.cut.god.g-godpierce.go .creal{background:linear-gradient(#22d3ee26 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#22d3ee26 1px,transparent 1px) 0 0/34px 34px,#011318;animation:none}
+.g-godpierce .gfx .fm{top:-40px;font:700 20px monospace;color:#67e8f9;text-shadow:0 0 8px #06b6d4;white-space:nowrap;animation:gmath 2.4s linear infinite both}
+.g-godpierce .gfx .beam{left:0;right:0;top:45%;height:20px;background:#fff;box-shadow:0 0 30px 14px #22d3ee;transform-origin:left;animation:gbeam 1s 1.3s both}
+.cut.god.g-godpierce.go .ccard{animation:gscan 1.2s steps(14) both;filter:drop-shadow(0 0 18px #22d3ee)}
+.cut.god.g-godpierce .cline{border-color:#22d3ee}.cut.god.g-godpierce.go .ctag{font-family:monospace;text-shadow:0 0 18px #22d3ee,3px 3px 0 #155e75}
+@keyframes gmath{to{transform:translateY(115vh)}}@keyframes gbeam{from{transform:scaleX(0)}25%{transform:scaleX(1)}to{transform:scaleY(.15);opacity:.5}}@keyframes gscan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+/* 神の絶望：闇の底から浮かぶ */
+.cut.god.g-despair .cfake{background:radial-gradient(circle,#2b0008,#000 65%)}
+.cut.god.g-despair.go .ccard{animation:gsink 2.2s ease-out both}
+@keyframes gsink{from{transform:translateY(-12vh) scale(1.25);opacity:0;filter:brightness(0)}50%{opacity:1;filter:brightness(.35)}}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 // 初期カード: 名前|絵文字|効果  (効果は 種類+数字 をカンマでつなぐ)
@@ -792,12 +854,28 @@ function vLobby(){
    <div class="box"><h2>通知</h2>${alerts.slice().reverse().map(a=>`<div class="socialrow"><span>${esc(a.text)}</span>${a.action?`<button class="g s" data-a="alertjoin" data-id="${a.id}">参加</button>`:''}</div>`).join('')||'<p class="sub">通知はありません。</p>'}<button class="s" data-a="clearalerts">通知を消す</button></div><button data-a="${room?'returnroom':'title'}">${room?'ルームへ戻る':'ホームへ'}</button>`}
   const vFriendStats=()=>{const p=onlineUser(shownProfile),d=p?{nick:p.presence.nick,stats:p.presence.stats,profile:p.presence.profile}:friendCache[shownProfile];const st=d?.stats,which=friendStatsTab==='cpu'?'CPU戦':'対人戦';return `<h1>フレンドの戦績</h1>${d?`<div class="box">${profileSummary(d.profile,d.nick||friends[shownProfile])}</div>${statTabs(friendStatsTab,'friendstatstab')}${statsHTML(st?.[friendStatsTab]||blankStats(),profileName(d.profile,d.nick)+'・'+which)}${legacyStats(st?.legacy||(!st?.pvp?st:null))}`:'<div class="box sub">まだ戦績を取得できていません。相手がオンラインになると表示できます。</div>'}<button data-a="friends">フレンドへ戻る</button>`};
 const vCards=()=>`<div class="cat-wrap"><button class="s fixed-back" data-a="title">← 戻る</button><h1>カード図鑑 (${CL.length}枚)</h1><p class="sub">カードを長押しすると効果が見られます。</p>${catGrid(CL,c=>`<div>${cardO(c)}<small>${(100*Math.max(0,Number(c.weight??1))/(CL.reduce((a,x)=>a+Math.max(0,Number(x.weight??1)),0)||1)).toFixed(2)}%</small></div>`)}</div>`;
+let fxFake='';
+function fxBox(){const card=key=>Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k===key));
+ const btn=(t,key,mode,v)=>`<button class="s" data-a="fxtest" data-g="${key}" data-mode="${mode}" data-v="${v??''}">${t}</button>`;
+ const line=(name,btns)=>`<div class="row" style="margin:6px 0"><span style="min-width:9em">${esc(name)}</span>${btns}</div>`;
+ const gods=['godlock','godmark','revive','godbless','godpierce','despair'].filter(card),fakes=gods.filter(g=>g!=='despair');
+ let h=`<div class="box"><h2>演出の確認</h2><p class="sub">この端末だけで再生します。画面をタップすると閉じます。</p><div class="row">フェイントの偽の神<select id="fxfake"><option value="">おまかせ</option>${fakes.map(g=>`<option value="${g}" ${fxFake===g?'selected':''}>${esc(card(g).n)}</option>`).join('')}</select></div>`;
+ h+=gods.map(g=>line(card(g).n,btn('通常',g,'normal')+btn('フェイント',g,'feint'))).join('');
+ if(card('randomgod'))h+=line(card('randomgod').n,Object.keys(PICK).map(k=>btn(PICK[k][0],k,'pick')).join(''));
+ h+=line('雑魚の上田',btn('奇跡の1％','','jack')+MISS.map((m,i)=>btn('外れ：'+m[0],'','miss',i)).join(''));
+ return h+'</div>'}
+function fxTest({g,mode,v}){const byFx=key=>Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k===key));
+ const zako=Object.values(CM).find(x=>x.n==='雑魚の上田'),c=mode==='pick'?byFx('randomgod'):mode==='jack'||mode==='miss'?zako:byFx(g);if(!c||cutBusy)return;
+ const god=mode!=='jack'&&mode!=='miss';
+ cutQ=[{id:Date.now()+':test',c:c.id,by:'テスト',god,miss:mode==='miss',v:mode==='miss'?+v:mode==='feint'?0:11,fk:fxFake,pick:mode==='pick'?g:undefined,dmg:12}];cutNext()}
+document.addEventListener('change',e=>{if(e.target.id==='fxfake'){fxFake=e.target.value;e.target.blur()}});
 function vEdit(){
  if(!canEd)return '<p class="note">作成者だけが使えます。</p><button data-a="title">戻る</button>';
  if(!ED)ED=JSON.parse(JSON.stringify(CL));
  const c=ED.find(x=>x.id===eid);
  let h=`<h1>カード編集</h1><p class="sub">カードを編集して「cards.json を書き出す」を押し、できたファイルをGitHubの cards.json と入れ替えると全員に反映されます。画像は公開されたHTTPS画像リンク、または同梱の画像パスを使用できます。600×600の正方形画像を推奨します。</p>${notice?`<p class="note">${esc(notice)}</p>`:''}
  <div class="row"><input type="file" id="edimport" accept=".json,application/json"><button class="g" data-a="edsave">cards.json を書き出す</button><select id="newcat">${CATS.map(x=>`<option value="${x[0]}" ${newCat===x[0]?'selected':''}>${x[0]}. ${x[1]}</option>`).join('')}</select><button data-a="ednew">＋ 新しいカード</button><button class="d" data-a="edreset">初期カードに戻す</button><button class="edclose" data-a="edclose">戻る</button></div>
+ ${fxBox()}
  <p class="sub">下のカードをタップして編集 (全${ED.length}枚)</p>${catGrid(ED,x=>`<div data-a="edpick" data-id="${esc(x.id)}">${cardO(x,'',x.id===eid?'sel':'')}<small class="cid">${esc(x.id)}</small></div>`)}`;
  if(c)h+=`<div class="box"><h2>「${esc(c.n)}」(ID ${esc(c.id)}) を編集</h2>
  <div class="fld">名前<input type="text" id="ed-n" maxlength="10" value="${esc(c.n)}"></div>
@@ -850,7 +928,7 @@ const chipsH=p=>{
  if(p.revive)ot.push(mk('ot','復活'));
  if(p.mark)ot.push(mk('bad lk','神の宣告'));
  return `<div class="statusrow">${box('','シールド',sd)}${box('ailments','状態異常',bd)}${box('','その他',ot)}</div>`};
- const orderedPl=(mobileCompact||spec)?[...S.pl].sort((a,b)=>(a.al?0:1)-(b.al?0:1)):S.pl;
+ const orderedPl=[...S.pl].sort((a,b)=>(a.al?0:1)-(b.al?0:1));
  let h=`<div class="battlehead ${myTurn?'myturn':''}"><div class="bh-t"><small>ルーム ${code} · ${pubTag} · ${modeTag}</small><h2>${S.ph==='end'?'試合終了':spec?'観戦モード':myTurn?'あなたのターン':esc(cur.n)+' のターン'}</h2></div>${S.ph==='play'?`<div class="timer">残り <b id="clock"></b></div>`:''}${uiBtn(1)}<button class="s" data-a="leave">${cpu?'ホームへ':'退出'}</button></div>${noteH}`;
  h+=`<div class="pgrid ${mobileCompact?'vmode':''}">${orderedPl.map(p=>{
   const tg=myTurn&&sc&&!xmode&&!pmode&&canTarget(kind,mine,p),picked=mTargets.includes(p.id),lc=p.lc&&CM[p.lc],pe=room.peers().find(x=>x.peer===p.id);
@@ -956,6 +1034,16 @@ const MISS=[['雑魚は俺','あれ？ 当たらなかった……','','dash'],[
 /* ランダム神：[結果名, セリフ, 色相] */
 const PICK={godlock:['神の領域','信じない？ なら盾ごと封じよう',220],godmark:['神の宣告','信じない者には、裁きを',300],revive:['奇跡の復活','え、生き返れるの？ 信じます！',90],godbless:['神の最高到達','神はいた……俺だった！',0],godpierce:['神の方程式','計算上、神は存在する',170],despair:['神の絶望','神よ……なぜ見捨てた',0]};
 let cutSeen=null,cutQ=[],cutBusy=false;
+function setGodFx(o,key){const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dot=(c,st)=>`<i class="${c}" style="${st||''}"></i>`;
+ const H={godlock:()=>[-32,28,-10].map((r,i)=>dot('ch',`rotate:${r}deg;margin-top:${(i-1)*19}vh;animation-delay:${i*.2}s`)).join('')+many(3,i=>dot('hex',`animation-delay:${i*.6}s`)),
+  godmark:()=>dot('ring')+dot('ring')+dot('sword'),
+  revive:()=>dot('ecg')+many(22,i=>dot('fe',`left:${(i*43)%100}%;animation-delay:${.6+(i%9)*.22}s`)),
+  godbless:()=>dot('sun')+many(20,i=>dot('sp',`left:${(i*29)%100}%;animation-delay:${(i%7)*.1}s`)),
+  randomgod:()=>dot('orb')+dot('orb o2')+dot('orb o3')+[22,45,68].map((y,i)=>dot('cutline',`top:${y}%;animation-delay:${i*.35}s`)).join('')+dot('bars'),
+  godpierce:()=>many(16,i=>`<i class="fm" style="left:${(i*19)%92}%;animation-delay:${(i%8)*.27}s">${['∫f(x)dx','Σn²','e^iπ','lim→∞','√-1','dy/dx','∴','≠'][i%8]}</i>`)+dot('beam'),
+  despair:()=>''};
+ o.classList.remove(...Object.keys(H).map(k=>'g-'+k));if(!H[key])return;o.classList.add('g-'+key);
+ let g=o.querySelector('.gfx');if(!g){o.querySelector('.rays').insertAdjacentHTML('afterend','<div class="gfx"></div>');g=o.querySelector('.gfx')}g.innerHTML=H[key]()}
 function cutTick(){if(!room||!S){cutSeen=null;cutQ=[];return}const k=S.cut;if(cutSeen===null){cutSeen=k?.id||'';return}if(k&&k.id!==cutSeen){cutSeen=k.id;if(ls.get('cutOff')!=='1'){cutQ.push(k);cutNext()}}}
 function cutNext(){if(cutBusy)return;const k=cutQ.shift(),c=k&&CM[k.c];if(!c)return;cutBusy=true;
  const m=k.miss&&MISS[k.v%MISS.length],gk=k.god&&fxP(c.fx).map(f=>f.k).find(x=>GODLINE[x]);
@@ -964,17 +1052,24 @@ function cutNext(){if(cutBusy)return;const k=cutQ.shift(),c=k&&CM[k.c];if(!c)ret
  o.innerHTML=`<div class="cfake"><span>${fake}</span></div><div class="creal"><i class="rays"></i><div class="ctag">${tag}</div>${m?`<div class="emo">${m[2]}</div>`:''}<div class="ccard">${cardO(c)}</div><div class="cline"><small>${esc(k.by)} ／ ${esc(c.n)}</small><b></b></div></div>${k.god||m?'':'<div class="confetti">'+'<s></s>'.repeat(24)+'</div>'}`;
  o.querySelectorAll('.confetti s').forEach((s,i)=>s.style.cssText=`left:${i*4.2}%;background:hsl(${i*47},95%,60%);animation-delay:${(i%8)*.15}s`);
  document.body.appendChild(o);const ts=[],w=m?600:1400;
+ const pool=['godlock','godmark','revive','godbless','godpierce'].filter(g=>g!==gk);
+ const auto=pool[Math.floor((+String(k.id).split(':')[0]||0)/7)%pool.length],fk=k.god&&!k.pick&&k.v<4?(pool.includes(k.fk)?k.fk:auto):null;
+ const fc=fk&&Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k===fk)),x=fc?2600:0;
+ const face=(card,key)=>{o.querySelector('.ccard').innerHTML=cardO(card);o.querySelector('.cline small').textContent=`${k.by} ／ ${card.n}`;setGodFx(o,key)};
+ let typing=null;const say=text=>{clearTimeout(typing);const b=o.querySelector('.cline b');let i=0;const type=()=>{b.textContent=text.slice(0,++i);if(i<text.length){typing=setTimeout(type,45);ts.push(typing)}};b.textContent='';type()};
+ if(k.god)setGodFx(o,k.pick?'randomgod':fc?fk:gk);
  const isD=k.pick?k.pick==='despair':gk==='despair';
  const doom=()=>{o.classList.add('despair');const r=o.querySelector('.creal');r.style.filter='';r.insertAdjacentHTML('beforeend','<i class="dcrack"></i><div class="dnum">0</div>'+'<i class="dash"></i>'.repeat(18));
   r.querySelectorAll('.dash').forEach((e,i)=>e.style.cssText=`left:${(i*37)%100}%;animation-delay:${(i%7)*.2}s`);
   const num=r.querySelector('.dnum'),max=k.dmg||0;let n=0;const up=()=>{num.textContent=n;if(n<max){n++;ts.push(setTimeout(up,1100/max))}else{num.textContent=max?max+' ダメージ':'不発';num.classList.add('slam');sfxPlay('attack')}};ts.push(setTimeout(up,900))};
- if(isD&&!k.pick)ts.push(setTimeout(doom,w));
+ if(isD&&!k.pick)ts.push(setTimeout(doom,w+x));
  const end=()=>{ts.forEach(clearTimeout);o.remove();cutBusy=false;cutNext()};
  if(!m)ts.push(setTimeout(()=>o.classList.add('crack'),900));
- ts.push(setTimeout(()=>{o.classList.add('go');sfxPlay(m?'use':'attack')},w),setTimeout(()=>{let i=0;const b=o.querySelector('.cline b'),type=()=>{b.textContent=line.slice(0,++i);if(i<line.length)ts.push(setTimeout(type,45))};type()},w+(PICK[k.pick]?2500:500)),setTimeout(end,m?3200:PICK[k.pick]?(isD?10000:8000):isD?7500:6000));
+ ts.push(setTimeout(()=>{o.classList.add('go');if(fc)face(fc,fk);else if(k.god)setGodFx(o,k.pick?'randomgod':gk);sfxPlay(m?'use':'attack')},w),setTimeout(()=>say(fc?GODLINE[fk]:line),w+(PICK[k.pick]?2500:500)),setTimeout(end,(m?3200:PICK[k.pick]?(isD?10000:8000):isD?7500:6000)+x));
+ if(fc)ts.push(setTimeout(()=>{o.classList.add('feintbreak');sfxPlay('attack')},w+x-550),setTimeout(()=>{o.classList.remove('feintbreak');face(c,gk);const t=o.querySelector('.ctag');t.style.animation='none';t.offsetWidth;t.style.animation='';say(line)},w+x));
  const p=PICK[k.pick];
  if(p){o.classList.add('tou');const q=s=>o.querySelector(s),names=Object.values(PICK).map(x=>x[0]);q('.cfake span').textContent='神なんて、いない。';q('.ctag').textContent='？？？';
-  ts.push(setTimeout(()=>{let n=0;const spin=()=>{q('.ctag').textContent=names[n%names.length];if(++n<14)ts.push(setTimeout(spin,60+n*n));else{q('.ctag').textContent=p[0];q('.creal').style.filter=`hue-rotate(${p[2]}deg)`;o.classList.add('hit');sfxPlay('attack');if(isD)doom()}};spin()},w))}
+  ts.push(setTimeout(()=>{let n=0;const spin=()=>{q('.ctag').textContent=names[n%names.length];if(++n<14)ts.push(setTimeout(spin,60+n*n));else{q('.ctag').textContent=p[0];setGodFx(o,k.pick);o.classList.add('hit');sfxPlay('attack');if(isD)doom()}};spin()},w))}
  o.onclick=()=>{if(o.classList.contains('go'))end()}}
 function keepImgs(root){const pool=new Map();root.querySelectorAll('img').forEach(i=>{if(i.complete&&i.naturalWidth){const k=i.getAttribute('src');(pool.get(k)||pool.set(k,[]).get(k)).push(i)}});
  return()=>root.querySelectorAll('img').forEach(n=>{const o=pool.get(n.getAttribute('src'))?.shift();if(!o)return;for(const a of n.attributes)if(a.name!=='src'&&o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);n.replaceWith(o)})}
@@ -1035,7 +1130,7 @@ document.addEventListener('change',async e=>{const t=e.target,c=ED&&ED.find(x=>x
  else if(t.id==='ed-e'&&c)c.e=t.value||'';
  else if(t.id==='ed-border'&&c){if(/^#[0-9a-f]{6}$/i.test(t.value))c.borderColor=t.value;}
  else if(t.id==='ed-img'&&c){const v=t.value.trim();if(v){try{if(/^(images|card-sample)\/card-\d+\.webp$/.test(v)){c.img=v;}else{const u=new URL(v);if(u.protocol!=='https:')throw Error();c.img=u.href;}notice='画像リンクを設定しました';}catch{notice='https:// から始まる画像リンク、または images/ や card-sample/ のパスを入力してください';}}else{delete c.img;notice='画像を削除しました';}}
- if((!t.id.startsWith('ed-')||t.id==='ed-fx')&& !['fxp','fxk','fxv','fxn','fxl','nick','ttl','vis','friendID','jc','transferin'].includes(t.id))render(1)});
+ if((!t.id.startsWith('ed-')||t.id==='ed-fx')&& !['fxp','fxk','fxv','fxn','fxl','nick','ttl','vis','friendID','jc','transferin','pwin'].includes(t.id))render(1)});
 document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=ED&&ED.find(x=>x.id===eid);
  if(a!=='sfxtest'&&a!=='leave'&&!(a==='title'&&view!=='title'))sfxPlay('click');
  if(a==='close')modal=0;
@@ -1086,6 +1181,7 @@ document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const 
  else if(a==='edit'){pwAsk=true;pwErr='';setTimeout(()=>{const x=document.getElementById('pwin');if(x)x.focus()},80)}
   else if(a==='pwno'){pwAsk=false}
   else if(a==='pwok'){const pv=(document.getElementById('pwin')||{}).value||'';if(pv==='8735'){pwAsk=false;pwErr='';canEd=true;view='edit';ED=null;notice='';eid=0}else{pwErr='パスワードがちがいます';setTimeout(()=>{const x=document.getElementById('pwin');if(x)x.focus()},80)}}
+ else if(a==='fxtest'){fxTest(b.dataset);return}
  else if(a==='edclose'){canEd=false;view='title';ED=null;notice='';sfxPlay('home')}
  else if(a==='leave'){leave();return}
  else if(a==='roleplayer'||a==='rolespec'){if(S&&S.ph!=='lobby')return;const r=a==='roleplayer'?'player':'spec';if(r==='player'&&room.peers().filter(p=>p.presence.role==='player'&&!p.isMe).length>=8){notice='参加枠が満員です';return render(1)}role=r;room.presence({role});R.presence({role});notice='';}
