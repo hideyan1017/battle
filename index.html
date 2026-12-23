@@ -317,7 +317,8 @@ html.btl #app>.logbox{height:12dvh;min-height:70px}
 .cut.despair .rays{background:repeating-conic-gradient(#ff1f4530 0 1deg,transparent 1deg 14deg)}
 .cut.despair .ccard{filter:drop-shadow(0 0 28px #ff1f45)}
 .cut.despair .ctag,.cut.despair .cline{color:#ff5a72;text-shadow:0 0 14px #ff1f45}
-.dcrack{position:absolute;inset:0;pointer-events:none;background:#ff1f45;clip-path:polygon(52% 0,45% 24%,56% 37%,43% 58%,54% 72%,47% 100%,49% 100%,57% 72%,46% 58%,59% 37%,48% 24%,54% 0);opacity:.55;animation:dopen .7s ease-out}
+.dcrack{position:absolute;inset:0;pointer-events:none;background:#ff1f45;clip-path:polygon(52% 0,45% 24%,56% 37%,43% 58%,54% 72%,47% 100%,49% 100%,57% 72%,46% 58%,59% 37%,48% 24%,54% 0);filter:brightness(1.1);transform-origin:top;opacity:0;animation:dbolt 1.3s ease-out infinite}
+@keyframes dbolt{0%{opacity:0;transform:scaleY(0)}7%{opacity:1;transform:scaleY(1)}13%{opacity:.2}19%{opacity:.9}45%,100%{opacity:0}}
 .dnum{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:56px;font-weight:900;color:#fff;text-shadow:0 0 8px #ff1f45,0 0 30px #ff1f45;z-index:5;pointer-events:none}
 .dnum.slam{animation:dslam .5s ease-out}
 .dash{position:absolute;top:-20px;width:5px;height:14px;background:#ff4560;opacity:0;pointer-events:none;animation:dfall 1.8s linear infinite}
@@ -387,6 +388,21 @@ html.btl #app>.logbox{height:12dvh;min-height:70px}
 .cut.god.g-despair .cfake{background:radial-gradient(circle,#2b0008,#000 65%)}
 .cut.god.g-despair.go .ccard{animation:gsink 2.2s ease-out both}
 @keyframes gsink{from{transform:translateY(-12vh) scale(1.25);opacity:0;filter:brightness(0)}50%{opacity:1;filter:brightness(.35)}}
+/* 特別演出（まれ） */
+.cut.god.special .cfake{background:#000;color:#ffe9a3;text-shadow:0 0 24px #ffb300}
+.cut.god.special .cfake:before,.cut.god.special .cfake:after{content:"";position:absolute;left:50%;top:50%;width:30vmin;height:30vmin;margin:-15vmin;border:3px solid #ffd54a;border-radius:50%;opacity:0;animation:spbeat 1.1s ease-out infinite}
+.cut.god.special .cfake:after{animation-delay:.3s}
+.spl{position:absolute;inset:0;pointer-events:none;overflow:hidden}.spl i{position:absolute;display:block;font-style:normal}
+.spl .art{inset:-8%;background:center/cover;opacity:.32;filter:saturate(1.6) blur(2px);animation:spzoom 6s ease-out both}
+.spl .edge{inset:10px;border:3px double #ffd54a;box-shadow:0 0 30px #ffb300,inset 0 0 60px #ffb30088}
+.spl .door{top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#3a2600,#ffd54a,#3a2600);animation:spdoor 1s .15s cubic-bezier(.7,0,.3,1) both}
+.spl .door.l{left:0;--to:-101%}.spl .door.r{right:0;--to:101%}
+.spl .name{right:18px;top:12vh;writing-mode:vertical-rl;font-size:min(10vw,7vh);font-weight:900;letter-spacing:.1em;color:#fff6d0;text-shadow:0 0 10px #ffb300,3px 3px 0 #000;animation:spname .5s 1.1s both}
+.spl .gold{top:-12px;width:7px;height:7px;background:#ffd54a;box-shadow:0 0 8px #ffd54a;rotate:45deg;animation:spfall 2.2s linear infinite both}
+.cut.god.special.go .ccard{animation:spcard 1.4s .5s both;filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 34px #ffb300)}
+.cut.god.special.go .cline{border:3px double #ffd54a}
+.cut.god.special.go .ctag{color:#ffe37a;text-shadow:0 0 24px #ff9d00,4px 4px 0 #000}
+@keyframes spbeat{15%{opacity:1}to{transform:scale(4);opacity:0}}@keyframes spzoom{from{transform:scale(1.5)}}@keyframes spdoor{to{transform:translateX(var(--to))}}@keyframes spname{from{transform:translateY(-40px);opacity:0}}@keyframes spfall{to{transform:translateY(110vh)}}@keyframes spcard{from{transform:scale(.05) rotate(-360deg);opacity:0}70%{transform:scale(1.25)}}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 // 初期カード: 名前|絵文字|効果  (効果は 種類+数字 をカンマでつなぐ)
@@ -860,14 +876,14 @@ function fxBox(){const card=key=>Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k
  const line=(name,btns)=>`<div class="row" style="margin:6px 0"><span style="min-width:9em">${esc(name)}</span>${btns}</div>`;
  const gods=['godlock','godmark','revive','godbless','godpierce','despair'].filter(card),fakes=gods.filter(g=>g!=='despair');
  let h=`<div class="box"><h2>演出の確認</h2><p class="sub">この端末だけで再生します。画面をタップすると閉じます。</p><div class="row">フェイントの偽の神<select id="fxfake"><option value="">おまかせ</option>${fakes.map(g=>`<option value="${g}" ${fxFake===g?'selected':''}>${esc(card(g).n)}</option>`).join('')}</select></div>`;
- h+=gods.map(g=>line(card(g).n,btn('通常',g,'normal')+btn('フェイント',g,'feint'))).join('');
+ h+=gods.map(g=>line(card(g).n,btn('通常',g,'normal')+btn('フェイント',g,'feint')+btn('特別',g,'special'))).join('');
  if(card('randomgod'))h+=line(card('randomgod').n,Object.keys(PICK).map(k=>btn(PICK[k][0],k,'pick')).join(''));
  h+=line('雑魚の上田',btn('奇跡の1％','','jack')+MISS.map((m,i)=>btn('外れ：'+m[0],'','miss',i)).join(''));
  return h+'</div>'}
 function fxTest({g,mode,v}){const byFx=key=>Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k===key));
  const zako=Object.values(CM).find(x=>x.n==='雑魚の上田'),c=mode==='pick'?byFx('randomgod'):mode==='jack'||mode==='miss'?zako:byFx(g);if(!c||cutBusy)return;
  const god=mode!=='jack'&&mode!=='miss';
- cutQ=[{id:Date.now()+':test',c:c.id,by:'テスト',god,miss:mode==='miss',v:mode==='miss'?+v:mode==='feint'?0:11,fk:fxFake,pick:mode==='pick'?g:undefined,dmg:12}];cutNext()}
+ cutQ=[{id:Date.now()+':test',c:c.id,by:'テスト',god,miss:mode==='miss',v:mode==='miss'?+v:mode==='feint'?0:mode==='special'?11:10,fk:fxFake,pick:mode==='pick'?g:undefined,dmg:12}];cutNext()}
 document.addEventListener('change',e=>{if(e.target.id==='fxfake'){fxFake=e.target.value;e.target.blur()}});
 function vEdit(){
  if(!canEd)return '<p class="note">作成者だけが使えます。</p><button data-a="title">戻る</button>';
@@ -1028,11 +1044,14 @@ const vSettings=()=>`<h1>設定</h1>
    ${Object.entries(friends).map(([id,n])=>{const p=onlineUser(id),pr=p?.presence.profile||friendCache[id]?.profile;return `<div class="socialrow">${profileSummary(pr,p?.presence.nick||n,!!p)}<button class="g s" data-a="sendroominvite" data-id="${id}">招待する</button></div>`}).join('')||'<p class="sub">フレンドがいません。ホームのフレンド欄から追加できます。</p>'}
    <p class="sub">${esc(notice||'')}</p></div></div>`:'';
   const inviteBannerHTML=()=>topInvitation?`<div class="invitebanner" role="alert" aria-live="assertive"><strong> ${esc(topInvitation.who)}から対戦に招待されました！</strong><div class="sub">ルーム ${esc(topInvitation.code)} に参加しますか？</div><div class="row"><button class="g" data-a="invitejoin">参加する</button><button class="s" data-a="invitedismiss">あとで</button></div></div>`:'';
-  const GODLINE={godlock:'ここより先は、神の領域',godmark:'汝に、裁きを宣告する',revive:'まだ終わらせない。よみがえれ！',godbless:'今こそ、頂へ',randomgod:'神なんて信じない……はずだった',godpierce:'解は出た。防ぐ術は、ない',despair:'もう、痛くない'};
+  const GODLINE={godlock:'その力、ここでは通さない',godmark:'お前の名は、もう刻まれた',revive:'倒れるには、まだ早い',godbless:'ここが、俺の最高到達点だ',randomgod:'神なんて信じない……はずだった',godpierce:'よって、盾は無意味である',despair:'この痛み、分けてやる'};
+/* 神ごとの前ぶれと見出し */
+const GODINTRO={godlock:'扉が、閉ざされる……',godmark:'鐘が、鳴り響く……',revive:'鼓動が、聞こえる……',godbless:'雲の上に手が届く……',godpierce:'式が、組み上がる……',despair:'光が、消えていく……'};
+const GODTAG={godlock:'聖域、展開',godmark:'最後の審判',revive:'再起の刻',godbless:'限界突破',godpierce:'証明開始',despair:'底なしの闇'};
 /* 雑魚の上田の外れ演出：[見出し, セリフ, 絵文字, 動き] */
 const MISS=[['雑魚は俺','あれ？ 当たらなかった……','','dash'],['ブスボイス','俺はどうせクソ人間だから','','fall'],['寝ます','おやすみなさい！！','','sleep'],['絶対に勝って見せる！！','まだその時では無かった','','shrink'],['帰宅','今日はもう帰ります','','away'],['失禁','ちょ、トイレ行ってくる','','shiver'],['風邪ひいた','今日バイト休みます','','spin'],['もしかして俺ってバカ？','普通にテスト赤点','','freeze'],['萎え落ち','萎えたわ。やめます！','','glitch'],['土下座','すいません！！！！','','bow'],['鳥の糞','頭に落ちてきたんだけど！','','dash'],['おい！メテオ！','これが俺の全力だ！','','shrink']];
 /* ランダム神：[結果名, セリフ, 色相] */
-const PICK={godlock:['神の領域','信じない？ なら盾ごと封じよう',220],godmark:['神の宣告','信じない者には、裁きを',300],revive:['奇跡の復活','え、生き返れるの？ 信じます！',90],godbless:['神の最高到達','神はいた……俺だった！',0],godpierce:['神の方程式','計算上、神は存在する',170],despair:['神の絶望','神よ……なぜ見捨てた',0]};
+const PICK={godlock:['神の領域','この壁……まさか本物？',220],godmark:['神の宣告','疑ったこと、取り消します！',300],revive:['奇跡の復活','生き返った！？ 神様ありがとう！',90],godbless:['神の最高到達','信じるべきは、俺という神だ！',0],godpierce:['神の方程式','計算が合わない……神のせいか',170],despair:['神の絶望','いないなら、この痛みは何だ',0]};
 let cutSeen=null,cutQ=[],cutBusy=false;
 function setGodFx(o,key){const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),dot=(c,st)=>`<i class="${c}" style="${st||''}"></i>`;
  const H={godlock:()=>[-32,28,-10].map((r,i)=>dot('ch',`rotate:${r}deg;margin-top:${(i-1)*19}vh;animation-delay:${i*.2}s`)).join('')+many(3,i=>dot('hex',`animation-delay:${i*.6}s`)),
@@ -1051,24 +1070,26 @@ function cutNext(){if(cutBusy)return;const k=cutQ.shift(),c=k&&CM[k.c];if(!c)ret
  const o=document.createElement('div');o.className='cut'+(k.god?' god':m?' miss m-'+m[3]:' jack');
  o.innerHTML=`<div class="cfake"><span>${fake}</span></div><div class="creal"><i class="rays"></i><div class="ctag">${tag}</div>${m?`<div class="emo">${m[2]}</div>`:''}<div class="ccard">${cardO(c)}</div><div class="cline"><small>${esc(k.by)} ／ ${esc(c.n)}</small><b></b></div></div>${k.god||m?'':'<div class="confetti">'+'<s></s>'.repeat(24)+'</div>'}`;
  o.querySelectorAll('.confetti s').forEach((s,i)=>s.style.cssText=`left:${i*4.2}%;background:hsl(${i*47},95%,60%);animation-delay:${(i%8)*.15}s`);
+ const sp=k.god&&!k.pick&&k.v===11;if(sp)o.classList.add('special');
  document.body.appendChild(o);const ts=[],w=m?600:1400;
  const pool=['godlock','godmark','revive','godbless','godpierce'].filter(g=>g!==gk);
  const auto=pool[Math.floor((+String(k.id).split(':')[0]||0)/7)%pool.length],fk=k.god&&!k.pick&&k.v<4?(pool.includes(k.fk)?k.fk:auto):null;
  const fc=fk&&Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k===fk)),x=fc?2600:0;
- const face=(card,key)=>{o.querySelector('.ccard').innerHTML=cardO(card);o.querySelector('.cline small').textContent=`${k.by} ／ ${card.n}`;setGodFx(o,key)};
+ const face=(card,key)=>{o.querySelector('.ccard').innerHTML=cardO(card);o.querySelector('.cline small').textContent=`${k.by} ／ ${card.n}`;o.querySelector('.ctag').textContent=GODTAG[key];setGodFx(o,key)};
  let typing=null;const say=text=>{clearTimeout(typing);const b=o.querySelector('.cline b');let i=0;const type=()=>{b.textContent=text.slice(0,++i);if(i<text.length){typing=setTimeout(type,45);ts.push(typing)}};b.textContent='';type()};
  if(k.god)setGodFx(o,k.pick?'randomgod':fc?fk:gk);
+ if(k.god&&!k.pick){const key=fc?fk:gk;o.querySelector('.cfake span').textContent=GODINTRO[key];o.querySelector('.ctag').textContent=GODTAG[key]}
  const isD=k.pick?k.pick==='despair':gk==='despair';
- const doom=()=>{o.classList.add('despair');const r=o.querySelector('.creal');r.style.filter='';r.insertAdjacentHTML('beforeend','<i class="dcrack"></i><div class="dnum">0</div>'+'<i class="dash"></i>'.repeat(18));
+ const doom=()=>{o.classList.add('despair');const r=o.querySelector('.creal');r.style.filter='';r.insertAdjacentHTML('afterbegin',[[0,0,1],[-34,.35,1],[31,.6,-1],[-18,.85,-1],[17,1.05,1],[-43,.7,-1],[42,.2,1]].map(([x,d,f])=>`<i class="dcrack" style="translate:${x}vw 0;scale:${f} 1;animation-delay:${d}s"></i>`).join(''));r.insertAdjacentHTML('beforeend','<div class="dnum">0</div>'+'<i class="dash"></i>'.repeat(18));
   r.querySelectorAll('.dash').forEach((e,i)=>e.style.cssText=`left:${(i*37)%100}%;animation-delay:${(i%7)*.2}s`);
   const num=r.querySelector('.dnum'),max=k.dmg||0;let n=0;const up=()=>{num.textContent=n;if(n<max){n++;ts.push(setTimeout(up,1100/max))}else{num.textContent=max?max+' ダメージ':'不発';num.classList.add('slam');sfxPlay('attack')}};ts.push(setTimeout(up,900))};
  if(isD&&!k.pick)ts.push(setTimeout(doom,w+x));
  const end=()=>{ts.forEach(clearTimeout);o.remove();cutBusy=false;cutNext()};
  if(!m)ts.push(setTimeout(()=>o.classList.add('crack'),900));
- ts.push(setTimeout(()=>{o.classList.add('go');if(fc)face(fc,fk);else if(k.god)setGodFx(o,k.pick?'randomgod':gk);sfxPlay(m?'use':'attack')},w),setTimeout(()=>say(fc?GODLINE[fk]:line),w+(PICK[k.pick]?2500:500)),setTimeout(end,(m?3200:PICK[k.pick]?(isD?10000:8000):isD?7500:6000)+x));
+ ts.push(setTimeout(()=>{o.classList.add('go');if(fc)face(fc,fk);else if(k.god)setGodFx(o,k.pick?'randomgod':gk);sfxPlay(m?'use':'attack');if(sp){const g=o.querySelector('.gfx');g.insertAdjacentHTML('afterend','<div class="spl"><i class="art"></i>'+Array.from({length:24},(_,i)=>`<i class="gold" style="left:${(i*41)%100}%;animation-delay:${(i%8)*.27}s"></i>`).join('')+`<i class="edge"></i><i class="name">${esc(c.n)}</i><i class="door l"></i><i class="door r"></i></div>`);if(c.img)o.querySelector('.spl .art').style.backgroundImage=`url("${c.img}")`;ts.push(setTimeout(()=>sfxPlay('attack'),1000))}},w),setTimeout(()=>say(fc?GODLINE[fk]:line),w+(PICK[k.pick]?2500:500)),setTimeout(end,(m?3200:PICK[k.pick]?(isD?10000:8000):isD?7500:6000)+x-(k.god?1500:0)));
  if(fc)ts.push(setTimeout(()=>{o.classList.add('feintbreak');sfxPlay('attack')},w+x-550),setTimeout(()=>{o.classList.remove('feintbreak');face(c,gk);const t=o.querySelector('.ctag');t.style.animation='none';t.offsetWidth;t.style.animation='';say(line)},w+x));
  const p=PICK[k.pick];
- if(p){o.classList.add('tou');const q=s=>o.querySelector(s),names=Object.values(PICK).map(x=>x[0]);q('.cfake span').textContent='神なんて、いない。';q('.ctag').textContent='？？？';
+ if(p){o.classList.add('tou');const q=s=>o.querySelector(s),names=Object.values(PICK).map(x=>x[0]);q('.cfake span').textContent='神？ いるわけない。';q('.ctag').textContent='？？？';
   ts.push(setTimeout(()=>{let n=0;const spin=()=>{q('.ctag').textContent=names[n%names.length];if(++n<14)ts.push(setTimeout(spin,60+n*n));else{q('.ctag').textContent=p[0];setGodFx(o,k.pick);o.classList.add('hit');sfxPlay('attack');if(isD)doom()}};spin()},w))}
  o.onclick=()=>{if(o.classList.contains('go'))end()}}
 function keepImgs(root){const pool=new Map();root.querySelectorAll('img').forEach(i=>{if(i.complete&&i.naturalWidth){const k=i.getAttribute('src');(pool.get(k)||pool.set(k,[]).get(k)).push(i)}});
