@@ -1047,6 +1047,8 @@ const vSettings=()=>`<h1>設定</h1>
   const GODLINE={godlock:'その力、ここでは通さない',godmark:'お前の名は、もう刻まれた',revive:'倒れるには、まだ早い',godbless:'ここが、俺の最高到達点だ',randomgod:'神なんて信じない……はずだった',godpierce:'よって、盾は無意味である',despair:'この痛み、分けてやる'};
 /* 神ごとの前ぶれと見出し */
 const GODINTRO={godlock:'扉が、閉ざされる……',godmark:'鐘が、鳴り響く……',revive:'鼓動が、聞こえる……',godbless:'雲の上に手が届く……',godpierce:'式が、組み上がる……',despair:'光が、消えていく……'};
+/* フェイントで正体を現したときのセリフ */
+const GODFEINT={godlock:'逃げ道があると、思ったか？',godmark:'救いだと思ったか。裁きだ',revive:'終わったと、思っただろう？',godbless:'頂は、まだその上にある',godpierce:'今のは、ただの仮定だ',despair:'希望を見せたのは、わざとだ'};
 const GODTAG={godlock:'聖域、展開',godmark:'最後の審判',revive:'再起の刻',godbless:'限界突破',godpierce:'証明開始',despair:'底なしの闇'};
 /* 雑魚の上田の外れ演出：[見出し, セリフ, 絵文字, 動き] */
 const MISS=[['雑魚は俺','あれ？ 当たらなかった……','','dash'],['ブスボイス','俺はどうせクソ人間だから','','fall'],['寝ます','おやすみなさい！！','','sleep'],['絶対に勝って見せる！！','まだその時では無かった','','shrink'],['帰宅','今日はもう帰ります','','away'],['失禁','ちょ、トイレ行ってくる','','shiver'],['風邪ひいた','今日バイト休みます','','spin'],['もしかして俺ってバカ？','普通にテスト赤点','','freeze'],['萎え落ち','萎えたわ。やめます！','','glitch'],['土下座','すいません！！！！','','bow'],['鳥の糞','頭に落ちてきたんだけど！','','dash'],['おい！メテオ！','これが俺の全力だ！','','shrink']];
@@ -1074,7 +1076,7 @@ function cutNext(){if(cutBusy)return;const k=cutQ.shift(),c=k&&CM[k.c];if(!c)ret
  document.body.appendChild(o);const ts=[],w=m?600:1400;
  const pool=['godlock','godmark','revive','godbless','godpierce'].filter(g=>g!==gk);
  const auto=pool[Math.floor((+String(k.id).split(':')[0]||0)/7)%pool.length],fk=k.god&&!k.pick&&k.v<4?(pool.includes(k.fk)?k.fk:auto):null;
- const fc=fk&&Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k===fk)),x=fc?2600:0;
+ const fc=fk&&Object.values(CM).find(x=>fxP(x.fx).some(f=>f.k===fk)),x=fc?1600:0;
  const face=(card,key)=>{o.querySelector('.ccard').innerHTML=cardO(card);o.querySelector('.cline small').textContent=`${k.by} ／ ${card.n}`;o.querySelector('.ctag').textContent=GODTAG[key];setGodFx(o,key)};
  let typing=null;const say=text=>{clearTimeout(typing);const b=o.querySelector('.cline b');let i=0;const type=()=>{b.textContent=text.slice(0,++i);if(i<text.length){typing=setTimeout(type,45);ts.push(typing)}};b.textContent='';type()};
  if(k.god)setGodFx(o,k.pick?'randomgod':fc?fk:gk);
@@ -1087,7 +1089,7 @@ function cutNext(){if(cutBusy)return;const k=cutQ.shift(),c=k&&CM[k.c];if(!c)ret
  const end=()=>{ts.forEach(clearTimeout);o.remove();cutBusy=false;cutNext()};
  if(!m)ts.push(setTimeout(()=>o.classList.add('crack'),900));
  ts.push(setTimeout(()=>{o.classList.add('go');if(fc)face(fc,fk);else if(k.god)setGodFx(o,k.pick?'randomgod':gk);sfxPlay(m?'use':'attack');if(sp){const g=o.querySelector('.gfx');g.insertAdjacentHTML('afterend','<div class="spl"><i class="art"></i>'+Array.from({length:24},(_,i)=>`<i class="gold" style="left:${(i*41)%100}%;animation-delay:${(i%8)*.27}s"></i>`).join('')+`<i class="edge"></i><i class="name">${esc(c.n)}</i><i class="door l"></i><i class="door r"></i></div>`);if(c.img)o.querySelector('.spl .art').style.backgroundImage=`url("${c.img}")`;ts.push(setTimeout(()=>sfxPlay('attack'),1000))}},w),setTimeout(()=>say(fc?GODLINE[fk]:line),w+(PICK[k.pick]?2500:500)),setTimeout(end,(m?3200:PICK[k.pick]?(isD?10000:8000):isD?7500:6000)+x-(k.god?1500:0)));
- if(fc)ts.push(setTimeout(()=>{o.classList.add('feintbreak');sfxPlay('attack')},w+x-550),setTimeout(()=>{o.classList.remove('feintbreak');face(c,gk);const t=o.querySelector('.ctag');t.style.animation='none';t.offsetWidth;t.style.animation='';say(line)},w+x));
+ if(fc)ts.push(setTimeout(()=>{o.classList.add('feintbreak');sfxPlay('attack')},w+x-550),setTimeout(()=>{o.classList.remove('feintbreak');face(c,gk);const t=o.querySelector('.ctag');t.style.animation='none';t.offsetWidth;t.style.animation='';say(GODFEINT[gk])},w+x));
  const p=PICK[k.pick];
  if(p){o.classList.add('tou');const q=s=>o.querySelector(s),names=Object.values(PICK).map(x=>x[0]);q('.cfake span').textContent='神？ いるわけない。';q('.ctag').textContent='？？？';
   ts.push(setTimeout(()=>{let n=0;const spin=()=>{q('.ctag').textContent=names[n%names.length];if(++n<14)ts.push(setTimeout(spin,60+n*n));else{q('.ctag').textContent=p[0];setGodFx(o,k.pick);o.classList.add('hit');sfxPlay('attack');if(isD)doom()}};spin()},w))}
