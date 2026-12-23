@@ -199,12 +199,39 @@
  },
  {
   "id": "1-23",
-  "n": "本気で吹っ飛ばす",
+  "n": "本気で吹っとうばす",
   "e": "",
   "fx": "curedebuff,dmgall7,recoil3",
   "weight": 0.4,
   "borderColor": "#e34b4b",
   "img": "images/card-125.webp"
+ },
+ {
+  "id": "1-24",
+  "n": "ウエフィッシュ",
+  "e": "",
+  "fx": "dmg[3-15]",
+  "weight": 0.7,
+  "borderColor": "#e34b4b",
+  "img": "images/card-126.webp"
+ },
+ {
+  "id": "1-25",
+  "n": "とうくんリサイタル",
+  "e": "",
+  "fx": "dmgall[5-12]",
+  "weight": 0.45,
+  "borderColor": "#e34b4b",
+  "img": "images/card-127.webp"
+ },
+ {
+  "id": "1-26",
+  "n": "ホームラン上田",
+  "e": "",
+  "fx": "curedebuff,dmg[6-10] or curedebuff,dmgall[3-6]",
+  "weight": 0.6,
+  "borderColor": "#e34b4b",
+  "img": "images/card-128.webp"
  },
  {
   "id": "2-1",
@@ -381,7 +408,7 @@
   "id": "2-20",
   "n": "調子いい850",
   "e": "",
-  "fx": "selfconfuse2,randpierce3-5,80 percentrandpierce3-3",
+  "fx": "randpierce3-5,80 percentrandpierce3-3,selfconfuse2",
   "weight": 0.2,
   "borderColor": "#ef8c32",
   "img": "images/card-120.webp"
@@ -403,6 +430,51 @@
   "weight": 0.3,
   "borderColor": "#ef8c32",
   "img": "images/card-124.webp"
+ },
+ {
+  "id": "2-23",
+  "n": "チームエリート",
+  "e": "",
+  "fx": "pierce[5-8] or random2-3-2",
+  "weight": 0.4,
+  "borderColor": "#ef8c32",
+  "img": "images/card-129.webp"
+ },
+ {
+  "id": "2-24",
+  "n": "ヤプンツェルとカプリン",
+  "e": "",
+  "fx": "breakreflect,dmg7 or breakward,dmg6,75 percentburn3",
+  "weight": 0.4,
+  "borderColor": "#ef8c32",
+  "img": "images/card-130.webp"
+ },
+ {
+  "id": "2-25",
+  "n": "ぼっち・と・やごー！",
+  "e": "",
+  "fx": "repeat2-3 or randpierce3-4",
+  "weight": 0.35,
+  "borderColor": "#ef8c32",
+  "img": "images/card-131.webp"
+ },
+ {
+  "id": "2-26",
+  "n": "労働者コンビ",
+  "e": "",
+  "fx": "randpierce2-8 or breakshield,drain4",
+  "weight": 0.2,
+  "borderColor": "#ef8c32",
+  "img": "images/card-132.webp"
+ },
+ {
+  "id": "2-27",
+  "n": "山口の勇気",
+  "e": "",
+  "fx": "dspierce4",
+  "weight": 0.4,
+  "borderColor": "#c9722f",
+  "img": "images/card-133.webp"
  },
  {
   "id": "3-1",
@@ -585,6 +657,24 @@
   "img": "images/card-123.webp"
  },
  {
+  "id": "3-21",
+  "n": "異物混入の上田",
+  "e": "",
+  "fx": "shield2 or reflect",
+  "weight": 0.35,
+  "borderColor": "#4a78b5",
+  "img": "images/card-136.webp"
+ },
+ {
+  "id": "3-22",
+  "n": "ウエサブレ―",
+  "e": "",
+  "fx": "shield1,heal8 or shield2,heal4",
+  "weight": 0.3,
+  "borderColor": "#4a78b5",
+  "img": "images/card-137.webp"
+ },
+ {
   "id": "4-1",
   "n": "魅惑のウエーリン",
   "e": "",
@@ -666,6 +756,24 @@
   "img": "images/card-111.webp"
  },
  {
+  "id": "4-10",
+  "n": "荒らしの上田",
+  "e": "",
+  "fx": "poison3,recoil3 or burn4,recoil5",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-134.webp"
+ },
+ {
+  "id": "4-11",
+  "n": "魔王キョンシ",
+  "e": "",
+  "fx": "freeze1 or confuse2",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-135.webp"
+ },
+ {
   "id": "5-1",
   "n": "笹田パワー",
   "e": "",
@@ -736,6 +844,15 @@
   "weight": 0.3,
   "borderColor": "#b77938",
   "img": "images/card-117.webp"
+ },
+ {
+  "id": "5-9",
+  "n": "井上の筋トレ",
+  "e": "",
+  "fx": "dspow2",
+  "weight": 0.2,
+  "borderColor": "#b77938",
+  "img": "images/card-138.webp"
  },
  {
   "id": "6-1",
@@ -907,6 +1024,24 @@
   "weight": 0.45,
   "borderColor": "#22a66b",
   "img": "images/card-110.webp"
+ },
+ {
+  "id": "7-16",
+  "n": "みたらしやごー",
+  "e": "",
+  "fx": "cleanse,heal8 or curedebuff,heal6",
+  "weight": 0.3,
+  "borderColor": "#22a66b",
+  "img": "images/card-139.webp"
+ },
+ {
+  "id": "7-17",
+  "n": "武器よさらば",
+  "e": "",
+  "fx": "dsheal4",
+  "weight": 0.3,
+  "borderColor": "#3fa37a",
+  "img": "images/card-140.webp"
  },
  {
   "id": "8-1",
