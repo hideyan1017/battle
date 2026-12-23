@@ -354,9 +354,9 @@ html.btl #app>.logbox{height:12dvh;min-height:70px}
 .cut.god.g-revive.go .creal{background:radial-gradient(circle at 50% 100%,#f0fff4,#34d399 30%,#064e3b 65%,#011a12);animation:gwake 1.6s both}
 .g-revive .gfx .ecg{left:0;right:0;top:44%;height:90px;background:#d1fae5;clip-path:polygon(0 49%,30% 49%,36% 20%,42% 85%,48% 0,54% 100%,60% 49%,100% 49%,100% 53%,58% 53%,54% 100%,48% 12%,42% 92%,36% 30%,31% 53%,0 53%);animation:gecg 1.3s linear both}
 .g-revive .gfx .fe{bottom:-40px;width:12px;height:34px;border-radius:100% 0;background:#fff;box-shadow:0 0 10px #a7f3d0;opacity:0;animation:gfeather 2.6s ease-out infinite}
-.cut.god.g-revive.go .ccard{animation:grise 1.8s .3s both;filter:drop-shadow(0 0 26px #a7f3d0)}
+.cut.god.g-revive.go .ccard{animation:grise 1.4s .1s both;filter:brightness(1.2) saturate(1.15) drop-shadow(0 0 12px #fff) drop-shadow(0 0 30px #a7f3d0)}
 .cut.god.g-revive .cline{border-color:#6ee7b7}.cut.god.g-revive.go .ctag{text-shadow:0 0 18px #34d399,3px 3px 0 #065f46}
-@keyframes gwake{from{filter:grayscale(1) brightness(.2)}20%{filter:grayscale(1) brightness(.8)}32%{filter:grayscale(1) brightness(.3)}55%{filter:brightness(2.2)}}@keyframes gecg{from{clip-path:inset(0 100% 0 0)}70%{opacity:1}to{opacity:.25}}@keyframes gfeather{15%{opacity:.9}to{transform:translate(30px,-105vh) rotate(260deg);opacity:0}}@keyframes grise{from{transform:translateY(60vh) rotate(-90deg);opacity:0;filter:grayscale(1)}}
+@keyframes gwake{from{filter:brightness(.8)}20%{filter:brightness(1.3)}32%{filter:brightness(1)}55%{filter:brightness(1.8)}}@keyframes gecg{from{clip-path:inset(0 100% 0 0)}70%{opacity:1}to{opacity:.25}}@keyframes gfeather{15%{opacity:.9}to{transform:translate(30px,-105vh) rotate(260deg);opacity:0}}@keyframes grise{from{transform:translateY(60vh) rotate(-90deg);opacity:0}}
 /* 神の最高到達：天へ駆け上がる */
 .cut.god.g-godbless .cfake{background:linear-gradient(#000,#12204a)}
 .cut.god.g-godbless.go .creal{background:linear-gradient(#fff7d1,#f6b51e 18%,#2563c9 52%,#050a24);background-size:100% 300%;animation:gclimb 2.2s ease-in-out both}
@@ -386,8 +386,8 @@ html.btl #app>.logbox{height:12dvh;min-height:70px}
 @keyframes gmath{to{transform:translateY(115vh)}}@keyframes gbeam{from{transform:scaleX(0)}25%{transform:scaleX(1)}to{transform:scaleY(.15);opacity:.5}}@keyframes gscan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 /* 神の絶望：闇の底から浮かぶ */
 .cut.god.g-despair .cfake{background:radial-gradient(circle,#2b0008,#000 65%)}
-.cut.god.g-despair.go .ccard{animation:gsink 2.2s ease-out both}
-@keyframes gsink{from{transform:translateY(-12vh) scale(1.25);opacity:0;filter:brightness(0)}50%{opacity:1;filter:brightness(.35)}}
+.cut.god.g-despair.go .ccard{animation:gsink 1.4s ease-out both;filter:brightness(1.25) saturate(1.15) drop-shadow(0 0 12px #fff) drop-shadow(0 0 30px #ff1f45)}
+@keyframes gsink{from{transform:translateY(-12vh) scale(1.25);opacity:0}30%{opacity:1}}
 /* 特別演出（まれ） */
 .cut.god.special .cfake{background:#000;color:#ffe9a3;text-shadow:0 0 24px #ffb300}
 .cut.god.special .cfake:before,.cut.god.special .cfake:after{content:"";position:absolute;left:50%;top:50%;width:30vmin;height:30vmin;margin:-15vmin;border:3px solid #ffd54a;border-radius:50%;opacity:0;animation:spbeat 1.1s ease-out infinite}
