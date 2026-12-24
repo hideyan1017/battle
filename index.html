@@ -309,7 +309,7 @@ html.btl #app>.logbox{height:12dvh;min-height:70px}
 .jack.go .creal{background:radial-gradient(circle,#ff2d55,#3a0050 70%)}.jack.go .ctag{font-size:min(14vw,84px)}.confetti s{position:absolute;top:-5vh;width:10px;height:18px;visibility:hidden}.go .confetti s{visibility:visible;animation:rain 1.8s linear infinite}@keyframes rain{to{transform:translateY(112vh) rotate(720deg)}}
 .tou.hit .ctag{animation:boom .7s}@keyframes boom{from{transform:scale(3);filter:brightness(4)}}
   /* 画像の描画負荷を抑え、表示位置を安定させる */
-  .cat > div{content-visibility:auto;contain-intrinsic-size:auto 150px}
+  
   .pic img{display:block;aspect-ratio:1/1;object-fit:cover}
   *{-webkit-tap-highlight-color:transparent}
 /* 神の絶望 */
@@ -774,8 +774,8 @@ let R=null,DB=null,A=null,room=null,S=null,isHost=false,code=null,role='player',
    const target=S.cpuMatch?cpuStats:pvpStats;
    target.games=(target.games||0)+1;target.wins=(target.wins||0)+(winner?1:0);target.losses=(target.losses||0)+(winner?0:1);
    target.cards=(target.cards||0)+(me.usedCount||0);const rank=me.al?1:(me.place||S.pl.filter(p=>p.al).length+1);
-   target.results=[...(target.results||[]),winner?1:0].slice(-10);
-    target.ranks=[...(target.ranks||[]),Math.max(1,rank)].slice(-10);
+   target.results=[...(target.results||[]),winner?1:0].slice(-30);
+    target.ranks=[...(target.ranks||[]),Math.max(1,rank)].slice(-30);
    target.used=target.used||{};for(const [id,count] of Object.entries(me.usedCards||{}))target.used[id]=(target.used[id]||0)+count;
    saveSocial();announce();
   }
@@ -875,11 +875,12 @@ function vLobby(){
  <div class="box"><h2>ルーム一覧</h2>${rl||'<p class="sub">まだルームがありません。作ってみよう！</p>'}</div>
  <div class="box"><h2>コードで入る (限定公開ルーム)</h2><div class="row"><input id="jc" maxlength="6" placeholder="6桁のルームコード"><button class="g s" data-a="joinc">遊ぶ</button><button class="s" data-a="specc">観戦</button></div></div>
  <button data-a="title">タイトルへ</button>`}
-  function statsHTML(st,name){st=st||blankStats();const total=+st.games||0,w=+st.wins||0,l=+st.losses||0,cards=+st.cards||0,ranks=(st.ranks||[]).slice(-10).map(x=>Math.min(8,Math.max(1,+x||1)));
+  let rankPage=0;
+  function statsHTML(st,name){st=st||blankStats();const total=+st.games||0,w=+st.wins||0,l=+st.losses||0,cards=+st.cards||0,ranks=(st.ranks||[]).slice(-30).map(x=>Math.min(8,Math.max(1,+x||1)));
    const res=st.results||[],last=ranks.map((v,i)=>{const k=res.length-ranks.length+i;return k>=0?res[k]:v===1?1:0}),wn=last.filter(Boolean).length,pc=last.length?Math.round(wn/last.length*100):0;
-    let h=`<h2>${esc(name)}の戦績</h2>`+(last.length?`<h2>勝率（直近${last.length}戦）</h2><div class="box piebox"><div class="pie" style="--p:${pc}%" role="img" aria-label="勝率${pc}%"><b>${pc}%</b></div><div><p class="pw">勝ち ${wn}</p><p class="pl">負け ${last.length-wn}</p></div></div>`:'')+'<h2>直近10回の順位</h2>';
-    if(ranks.length){const x=i=>44+(ranks.length===1?0:i* (600/(ranks.length-1))),y=r=>24+(r-1)*25;
-    h+=`<div class="statschart"><svg class="rankchart" viewBox="0 0 680 225" preserveAspectRatio="none" role="img" aria-label="直近の順位グラフ"><text x="6" y="27">1位</text><text x="6" y="203">8位</text><line x1="44" y1="24" x2="650" y2="24" stroke="#34445c"/><line x1="44" y1="199" x2="650" y2="199" stroke="#34445c"/><polyline points="${ranks.map((r,i)=>x(i)+','+y(r)).join(' ')}"/>${ranks.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r)}" r="5"><title>${i+1}戦目：${r}位</title></circle>`).join('')}<text x="44" y="220">1</text><text x="635" y="220">${ranks.length}</text></svg><div class="sub">左から古い対戦順。順位が良いほど上に表示されます。</div></div>`;
+    let h=`<h2>${esc(name)}の戦績</h2>`+(last.length?`<h2>勝率（直近${last.length}戦）</h2><div class="box piebox"><div class="pie" style="--p:${pc}%" role="img" aria-label="勝率${pc}%"><b>${pc}%</b></div><div><p class="pw">勝ち ${wn}</p><p class="pl">負け ${last.length-wn}</p></div></div>`:'')+'<h2>直近30回の順位</h2>';
+    if(ranks.length){const pages=Math.ceil(ranks.length/10),pg=Math.min(rankPage,pages-1),end=ranks.length-pg*10,start=Math.max(0,end-10),shown=ranks.slice(start,end),x=i=>44+i*(600/Math.max(1,shown.length-1)),y=r=>24+(r-1)*25;
+    h+=`<div class="statschart"><svg class="rankchart" viewBox="0 0 680 225" preserveAspectRatio="none" role="img" aria-label="直近の順位グラフ"><text x="6" y="27">1位</text><text x="6" y="203">8位</text><line x1="44" y1="24" x2="650" y2="24" stroke="#34445c"/><line x1="44" y1="199" x2="650" y2="199" stroke="#34445c"/><polyline points="${shown.map((r,i)=>x(i)+','+y(r)).join(' ')}"/>${shown.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r)}" r="5"><title>${start+i+1}戦目：${r}位</title></circle>`).join('')}<text x="44" y="220">${start+1}</text>${shown.length>1?`<text x="635" y="220">${end}</text>`:''}</svg><div class="sub">左から古い対戦順。順位が良いほど上に表示されます。</div>${pages>1?`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px"><button class="s" data-a="rankpage" data-v="${pg+1}" ${pg>=pages-1?'disabled':''}>← 古い</button><span>${start+1}〜${end}戦目</span><button class="s" data-a="rankpage" data-v="${pg-1}" ${pg<=0?'disabled':''}>新しい →</button></div>`:''}</div>`;
    }else h+='<div class="box sub">まだ対戦記録がありません。</div>';
    const top=Object.entries(st.used||{}).sort((a,b)=>b[1]-a[1]).slice(0,10);
    h+='<h2>よく使うカード</h2><p class="sub">長押しで効果が見られます</p>'+ (top.length?top.map(([id,count])=>`<div class="socialrow usedrow" data-cid="${esc(id)}"><b>${esc(CM[id]?.n||id)}</b><b>${Math.max(0,+count||0)}回</b></div>`).join(''):'<p class="sub">まだ使用履歴がありません。</p>');return h;
@@ -1153,7 +1154,7 @@ function peerUid(p){if(p.presence.uid)return p.presence.uid;const m=R?R.peers().
 const frAttr=(id,n)=>/^[a-f0-9]{24}$/.test(id||'')&&id!==uid?` data-fr="${id}" data-nick="${esc(n||'名無し')}" style="-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer"`:'';
 if('serviceWorker' in navigator&&window.caches){navigator.serviceWorker.register('sw.js').catch(()=>{});
  addEventListener('load',()=>setTimeout(async()=>{try{const c=await caches.open('battle-img-v1');for(const u of new Set(Object.values(CM).map(x=>x.img).filter(Boolean)))if(!await c.match(u))await c.add(u).catch(()=>{})}catch(e){}},1500))}
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-cid]');if(!c)return;lp=0;clearTimeout(tm);tm=setTimeout(()=>{lp=1;modal=c.dataset.cid;viewCt=c.dataset.ct!=null?+c.dataset.ct:null;render(1)},450)});
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-cid]');if(!c)return;lp=0;clearTimeout(tm);tm=setTimeout(()=>{lp=1;modal=c.dataset.cid;viewCt=c.dataset.ct!=null?+c.dataset.ct:null;if(view==='cards'&&!room)document.getElementById('app').insertAdjacentHTML('beforeend',vModal());else render(1)},450)});
 document.addEventListener('pointercancel',()=>clearTimeout(tm));
 document.addEventListener('pointerup',e=>{clearTimeout(tm);if(lp){lpAt=Date.now();lp=0;return}
  const c=e.target.closest('[data-ci]');if(!c||modal||!S||S.ph!=='play')return;const cur=S.pl[S.tn];if(!cur||cur.id!==myPeer())return;const i=+c.dataset.ci;
@@ -1185,7 +1186,7 @@ document.addEventListener('change',async e=>{const t=e.target,c=ED&&ED.find(x=>x
  if((!t.id.startsWith('ed-')||t.id==='ed-fx')&& !['fxp','fxk','fxv','fxn','fxl','nick','ttl','vis','friendID','jc','transferin','pwin'].includes(t.id))render(1)});
 document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=ED&&ED.find(x=>x.id===eid);
  if(a!=='sfxtest'&&a!=='leave'&&!(a==='title'&&view!=='title'))sfxPlay('click');
- if(a==='close')modal=0;
+ if(a==='close'){modal=0;if(view==='cards'&&!room){b.remove();return}}
  else if(a==='toggleui'){setMobileCompact(!mobileCompact)}
  else if(a==='cpu'){view='cpuset'}
   else if(a==='cpunum'){cpuSet.n=+b.dataset.v;ls.set('cpuSet',JSON.stringify(cpuSet))}
@@ -1206,10 +1207,11 @@ document.addEventListener('click',async e=>{if(Date.now()-lpAt<350)return;const 
     else profileMessage='保存できませんでした。ブラウザーの保存容量やプライベートモードを確認してください';
    }
    else if(a==='profilephotoclear'){profile.photo='';saveSocial();announce();profileMessage='画像を削除しました'}
-   else if(a==='statstab'){statsTab=b.dataset.tab==='cpu'?'cpu':'pvp'}
-   else if(a==='friendstatstab'){friendStatsTab=b.dataset.tab==='cpu'?'cpu':'pvp'}
+   else if(a==='rankpage'){rankPage=Math.max(0,+b.dataset.v||0)}
+   else if(a==='statstab'){rankPage=0;statsTab=b.dataset.tab==='cpu'?'cpu':'pvp'}
+   else if(a==='friendstatstab'){rankPage=0;friendStatsTab=b.dataset.tab==='cpu'?'cpu':'pvp'}
    else if(a==='returnroom'){view='room'}
-   else if(a==='friendstats'){shownProfile=b.dataset.id;view='friendstats'}
+   else if(a==='friendstats'){rankPage=0;shownProfile=b.dataset.id;view='friendstats'}
         else if(a==='friendrequestid'){
        const v=(document.getElementById('friendID')?.value||'').trim().toLowerCase();
        requestFriend(v);
