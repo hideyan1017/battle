@@ -525,7 +525,7 @@
   "id": "2-29",
   "n": "上田の無差別テロ",
   "e": "",
-  "fx": "randpierce2-{2 8 2}",
+  "fx": "randpierce{2 8 2}-2",
   "weight": 0.2,
   "borderColor": "#ef8c32",
   "img": "images/card-147.webp"
