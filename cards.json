@@ -234,6 +234,42 @@
   "img": "images/card-128.webp"
  },
  {
+  "id": "1-27",
+  "n": "顎直角蒼甫",
+  "e": "",
+  "fx": "dmg{4 16 4}",
+  "weight": 0.4,
+  "borderColor": "#b5483f",
+  "img": "images/card-142.webp"
+ },
+ {
+  "id": "1-28",
+  "n": "ピース抹茶",
+  "e": "",
+  "fx": "dmgall{5 15 2}",
+  "weight": 0.4,
+  "borderColor": "#b5483f",
+  "img": "images/card-143.webp"
+ },
+ {
+  "id": "1-29",
+  "n": "フリーズ結斗",
+  "e": "",
+  "fx": "dmg7,if(ehp>=10)freeze1",
+  "weight": 0.3,
+  "borderColor": "#b5483f",
+  "img": "images/card-144.webp"
+ },
+ {
+  "id": "1-30",
+  "n": "アルティメット蒼甫",
+  "e": "",
+  "fx": "breakshield,dmg{4 13 3}",
+  "weight": 0.15,
+  "borderColor": "#b5483f",
+  "img": "images/card-145.webp"
+ },
+ {
   "id": "2-1",
   "n": "連射の上田",
   "e": "",
@@ -477,6 +513,42 @@
   "img": "images/card-141.webp"
  },
  {
+  "id": "2-28",
+  "n": "殺意マシマシの850",
+  "e": "",
+  "fx": "repeat{2 5 1}-3",
+  "weight": 0.3,
+  "borderColor": "#ef8c32",
+  "img": "images/card-146.webp"
+ },
+ {
+  "id": "2-29",
+  "n": "上田の無差別テロ",
+  "e": "",
+  "fx": "randpierce2-{2 8 2}",
+  "weight": 0.2,
+  "borderColor": "#ef8c32",
+  "img": "images/card-147.webp"
+ },
+ {
+  "id": "2-30",
+  "n": "デモーンカプリコ",
+  "e": "",
+  "fx": "pierce{4 12 2}",
+  "weight": 0.2,
+  "borderColor": "#ef8c32",
+  "img": "images/card-148.webp"
+ },
+ {
+  "id": "2-31",
+  "n": "首を長くして待ったとう",
+  "e": "",
+  "fx": "pierce5,if(hp<=5)pierce15",
+  "weight": 0.25,
+  "borderColor": "#ef8c32",
+  "img": "images/card-149.webp"
+ },
+ {
   "id": "3-1",
   "n": "水エネルギー",
   "e": "",
@@ -675,6 +747,24 @@
   "img": "images/card-137.webp"
  },
  {
+  "id": "3-23",
+  "n": "とうくんボックス",
+  "e": "",
+  "fx": "shield2,if(hp<=15)reflect",
+  "weight": 0.4,
+  "borderColor": "#4a78b5",
+  "img": "images/card-150.webp"
+ },
+ {
+  "id": "3-24",
+  "n": "どこにも居場所が無いアホ",
+  "e": "",
+  "fx": "shield1,if(hp<=20)cureburn,shield1",
+  "weight": 0.5,
+  "borderColor": "#4a78b5",
+  "img": "images/card-151.webp"
+ },
+ {
   "id": "4-1",
   "n": "魅惑のウエーリン",
   "e": "",
@@ -759,7 +849,7 @@
   "id": "4-10",
   "n": "荒らしの上田",
   "e": "",
-  "fx": "poison3,recoil3 or burn4,recoil5",
+  "fx": "poison3,recoil2 or burn4,recoil2",
   "weight": 0.5,
   "borderColor": "#a855f7",
   "img": "images/card-134.webp"
@@ -772,6 +862,24 @@
   "weight": 0.5,
   "borderColor": "#a855f7",
   "img": "images/card-135.webp"
+ },
+ {
+  "id": "4-12",
+  "n": "火事場の馬鹿イトウ",
+  "e": "",
+  "fx": "burn2,if(hp<=20)burn2",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-152.webp"
+ },
+ {
+  "id": "4-13",
+  "n": "内田の恐喝",
+  "e": "",
+  "fx": "confuse2,if(hp<=15)freeze1",
+  "weight": 0.5,
+  "borderColor": "#a855f7",
+  "img": "images/card-153.webp"
  },
  {
   "id": "5-1",
@@ -853,6 +961,15 @@
   "weight": 0.2,
   "borderColor": "#b77938",
   "img": "images/card-138.webp"
+ },
+ {
+  "id": "5-10",
+  "n": "美女の祈り",
+  "e": "",
+  "fx": "pow3,if(hp<=10)pow12",
+  "weight": 0.2,
+  "borderColor": "#b77938",
+  "img": "images/card-154.webp"
  },
  {
   "id": "6-1",
@@ -1044,6 +1161,15 @@
   "img": "images/card-140.webp"
  },
  {
+  "id": "7-18",
+  "n": "ウエホリック",
+  "e": "",
+  "fx": "heal{5 20 5}",
+  "weight": 0.3,
+  "borderColor": "#22a66b",
+  "img": "images/card-155.webp"
+ },
+ {
   "id": "8-1",
   "n": "102位の雑魚",
   "e": "",
@@ -1153,6 +1279,15 @@
  },
  {
   "id": "8-13",
+  "n": "ゴリラといっしょ",
+  "e": "",
+  "fx": "copylast",
+  "weight": 0.35,
+  "borderColor": "#e9bd45",
+  "img": "images/card-156.webp"
+ },
+ {
+  "id": "8-14",
   "n": "とうくんは神を信じない",
   "e": "",
   "fx": "randomgod",
