@@ -270,6 +270,33 @@
   "img": "images/card-145.webp"
  },
  {
+  "id": "1-31",
+  "n": "弱者の成り上がり",
+  "e": "",
+  "fx": "dmg5,if(st)pierce10",
+  "weight": 0.4,
+  "borderColor": "#e34b4b",
+  "img": "images/card-157.webp"
+ },
+ {
+  "id": "1-32",
+  "n": "ロブミネックス",
+  "e": "",
+  "fx": "stealreflect,dmg7",
+  "weight": 0.4,
+  "borderColor": "#e34b4b",
+  "img": "images/card-158.webp"
+ },
+ {
+  "id": "1-33",
+  "n": "ジョン上次郎",
+  "e": "",
+  "fx": "halfhp",
+  "weight": 0.35,
+  "borderColor": "#e34b4b",
+  "img": "images/card-159.webp"
+ },
+ {
   "id": "2-1",
   "n": "連射の上田",
   "e": "",
@@ -549,6 +576,24 @@
   "img": "images/card-149.webp"
  },
  {
+  "id": "2-32",
+  "n": "後ろにいるよ",
+  "e": "",
+  "fx": "stealmulti3-1",
+  "weight": 0.4,
+  "borderColor": "#ef8c32",
+  "img": "images/card-160.webp"
+ },
+ {
+  "id": "2-33",
+  "n": "ボス・カプリコ",
+  "e": "",
+  "fx": "halfpierce",
+  "weight": 0.3,
+  "borderColor": "#ef8c32",
+  "img": "images/card-161.webp"
+ },
+ {
   "id": "3-1",
   "n": "水エネルギー",
   "e": "",
@@ -765,6 +810,24 @@
   "img": "images/card-151.webp"
  },
  {
+  "id": "3-25",
+  "n": "囚われの上田",
+  "e": "",
+  "fx": "tryshield5-50",
+  "weight": 0.4,
+  "borderColor": "#4a78b5",
+  "img": "images/card-162.webp"
+ },
+ {
+  "id": "3-26",
+  "n": "ただの落書き",
+  "e": "",
+  "fx": "randshield3-1,randfreeze1-1",
+  "weight": 0.45,
+  "borderColor": "#4a78b5",
+  "img": "images/card-163.webp"
+ },
+ {
   "id": "4-1",
   "n": "魅惑のウエーリン",
   "e": "",
@@ -867,7 +930,7 @@
   "id": "4-12",
   "n": "火事場の馬鹿イトウ",
   "e": "",
-  "fx": "burn2,if(hp<=20)burn2",
+  "fx": "burn2,if(hp<=20)burn4",
   "weight": 0.5,
   "borderColor": "#a855f7",
   "img": "images/card-152.webp"
@@ -880,6 +943,15 @@
   "weight": 0.5,
   "borderColor": "#a855f7",
   "img": "images/card-153.webp"
+ },
+ {
+  "id": "4-14",
+  "n": "身代わりの上田",
+  "e": "",
+  "fx": "movestatus",
+  "weight": 0.4,
+  "borderColor": "#a855f7",
+  "img": "images/card-164.webp"
  },
  {
   "id": "5-1",
@@ -1170,6 +1242,15 @@
   "img": "images/card-155.webp"
  },
  {
+  "id": "7-19",
+  "n": "ウエノピザ",
+  "e": "",
+  "fx": "heal4,if(hp<=15)heal10",
+  "weight": 0.3,
+  "borderColor": "#22a66b",
+  "img": "images/card-165.webp"
+ },
+ {
   "id": "8-1",
   "n": "102位の雑魚",
   "e": "",
@@ -1288,6 +1369,15 @@
  },
  {
   "id": "8-14",
+  "n": "パチンカス上田",
+  "e": "",
+  "fx": "foresee",
+  "weight": 0.5,
+  "borderColor": "#e9bd45",
+  "img": "images/card-166.webp"
+ },
+ {
+  "id": "8-15",
   "n": "とうくんは神を信じない",
   "e": "",
   "fx": "randomgod",
