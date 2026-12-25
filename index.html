@@ -871,7 +871,7 @@ function sendAct(d){d.seq=S.seq;if(orSel!=null)d.or=orSel;sel=-1;dmode=false;dse
 /* ---- views ---- */
 const uiBtn=sh=>`<button class="s uibtn ${mobileCompact?'on':''}" data-a="toggleui">${sh?'スマホ版 ':'スマホ版: '}${mobileCompact?'ON':'OFF'}</button>`;
 const vTitle=()=>`<div class="title"><div class="logo">Immortal Kuroda</div><hr><div class="sub">〜結末は黒田のみ知っている〜</div>
-<div class="menu"><button class="p" data-a="lobby">遊ぶ</button><button class="cpu" data-a="cpu">CPU対戦</button><button class="cards" data-a="cards">カード図鑑</button><button class="rules" data-a="rules">遊び方</button><button data-a="friends">フレンド</button><button data-a="stats">戦績</button><button class="rules" data-a="settings">設定</button><button class="g" data-a="edit">管理者モード</button></div></div>`;
+<div class="menu"><button class="p" data-a="lobby">遊ぶ</button><button class="cpu" data-a="cpu">CPU対戦</button><button class="cards" data-a="cards">カード図鑑</button><button class="rules" data-a="rules">遊び方</button><button data-a="friends">フレンド</button><button data-a="stats">戦績</button><button class="rules" data-a="settings">設定</button><button onclick="location.reload()">タイトル画面へ戻る</button><button class="g" data-a="edit">管理者モード</button></div></div>`;
 const vCpu=()=>{const b=(a,v,on,t)=>`<button class="${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;return `<h1>CPU対戦</h1><div class="box"><b>CPUの人数</b><div class="statstabs">${[1,2,3,4,5,6,7].map(n=>b('cpunum',n,cpuSet.n===n,n+'人')).join('')}</div><b>対戦ルール</b><div class="statstabs">${b('cpumode','solo',cpuSet.mode==='solo','個人戦')}${b('cpumode','team',cpuSet.mode==='team','チーム戦')}</div><p class="sub">あなたを入れて${cpuSet.n+1}人で対戦します。${cpuSet.mode==='team'?'チームはランダムで2つに分かれます。':''}</p></div><div class="row"><button class="p" data-a="cpustart" ${cpuOn().length?'':'disabled'}>対戦開始</button><button data-a="title">ホームへ</button></div>${cpuSwitch()}`};
 const vRules=()=>`<h1>遊び方</h1><div class="box"><ol class="rules"><li>最大8人で戦います。みんなHP30からスタート。HPが0になったら負けです。</li><li>自分の番に、手札から1枚えらんで使います。使うと新しいカードが1枚くばられます。</li><li>「相手1人に」と書いてあるカードは、使うカードをえらんだあとに、相手をタップします。</li><li>個人戦は最後に残った1人の勝ち。チーム戦はAチーム・Bチームに分かれて、相手チームを全員たおせば勝ちです。</li><li>毒は自分の番が来るたびに1ダメージ。氷は次の番を1回休みます。バリアはダメージを1回ふせぎます。</li><li>カードを<b>長押し</b>すると、くわしい効果が見られます。</li><li>カードをえらんだら、プレイヤー欄をタップして使います。相手を選ぶカードは相手、全体カードはだれでも、防御や回復のカードは自分(チーム戦は味方も)をタップ。</li><li>プレイヤー欄の左にある小さいカードは、その人が前回使ったカードです。長押しで説明が見られます。</li><li>ホストは、こまった人を「通報」でルームから出せます。観戦も自由にできます。</li></ol></div><button data-a="title">タイトルへ</button>`;
 function vLobby(){
@@ -1073,6 +1073,7 @@ const GODFX=['godlock','godmark','revive','godbless','randomgod','godpierce','de
 function sfxKind(c,d,a,before){if(d.t==='discard')return'use';const ks=fxP(c.fx).flatMap(f=>f.g?f.g.flatMap(o=>o.fx.map(x=>x.k)):[f.k]);if(ks.some(k=>GODFX.includes(k)))return'god';if(ks.some(k=>AILFX.includes(k)))return'ailment';if(ks.some(k=>DEBUFFFX.includes(k)))return'debuff';if(S.pl.some(p=>p.id!==a.id&&p.hp<before[p.id])||needT(c)||ks.some(k=>ATKFX.includes(k)))return'attack';if(S.pl.some(p=>p.hp>before[p.id])||ks.some(k=>HEALFX.includes(k)))return'heal';return'use'}
 function sfxTick(){if(!room){lastSfx=null;lastEndSfx=null;lastStartSfx=null;return}if(!S)return;if(!S.startSfx){if(lastStartSfx===null)lastStartSfx=''}else if(lastStartSfx===null){lastStartSfx=S.startSfx}else if(S.startSfx!==lastStartSfx){lastStartSfx=S.startSfx;sfxPlay('start')}if(!S.sfx){if(lastSfx===null)lastSfx=''}else if(lastSfx===null){lastSfx=S.sfx.id}else if(S.sfx.id!==lastSfx){lastSfx=S.sfx.id;sfxPlay(S.sfx.k)}if(!S.endSfx){if(lastEndSfx===null)lastEndSfx=''}else if(lastEndSfx===null){lastEndSfx=S.endSfx}else if(S.endSfx!==lastEndSfx){lastEndSfx=S.endSfx;setTimeout(()=>sfxPlay('end'),260)}}
 const vSettings=()=>`<h1>設定</h1>
+  <div class="box"><h2>オープニング</h2><p class="sub">ゲームを起動したときのOPを表示するか選べます。</p><button class="p" aria-pressed="${ls.get('opOff')!=='1'}" onclick="const off=ls.get('opOff')!=='1';ls.set('opOff',off?'1':'0');this.textContent=off?'OP：オフ':'OP：オン';this.setAttribute('aria-pressed',!off)">${ls.get('opOff')==='1'?'OP：オフ':'OP：オン'}</button></div>
   <div class="box"><h2>フレンド用プロフィール</h2><p class="sub">フレンド一覧で表示する名前・写真・ひとことを設定できます。「プロフィールを保存」で確定します。対戦中の名前は変更されません。</p>
   <div class="profileedit">${avatarHTML(profile)}<div><label for="profilephoto">プロフィール画像</label><input id="profilephoto" type="file" accept="image/jpeg,image/png,image/webp"><button class="s" data-a="profilephotoclear">画像を削除</button></div></div>
   <div class="profilefield"><label for="profilename">表示名 <small>（12文字まで）</small></label><input class="profinput" id="profilename" maxlength="12" value="${esc(profile.name||'')}" placeholder="フレンドに表示する名前"></div>
@@ -1356,5 +1357,103 @@ el.innerHTML='<h2>予知夢：1枚選んでね</h2><b class="t"></b><div class="
 el.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(b){sendAct({t:'dream',k:+b.dataset.k});el.querySelectorAll('button').forEach(x=>x.disabled=true)}};
 document.body.appendChild(el)}
 el.querySelector('.t').textContent='残り'+Math.max(0,Math.ceil((S.deadline-Date.now())/1000))+'秒'},200);
+</script>
+<style>
+#op{position:fixed;inset:0;z-index:10000;background:#000;color:#fff;overflow:hidden;cursor:pointer;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900;text-align:center;transition:opacity .6s,transform .6s}
+#op.out{opacity:0;transform:scale(1.35);pointer-events:none}
+#op canvas,#op .stage,#op .bg{position:absolute;inset:0;width:100%;height:100%}
+#op .bg{background:radial-gradient(circle at 50% 55%,#0d4a9e,#05163a 45%,#01040d 80%);animation:opbeat 1.1s infinite}
+#op .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:700px;transform-style:preserve-3d}
+#op .txt{font-size:clamp(24px,7vw,54px);letter-spacing:.12em;line-height:1.6;text-shadow:0 0 12px #2f9bff,0 0 40px #1440c8}
+#op .huge{font-size:clamp(48px,16vw,150px);color:#e4f7ff}
+#op .txt i{display:inline-block;font-style:normal;animation:opchar .35s cubic-bezier(.2,1.5,.4,1) both}
+#op img{position:absolute;left:50%;top:50%;width:min(34vw,190px);height:min(34vw,190px);margin:calc(min(34vw,190px)/-2);object-fit:cover;border:3px solid #8fdcff;border-radius:12px;box-shadow:0 0 28px #2f9bff}
+#op .fly{animation:opfly 1s cubic-bezier(.5,0,.9,.6) both}
+#op .ring{position:absolute;inset:0;transform-style:preserve-3d;animation:opring 2.6s cubic-bezier(.6,0,.9,.5) both}
+#op .logo2{font-size:clamp(46px,15vw,128px);line-height:1.05;letter-spacing:.04em}
+#op .logo2 b{display:block;white-space:nowrap}
+#op .logo2 i{display:inline-block;font-style:normal;background:linear-gradient(115deg,#1c5fb8 20%,#8fdcff 40%,#fff 50%,#8fdcff 60%,#1c5fb8 80%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #02163f) drop-shadow(0 0 18px #2f9bff);animation:opdrop .55s cubic-bezier(.2,1.3,.4,1) both,opshine 2.8s 1.2s linear infinite}
+#op .blade{width:min(90vw,700px);height:3px;margin:16px 0;background:linear-gradient(90deg,transparent,#fff,#8fdcff,transparent);box-shadow:0 0 18px #2f9bff;animation:opblade .7s .8s both}
+#op .subt{font-size:clamp(14px,4.4vw,26px);letter-spacing:.2em;animation:opfade 1s 1.2s both}
+#op .tap{margin-top:44px;font-size:15px;color:#8fdcff;animation:opfade 1.4s 2s infinite alternate both}
+#op .wave{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border:6px solid #e4f7ff;border-radius:50%;box-shadow:0 0 40px #2f9bff;animation:opwave .9s ease-out both;pointer-events:none}
+#op .flash{position:absolute;inset:0;background:#fff;animation:opflash .7s ease-out both;pointer-events:none}
+#op .shake{animation:opshake .5s}
+#op .start{background:#000a;border:2px solid #8fdcff;color:#8fdcff;border-radius:999px;padding:18px 44px;font:inherit;font-size:21px;cursor:pointer;animation:oppulse 1.4s infinite}
+#op .skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;font-size:13px;color:#a8b8ce}
+@keyframes opbeat{10%{filter:brightness(1.7)}25%{filter:none}35%{filter:brightness(1.4)}}
+@keyframes opchar{from{opacity:0;transform:translateY(-30px) scale(2.6);filter:blur(10px)}}
+@keyframes opfly{from{opacity:0;transform:translate3d(var(--x),var(--y),-1600px) rotate(var(--r))}30%{opacity:1}to{transform:translate3d(calc(var(--x)*1.8),calc(var(--y)*1.8),650px) rotate(0) rotateY(360deg)}}
+@keyframes opring{from{transform:translateZ(-2400px) rotateX(-18deg) rotateY(0)}75%{transform:translateZ(-300px) rotateX(-14deg) rotateY(520deg)}to{transform:translateZ(-1800px) rotateY(1200deg) scale(0)}}
+@keyframes opdrop{from{opacity:0;transform:scale(5) rotate(-14deg);filter:blur(14px)}}
+@keyframes opshine{to{background-position:-300% 0}}
+@keyframes opblade{from{transform:scaleX(0)}}
+@keyframes opfade{from{opacity:0}}
+@keyframes opwave{to{transform:scale(22);opacity:0;border-width:1px}}
+@keyframes opflash{to{opacity:0}}
+@keyframes opshake{15%{transform:translate(-14px,9px)}30%{transform:translate(12px,-10px)}45%{transform:translate(-9px,-6px)}60%{transform:translate(7px,7px)}80%{transform:translate(-4px,2px)}}
+@keyframes oppulse{50%{box-shadow:0 0 36px #2f9bff;transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){#op *{animation:none!important}#op img,#op canvas,#op .flash,#op .wave{display:none}}
+#op .show img{width:min(70vw,44vh,360px);height:min(70vw,44vh,360px);margin:calc(min(70vw,44vh,360px)/-2);animation:opin .72s both}
+#op .show .big{color:#e4f7ff;position:absolute;left:0;right:0;top:7%;font-size:clamp(30px,10vw,76px);white-space:nowrap;letter-spacing:.1em;text-shadow:0 0 14px #2f9bff,0 0 40px #1440c8;animation:opdrop2 .3s both}
+#op .show .name{position:absolute;left:0;right:0;bottom:12%;font-size:clamp(18px,5.5vw,34px);padding:8px;background:linear-gradient(90deg,transparent,#1668d8cc,transparent);animation:opblade .3s .1s both}
+#op .show .pillar{position:absolute;top:0;bottom:0;left:50%;width:min(74vw,400px);transform:translateX(-50%);background:linear-gradient(90deg,transparent,#8fdcff66,transparent);animation:opflash .72s both}
+@keyframes opin{0%{opacity:0;transform:scale(3) rotateY(-180deg);filter:blur(8px)}30%{opacity:1;transform:scale(.94);filter:none}40%{transform:scale(1.04)}85%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:translateX(-90vw) rotate(-20deg)}}
+@keyframes opdrop2{from{opacity:0;transform:scale(2.4)}}
+</style>
+<script>
+(()=>{
+ if(ls.get('opOff')==='1')return;
+ const op=document.createElement('div');op.id='op';
+ op.innerHTML='<div class="bg"></div><canvas></canvas><div class="stage"><button class="start">タップして始める</button></div>';
+ document.body.appendChild(op);
+ const stage=op.querySelector('.stage'),cv=op.querySelector('canvas'),g=cv.getContext('2d');
+ let started=false,done=false,ready=false,W=0,H=0,parts=[],bolts=[];const timers=[];
+ const later=(ms,f)=>timers.push(setTimeout(f,ms));
+ const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+ const spark=(x,y,vx,vy,life)=>parts.push({x,y,vx,vy,life,max:life,r:1+Math.random()*2.5});
+ const burst=n=>{for(let k=0;k<n;k++){const a=Math.random()*7,v=3+Math.random()*14;spark(W/2,H/2,Math.cos(a)*v,Math.sin(a)*v,40+Math.random()*50)}};
+ const bolt=()=>{let x=Math.random()*W,y=0;const pts=[[x,y]];while(y<H){x+=(Math.random()-.5)*90;y+=25+Math.random()*50;pts.push([x,y])}bolts.push({pts,life:16})};
+ const frame=()=>{if(!op.isConnected)return;requestAnimationFrame(frame);g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  if(parts.length<350)spark(Math.random()*W,H+5,(Math.random()-.5)*.8,-1-Math.random()*2.5,150+Math.random()*150);
+  parts=parts.filter(q=>--q.life>0);for(const q of parts){q.x+=q.vx;q.y+=q.vy;q.vx*=.97;q.vy=q.vy*.97-.05;g.fillStyle=`rgba(${60+q.r*50|0},${170+q.r*25|0},255,${q.life/q.max})`;g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}
+  bolts=bolts.filter(b=>--b.life>0);for(const b of bolts){g.beginPath();b.pts.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));for(const[w,c]of[[14,'#48f'],[3,'#fff']]){g.lineWidth=w;g.strokeStyle=c;g.globalAlpha=b.life/16*(w>5?.35:1);g.stroke()}g.globalAlpha=1}};
+ frame();
+ const snd=f=>{if(sfx.mute||sfx.vol<=0)return;const c=sfxCtx();if(!c)return;sfx.mg.gain.value=Math.pow(sfx.vol/100,1.5);f(c)};
+ const boom=()=>snd(c=>{sNoise(c,{f:1800,f2:50,d:1.2,g:.6});sTone(c,{t:'sine',f:130,f2:28,d:1.6,g:.7});sTone(c,{t:'sawtooth',f:65,f2:32,d:.9,g:.25})});
+ const thunder=()=>snd(c=>{sNoise(c,{ft:'highpass',f:2500,d:.15,g:.35});sNoise(c,{f:500,f2:60,d:.8,g:.45,at:.08})});
+ const heart=()=>snd(c=>{sTone(c,{f:70,f2:40,d:.18,g:.6});sTone(c,{f:60,f2:35,d:.2,g:.45,at:.22})});
+ const whoosh=()=>snd(c=>sNoise(c,{ft:'bandpass',f:300,f2:3500,d:.4,a:.25,g:.4}));
+ const riser=()=>snd(c=>{sTone(c,{t:'sawtooth',f:60,f2:900,d:2.4,a:2,g:.18});sNoise(c,{ft:'bandpass',f:200,f2:6000,d:2.4,a:2.1,g:.35})});
+ const chord=()=>snd(c=>[146.8,220,293.7,370,440].forEach((f,k)=>{sTone(c,{t:'sawtooth',f,d:3,a:.04,g:.06,at:k*.03});sTone(c,{t:'sine',f:f*2,d:2.6,a:.1,g:.08})}));
+ const add=cls=>{const d=document.createElement('div');d.className=cls;op.appendChild(d);setTimeout(()=>d.remove(),1000)};
+ const shake=()=>{stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake')};
+ const chars=(t,step=.04,from=0)=>[...t].map((c,k)=>`<i style="animation-delay:${from+k*step}s">${c}</i>`).join('');
+ const text=(t,cls='')=>{stage.innerHTML=`<div class="txt ${cls}">${t.split('|').map((l,k)=>`<div>${chars(l,.04,k*.3)}</div>`).join('')}</div>`};
+ let picks=[];
+ const pick=()=>{picks=CATS.map(([k,label])=>{const l=CL.filter(c=>c.img&&catOf(c)===k);return l.length?{c:l[Math.random()*l.length|0],label}:null}).filter(Boolean);picks.forEach(q=>{new Image().src=q.c.img})};
+ const img=(src,cls,style)=>`<img class="${cls}" src="${esc(src)}" alt="" onerror="this.remove()" style="${style}">`;
+ const reveal=(q,k)=>{stage.innerHTML=`<div class="show" style="position:absolute;inset:0"><div class="pillar"></div><div class="big">${q.label}</div>${img(q.c.img,'','')}<div class="name">${esc(q.c.n)}</div></div>`;
+  whoosh();later(200,()=>{add('wave');burst(70);shake();thunder();if(k%3===2){bolt();bolt()}})};
+ const ring=()=>{const n=picks.length;stage.innerHTML='<div class="ring">'+picks.map((q,k)=>img(q.c.img,'',`transform:rotateY(${k*360/n}deg) translateZ(min(70vw,380px))`)).join('')+'</div>';riser()};
+ const logo=()=>{ready=true;
+  stage.innerHTML=`<div class="logo2"><b>${chars('Immortal',.06)}</b><b>${chars('Kuroda',.08,.4)}</b></div><div class="blade"></div><div class="subt">〜結末は黒田のみ知っている〜</div><div class="tap">画面をタップ</div>`;
+  op.querySelector('.skip')?.remove();add('flash');add('wave');burst(260);boom();chord();shake();
+  later(450,()=>{add('wave');burst(120);shake();boom()});later(1600,()=>{bolt();bolt();thunder()})};
+ const play=()=>{started=true;pick();
+  stage.innerHTML='';op.insertAdjacentHTML('beforeend','<span class="skip">タップでスキップ</span>');heart();
+  later(300,()=>{text('かつて、|八人の挑戦者がいた。');heart()});
+  later(1100,heart);
+  later(1900,()=>{text('生き残るのは、');bolt();thunder()});
+  later(2800,()=>{text('ただ一人','huge');bolt();bolt();thunder();boom();shake();add('wave');burst(90)});
+  later(3900,()=>picks.forEach((q,k)=>later(k*720,()=>reveal(q,k))));
+  later(10400,ring);
+  later(13000,()=>{stage.innerHTML=''});
+  later(13300,logo);
+ };
+ const close=()=>{if(done)return;done=true;timers.forEach(clearTimeout);boom();burst(150);op.classList.add('out');setTimeout(()=>op.remove(),650)};
+ op.addEventListener('click',e=>{e.stopPropagation();if(!started)play();else if(ready)close();else{timers.forEach(clearTimeout);timers.length=0;logo()}});
+ op.querySelector('.start').focus();
+})();
 </script>
 </body></html>
